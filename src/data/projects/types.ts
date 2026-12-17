@@ -18,6 +18,8 @@ export interface Project {
   logo?: string;
   link?: ProjectLink;
   summary: string;
+  diagram?: boolean;
+  diagramAlt?: string;
   details?: ProjectDetail[];
 }
 

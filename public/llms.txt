@@ -1,6 +1,6 @@
 # Hongkun Wang (王泓坤) — CV
 
-> Digital Development Manager and full-stack engineer based in Shanghai, China. Specializes in TypeScript / React / Next.js, Node.js / FastAPI, and LLM / RAG applications. As the first engineer of Moidas' Greater China division, built the brand website, digital platform (SSO / membership / points mall / operations), AI skin analysis, AI skincare consultant (AI + human), authorization verification platform, and two WeChat mini-programs from the ground up — 7 core systems plus an independent B2B website within 12 months, backed by 4,000+ automated test cases.
+> Digital Development Manager and full-stack engineer based in Shanghai, China. Specializes in TypeScript / React / Next.js, Node.js / FastAPI, and LLM / RAG applications. As the first engineer of Moidas' Greater China division, built an integrated 7-system NIHPLOD Project Cluster (brand website, digital platform with SSO / membership / points mall / operations, AI skin analysis, AI skincare consultant, two WeChat mini-programs and the BA authorization verification platform) plus an independent B2B website within 12 months, backed by 4,000+ automated test cases. Also leads off-site brand information governance, including Baidu Baike, Meili Xiuxing and other beauty-vertical / high-authority platforms for brand introduction and data corrections and claims.
 
 Key facts:
 

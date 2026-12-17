@@ -1,4 +1,6 @@
 export const PROJECT_STACKS: Record<string, string> = {
+  "nihplod-cluster":
+    "Next.js 16 · TypeScript · Prisma · PostgreSQL · Redis · OAuth 2.0 / OIDC · Qwen / DeepSeek · WeChat VisionKit",
   "nihplod-website":
     "Next.js 16 · Prisma · PostgreSQL · Redis · TypeScript · Tiptap",
   "nihplod-sso":

@@ -589,3 +589,158 @@
     font-size: 9pt;
   }
 }
+
+/* Architecture diagram (reuses MermaidDiagram component) */
+.project-diagram {
+  margin-top: 1rem;
+}
+.project-diagram .entry-figure {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: #fff;
+}
+.project-diagram .entry-figure__svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.project-diagram .entry-figure__trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: zoom-in;
+}
+.project-diagram .entry-figure__trigger:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+}
+.project-diagram .entry-figure__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 8px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(26, 84, 144, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+}
+.project-diagram .entry-figure__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid rgba(26, 84, 144, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--link-color);
+  font-size: var(--cv-fs-meta);
+  box-shadow: 0 2px 10px rgba(26, 84, 144, 0.12);
+  transform: translateY(4px);
+  transition: transform 0.14s ease;
+}
+.project-diagram .entry-figure__hint-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-diagram .entry-figure__trigger:hover .entry-figure__overlay {
+    opacity: 1;
+  }
+  .project-diagram .entry-figure__trigger:hover .entry-figure__hint {
+    transform: translateY(0);
+  }
+}
+.project-diagram .entry-figure__trigger:focus-visible .entry-figure__overlay {
+  opacity: 1;
+}
+.project-diagram .entry-figure__trigger:focus-visible .entry-figure__hint {
+  transform: translateY(0);
+}
+@media (hover: none), (pointer: coarse) {
+  .project-diagram .entry-figure__overlay {
+    box-shadow: none;
+    opacity: 1;
+  }
+  .project-diagram .entry-figure__hint {
+    padding: 4px 10px;
+    font-size: var(--cv-fs-caption);
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-diagram .entry-figure__overlay,
+  .project-diagram .entry-figure__hint {
+    transition: none;
+  }
+  .project-diagram .entry-figure__hint {
+    transform: none;
+  }
+}
+.project-diagram .diagram-dialog {
+  width: min(96vw, 1900px);
+  max-width: none;
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+.project-diagram .diagram-dialog::backdrop {
+  background: rgba(17, 24, 39, 0.55);
+}
+.project-diagram .diagram-dialog__body {
+  max-height: 92vh;
+  padding: 16px;
+  overflow: auto;
+  background: #fff;
+}
+.project-diagram .diagram-dialog__body svg {
+  display: block;
+  width: 100%;
+  min-width: 1100px;
+  height: auto;
+}
+.project-diagram .entry-figure__svg svg text,
+.project-diagram .entry-figure__svg svg tspan,
+.project-diagram .diagram-dialog__body svg text,
+.project-diagram .diagram-dialog__body svg tspan {
+  fill: #444 !important;
+}
+.project-diagram .diagram-dialog__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--cv-text-secondary);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.project-diagram .diagram-dialog__close:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+}
+body.diagram-open {
+  overflow: hidden;
+}

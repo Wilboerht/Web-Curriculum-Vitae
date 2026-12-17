@@ -5,6 +5,8 @@ import { PROJECT_DATA } from "../../../data/projects";
 import { PROJECT_STACKS } from "../../../data/projects/stacks";
 import type { Project, ProjectUi } from "../../../data/projects";
 import { CONTENT_LAST_UPDATED } from "../../../data/site";
+import MermaidDiagram from "../../../components/MermaidDiagram.astro";
+import { moidasArchitecture } from "../../../diagrams/moidas-architecture";
 import "../../../styles/global.css";
 import "../../../styles/project.css";
 
@@ -42,6 +44,27 @@ const alternates = Object.fromEntries(
 const title = `${project.name} · ${ui.personName}`;
 const details = project.details ?? [];
 const stack = PROJECT_STACKS[slug];
+const diagramKeyMap: Record<string, keyof typeof moidasArchitecture> = {
+  "zh-CN": "cn",
+  "zh-TW": "tw",
+  "zh-HK": "hk",
+  en: "en",
+  de: "de",
+  ko: "kr",
+  ja: "ja",
+};
+const diagramLabelMap: Record<string, { zoom: string; close: string }> = {
+  "zh-CN": { zoom: "查看大图", close: "关闭" },
+  "zh-TW": { zoom: "查看大圖", close: "關閉" },
+  "zh-HK": { zoom: "查看大圖", close: "關閉" },
+  en: { zoom: "View larger", close: "Close" },
+  de: { zoom: "Vergrößern", close: "Schließen" },
+  ko: { zoom: "크게 보기", close: "닫기" },
+  ja: { zoom: "拡大表示", close: "閉じる" },
+};
+const diagramKey = diagramKeyMap[locale] ?? "en";
+const diagramLabels = diagramLabelMap[locale] ?? diagramLabelMap.en;
+const diagramCode = project.diagram ? moidasArchitecture[diagramKey] : null;
 
 const titleMatch = project.name.match(/^NIHPLOD\s+(.+)$/i);
 const showLogo = Boolean(titleMatch);
@@ -226,6 +249,19 @@ const ld = {
               }
             </tbody>
           </table>
+
+          {
+            diagramCode && diagramLabels && (
+              <div class="project-diagram">
+                <MermaidDiagram
+                  code={diagramCode}
+                  alt={project.diagramAlt ?? project.summary}
+                  zoomLabel={diagramLabels.zoom}
+                  closeLabel={diagramLabels.close}
+                />
+              </div>
+            )
+          }
 
           {
             details.map((detail, i) => (
