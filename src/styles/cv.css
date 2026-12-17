@@ -16,7 +16,7 @@ header {
   column-gap: 28px;
   text-align: left;
   margin-bottom: 32px;
-  padding-bottom: 18px;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--border-color);
 }
 h1 {
@@ -25,7 +25,7 @@ h1 {
   font-size: var(--cv-fs-h1);
   font-weight: 650;
   line-height: 1.16;
-  margin: 0 0 6px 0;
+  margin: 0 0 8px 0;
   letter-spacing: 0.08em;
   text-wrap: balance;
 }
@@ -50,7 +50,7 @@ html[lang="de"] h1 {
   display: flex;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 6px 0;
+  gap: 8px 0;
   max-width: 460px;
   margin: 0;
   font-size: var(--cv-fs-meta);
@@ -126,8 +126,8 @@ h2 {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  margin: 0 0 10px 0;
-  padding-bottom: 4px;
+  margin: 0 0 12px 0;
+  padding-bottom: 8px;
   border-bottom: 1px solid rgba(26, 84, 144, 0.25);
   font-family: var(--cv-font-body);
 }
@@ -197,7 +197,7 @@ h2 {
 }
 .project-entry {
   margin-bottom: 24px;
-  padding-bottom: 20px;
+  padding-bottom: 24px;
   border-bottom: 1px solid var(--border-color);
   scroll-margin-top: 24px;
 }
@@ -354,7 +354,7 @@ h3.project-name {
   font-size: 0.7em;
 }
 .skills-row {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   font-size: var(--cv-fs-copy);
   line-height: var(--cv-lh-copy);
 }
@@ -405,7 +405,7 @@ html[lang="ko"] .skills-label::after {
   justify-content: space-between;
   gap: 6px 16px;
   margin: 0 0 12px;
-  padding: 0 0 5px;
+  padding: 0 0 8px;
   border-bottom: 1px solid rgba(26, 84, 144, 0.25);
 }
 .project-section-head h2 {
@@ -734,12 +734,12 @@ body.diagram-open {
     margin-bottom: 24px;
   }
   .entry {
-    margin-bottom: 14px;
-    padding-bottom: 14px;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
   }
   .project-entry {
     margin-bottom: 16px;
-    padding-bottom: 14px;
+    padding-bottom: 16px;
   }
   .project-abstract {
     padding-left: 10px;
