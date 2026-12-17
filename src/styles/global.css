@@ -5,6 +5,7 @@
     --background: #ffffff;
     --card-bg: #ffffff;
     --link-color: #1a5490;
+    --link-hover: #123e6b;
     --border-color: #e5e5e5;
     --header-line-color: #999999;
     --tag-text: #555555;
@@ -17,11 +18,11 @@
     --cv-fs-small: 0.875rem;
     --cv-fs-date: var(--cv-fs-small);
     --cv-fs-body: 1rem;
-    --cv-fs-copy: clamp(0.875rem, 0.82rem + 0.2vw, 0.9375rem);
+    --cv-fs-copy: clamp(0.9rem, 0.84rem + 0.22vw, 0.9688rem);
     --cv-fs-entry-role: clamp(0.875rem, 0.8rem + 0.25vw, 0.9375rem);
     --cv-fs-entry-title: clamp(0.9375rem, 0.85rem + 0.25vw, 1rem);
-    --cv-fs-h2: clamp(1rem, 0.9rem + 0.25vw, 1.0625rem);
-    --cv-fs-h1: clamp(1.375rem, 1.05rem + 1.1vw, 2rem);
+    --cv-fs-h2: clamp(1.03125rem, 0.95rem + 0.25vw, 1.125rem);
+    --cv-fs-h1: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
 
     --cv-lh-heading: 1.35;
     --cv-lh-tight: 1.4;
@@ -80,6 +81,7 @@ body {
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
+    font-feature-settings: "kern" 1, "liga" 1;
 }
 
 .skip-link {
@@ -118,7 +120,7 @@ a {
 }
 
 a:hover {
-    color: #123e6b;
+    color: var(--link-hover);
 }
 
 .visually-hidden {
@@ -164,10 +166,32 @@ a:hover {
 }
 
 .cv-toolbar button:hover,
-.cv-toolbar-save:hover,
 .cv-lang:hover .cv-lang-label {
     color: var(--cv-text-primary);
-    background: #f1f5f9;
+    background: var(--hover-bg);
+}
+
+.cv-toolbar-save {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--link-color);
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.cv-toolbar-save::before {
+    content: "↓";
+    font-size: 0.92em;
+    line-height: 1;
+}
+
+.cv-toolbar-save:hover {
+    background: var(--link-hover);
+    color: #fff;
 }
 
 .cv-toolbar button:focus-visible,

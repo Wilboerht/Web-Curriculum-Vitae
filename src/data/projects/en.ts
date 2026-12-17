@@ -56,7 +56,7 @@ export const projects: Project[] = [
       },
       {
         title: "AI Skin Analysis (smart.nihplod.cn):",
-        body: "Questionnaire + multi-angle facial scan for 10-dimension + 6-zone analysis, matching 8 skin personas and product regimens and outputting ReportV3 reports, product recommendations, skincare diary and trend archive. Skin-analysis codebase: 105 API routes / 27 data models / 700+ tests.",
+        body: "Questionnaire + multi-angle facial scan for 10-dimension + 6-zone analysis, matching 8 skin personas and product regimens and outputting ReportV3 reports, product recommendations, skincare diary and trend archive. Includes an AI request queue, circuit breakers, daily / monthly token and cost budget caps, and multi-key fallback. Skin-analysis codebase: 105 API routes / 27 data models / 700+ tests.",
       },
       {
         title: "AI Skincare Consultant (AI + Human):",

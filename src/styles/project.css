@@ -479,12 +479,12 @@
   }
 
   .blog-toc-menu li a:hover {
-    background: #f1f1ee;
+    background: #f0f0ed;
     color: var(--blog-fg);
   }
 
   .blog-toc-menu li a[aria-current="location"] {
-    background: #f1f1ee;
+    background: #f0f0ed;
     color: var(--blog-fg);
     font-weight: 600;
   }

@@ -56,7 +56,7 @@ export const projects: Project[] = [
       },
       {
         title: "KI-Hautanalyse (smart.nihplod.cn):",
-        body: "Fragebogen + Multi-Winkel-Gesichtsscan für 10-Dimensionen- + 6-Zonen-Analyse, Match mit 8 Haut-Personas und Produktplänen sowie ReportV3-Berichte, Produktempfehlungen, Hautpflegetagebuch und Trendarchiv. Hautanalyse-Codebasis: 105 API-Routen / 27 Datenmodelle / 700+ Tests.",
+        body: "Fragebogen + Multi-Winkel-Gesichtsscan für 10-Dimensionen- + 6-Zonen-Analyse, Match mit 8 Haut-Personas und Produktplänen sowie ReportV3-Berichte, Produktempfehlungen, Hautpflegetagebuch und Trendarchiv. Enthält eine KI-Anfrage-Warteschlange, Circuit Breaker, tägliche / monatliche Token- und Kostenbudgetgrenzen sowie Multi-Key-Fallback. Hautanalyse-Codebasis: 105 API-Routen / 27 Datenmodelle / 700+ Tests.",
       },
       {
         title: "KI-Hautpflegeberater (KI + Mensch):",
