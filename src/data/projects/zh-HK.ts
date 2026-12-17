@@ -31,9 +31,14 @@ export const projects: Project[] = [
     displayName: "NIHPLOD 項目集群",
     date: "2025.10 – 至今",
     owner: "產品、設計、全棧開發與部署運維獨立負責",
+    links: [
+      { href: "https://www.nihplod.cn", label: "www.nihplod.cn" },
+      { href: "https://smart.nihplod.cn", label: "smart.nihplod.cn" },
+      { href: "https://ba.nihplod.cn", label: "ba.nihplod.cn" },
+    ],
     logo: "/images/NIHPLOD-logo.svg",
     diagram: true,
-    diagramAlt: "穆埃達思 大中華區數碼化系統架構圖：SSO 連接官網與數碼中台、AI 測膚、AI 護膚顧問、兩個小程式與 BA 授權驗真平台",
+    diagramAlt: "Moidas 穆埃達思（旎柏事業部）數碼化系統架構圖：品牌官網、會員中心小程式與 AI 測膚小程式連接數碼中台和 AI 測膚；數碼中台承載統一認證、會員、積分商城與營運後台；AI 護膚顧問連接官網會話與測膚 AI 能力；BA 授權驗真平台獨立接入管理員 SSO 與通知",
     summary:
       "圍繞品牌大中華區業務從零構建的 7 系統集群：以數碼中台為底座、官網與雙小程式為觸點、AI 測膚與 AI 護膚顧問為智能引擎、BA 平台獨立承載渠道治理；統一帳戶與檔案數據貫穿「測膚 → 方案 → AI / 人工顧問 → 回購」全鏈路。主站與測膚程式碼庫合計 458 API 路由 / 124 資料模型 / 4,000+ 自動化測試用例。",
     details: [
@@ -42,7 +47,7 @@ export const projects: Project[] = [
         body: "數碼中台提供統一認證、會員、積分商城與營運後台；品牌官網與兩個小程式作為用戶觸點，共用同一帳戶與會員體系；測膚子站輸出十維 + 六區報告與產品推薦，AI 護膚顧問在主站會話中台與測膚子站 AI 能力之間透過 HMAC 簽名接口協作；BA 平台獨立處理經銷商授權與公開驗真。",
       },
       {
-        title: "品牌官網（nihplod.cn）：",
+        title: "品牌官網（www.nihplod.cn）：",
         body: "品牌入口與產品內容平台：產品展示、成分與功效、第三方電商導購與 Journal 內容，支撐品牌網上零售上線與回購。",
       },
       {
@@ -72,13 +77,32 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "myskin-website",
-    id: "project-myskin",
-    name: "That's Skin（Myskin.Today）B2B 官網與 Vision Engine",
+    slug: "thats-skin-website",
+    id: "project-thats-skin",
+    name: "That's Skin 官網",
     date: "2026.01 – 2026.02；2026.12 起",
     owner: "產品、設計、全棧開發、AIGC 視覺與部署運維獨立負責",
-    link: { href: "https://myskin.today", label: "myskin.today" },
+    link: { href: "https://www.thats.skin/", label: "www.thats.skin" },
     summary:
-      "That's Skin B2B 官網與 Vision Engine：Next.js 16 + Tailwind v4 建構產品展示、API 文件與內部分析 Demo，諮詢表單接入 Upstash Redis 冪等 / 限流與企微機器人通知；Vision Engine 基於 FastAPI + MediaPipe 468 關鍵點，提供人臉品質檢測、四區域特徵估計、熱力圖與可選痤瘡模型，原圖僅記憶體處理。",
+      "That's Skin 官網：Next.js 16 + Tailwind v4 建構產品展示、API 文件與內部分析 Demo，並整合基於 FastAPI + MediaPipe 的 Vision Engine（人臉品質檢測、四區域特徵估計、熱力圖與可選痤瘡模型，原圖僅記憶體處理）；諮詢表單接入 Upstash Redis 冪等 / 限流與企微機器人通知。",
+  },
+  {
+    slug: "codata",
+    id: "project-codata",
+    name: "Co-data 達人合作管理平台",
+    date: "2026.11 – 至今",
+    owner: "產品、設計、全端開發與部署維運獨立負責",
+    summary:
+      "面向集團業務的達人合作管理平台：接入多種數據獲取渠道，串聯達人檢索、線索入庫與帳號校驗、人工審核、合作跟進及郵件溝通流程；內建任務調度、失敗切換與成本追蹤、範本與發送策略、一鍵退訂與抑制名單、角色權限與審計。React 19 + TypeScript + Tailwind CSS v4 前端，FastAPI + SQLite（WAL + FTS5）後端。",
+  },
+  {
+    slug: "lingangjh-website",
+    id: "project-lingangjh",
+    name: "臨港景鴻企業官網",
+    date: "2025.07 – 2025.09",
+    owner: "產品、設計、UI 素材與全棧開發獨立負責",
+    link: { href: "https://www.lingangjh.com", label: "www.lingangjh.com" },
+    summary:
+      "面向安防行業的企業官網與內容管理系統：基於 Next.js 15（App Router）+ React 19 + TypeScript + Tailwind CSS 建構官網首頁、產品中心、解決方案、服務支援、關於我們與人才招聘，配套 CMS 後台管理內容、招聘、媒體資源、管理員權限與 SEO 設定；採用 SQLite + Prisma + NextAuth.js，支援響應式版面、SEO 與 WCAG 無障礙存取，並提供 Docker + Nginx 部署設定，首屏載入低於 1.5 秒。",
   },
 ];

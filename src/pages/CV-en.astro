@@ -1,8 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PrintFooter from "../components/PrintFooter.astro";
-import MermaidDiagram from "../components/MermaidDiagram.astro";
-import { moidasArchitecture } from "../diagrams/moidas-architecture";
 import { CONTENT_LAST_UPDATED } from "../data/site";
 import ProjectSection from "../components/ProjectSection.astro";
 import { PROJECT_DATA } from "../data/projects";
@@ -32,7 +30,7 @@ const ld = {
     "alternateName": ["王泓坤", "Hank Wong", "wilboerht", "왕홍곤"],
     "givenName": "Hongkun",
     "familyName": "Wang",
-    "description": "Digital Development Manager and full-stack engineer (TypeScript / React / Next.js / AI / RAG) based in Shanghai. The first engineer in Moidas' (NIHPLOD) Greater China business center — built its brand website, digital platform (SSO / membership / points mall / operations), AI skin analysis, AI skincare consultant, authorization verification platform, and two mini-programs from the ground up.",
+    "description": "Digital Development Manager and full-stack engineer (TypeScript / React / Next.js / AI / RAG) based in Shanghai. The first engineer for Greater China in the brand business unit at Moidas · NIHPLOD — built its brand website, digital platform (SSO / membership / points mall / operations), AI skin analysis, AI skincare consultant, authorization verification platform, and two mini-programs from the ground up.",
     "email": "me@wilboerht.cn",
     "url": "https://wilboerht.com",
     "image": {
@@ -83,9 +81,9 @@ const ld = {
     "jobTitle": "Digital Development Manager",
     "worksFor": {
       "@type": "Organization",
-      "@id": "https://nihplod.cn/#organization",
-      "name": "Moidas",
-      "url": "https://nihplod.cn"
+      "@id": "https://www.nihplod.cn/#organization",
+      "name": "Moidas · NIHPLOD",
+      "url": "https://www.nihplod.cn"
     },
     "hasCredential": [
       {
@@ -127,7 +125,7 @@ const ld = {
 <Layout
   title="Hongkun Wang - CV"
   lang="en"
-  description="Hongkun Wang's CV: Digital Development Manager and full-stack engineer in Shanghai. First engineer at Moidas (NIHPLOD) Greater China; built 7 core systems and That's Skin B2B + Vision Engine."
+  description="Hongkun Wang's CV: Digital Development Manager and full-stack engineer in Shanghai. First engineer for Greater China in the brand business unit at Moidas · NIHPLOD; built 7 core systems, plus group projects That's Skin and Co-data."
 >
   <Fragment slot="head">
     <script type="application/ld+json" is:inline set:html={JSON.stringify(ld, null, 2)} />
@@ -159,32 +157,26 @@ const ld = {
       <h2>Experience</h2>
       <div class="entry">
         <div class="entry-header entry-header--stacked">
-          <h3 class="entry-org">Moidas · NIHPLOD Greater China Business Center</h3>
+          <h3 class="entry-org">Moidas · NIHPLOD Business Unit</h3>
           <div class="entry-meta">
             <span class="entry-role">Digital Development Manager</span>
             <span class="entry-date">Oct 2025 – Present</span>
           </div>
         </div>
         <p class="entry-summary">
-          Joined as a full-time intern in Oct 2025 while completing studies, transitioned to a full-time role in Jul 2026, and reports directly to the brand lead. As the business center's first engineer, independently owns full-stack delivery from requirements and design to development and launch with a product mindset and AI-assisted workflows. Within the first 12 months, built and launched 7 core systems from the ground up (brand website, digital platform, AI skin analysis, AI skincare consultant, authorization verification platform and two WeChat mini-programs) plus one independent B2B website (That's Skin), backed by 4,000+ automated test cases, and connected the business loop of "skin analysis → personalized regimen → AI / human advisor follow-up → repurchase" through unified accounts and profile data.
+          Joined as a full-time intern in Oct 2025 while completing studies, transitioned to the position of Digital Development Manager in Jul 2026, and reports to the Brand APAC Vice President. As the first engineer for Greater China in the brand business unit, independently delivers the full-stack scope from requirements and design to development, launch and operations, using AI tools to improve development efficiency. Within 12 months, built and launched 7 core systems from the ground up (brand website, digital platform, AI skin analysis, AI skincare consultant, authorization verification platform and two WeChat mini-programs), accumulated 4,000+ automated tests and connected the full business loop of "skin analysis → personalized regimen → AI / human advisor follow-up → repurchase" through unified accounts and profile data. Also led group projects including That's Skin and Co-data.
         </p>
         <ul class="project-points">
-          <li>Own planning, technology selection and full-stack delivery of the brand's Greater China digital product portfolio, covering the full lifecycle of 7 core systems and 1 B2B website from requirements and design to development, launch and operations.</li>
-          <li>Contribute to defining the Greater China membership system with brand and operations teams — four membership tiers, benefits, points and redemption rules — and deliver it across the official website and mini-program member center, covering the points ledger, redemption and after-sales, SF Express tracking, offline purchase record adjustments and tier-benefit integration.</li>
+          <li>Lead planning and technology selection for the brand's Greater China digital product portfolio; design shared foundation architecture covering unified authentication, membership and points, AI capabilities, and channel verification.</li>
+          <li>Contribute to defining the Greater China membership system with brand and operations teams — four membership tiers, benefits, points and redemption rules; deliver the member center across the official website and mini-program, covering the points ledger, redemption and after-sales, SF Express tracking, offline purchase record adjustments and tier-benefit integration.</li>
           <li>Establish AI-assisted development workflows and design standards, reducing average delivery cycles by about 50% while enabling parallel multi-project delivery.</li>
-          <li>As technical lead, gather requirements from product and marketing teams and translate them into delivery schedules, owning requirement reviews and iteration cadence, supporting the brand's online retail channel (official China website) from inception to launch.</li>
-          <li>Build the search and AI discoverability stack for the brand website and AI skin-analysis site (SEO / GEO / AEO): dynamic sitemap, AI crawler policy, Organization / Product / FAQ / HowTo JSON-LD, llms.txt / llms-full.txt, admin-maintainable product-level GEO FAQs, and Baidu / IndexNow push.</li>
-          <li>Lead off-site brand information governance: drive corrections, claiming and maintenance of brand introductions, profiles and related data on Baidu Baike, Meili Xiuxing and other beauty-vertical / high-authority platforms, aligning external messaging to improve credibility and discoverability in search and AI.</li>
+          <li>As technical lead, work with product and marketing teams to break down requirements and schedules, own requirement reviews and iteration cadence, and support the launch of the brand's official China website and online retail channel from scratch.</li>
+          <li>Build the search and AI discoverability stack for the brand website and AI skin-analysis site (SEO / GEO / AEO), covering dynamic sitemap, AI crawler access policy, Organization / Product / FAQ / HowTo JSON-LD, llms.txt / llms-full.txt, admin-maintainable product-level GEO FAQs, and Baidu / IndexNow push.</li>
+          <li>Lead off-site brand information governance: drive corrections, claiming and maintenance of brand introductions, profiles and related data on Baidu Baike, Meili Xiuxing and other vertical / high-authority platforms, aligning external messaging and improving credibility and discoverability in search and AI.</li>
           <li>Build platform-level security and operations: OAuth 2.0 / OIDC unified authentication, TOTP 2FA and step-up verification for sensitive actions, owner approvals with four-eyes separation, audit hash chain with daily integrity anchors, database-persisted rate limiting, notification Outbox / dead-letter retries, and complete backup and recovery procedures.</li>
-          <li>Lead ICP filing, privacy policy and user agreement drafting and versioning, and design consent evidence chains, account-deletion cooling-off periods and cross-site data purge for data compliance, ensuring compliant launches across systems.</li>
-          <li>Dynamically adjust server resources based on traffic to optimize infrastructure costs.</li>
+          <li>Lead ICP filing and the drafting and versioning of the privacy policy and user agreement; design consent evidence chains, account-deletion cooling-off periods and cross-site data purge mechanisms to ensure compliant launches across systems.</li>
+          <li>Dynamically adjust server resources based on traffic fluctuations to optimize infrastructure costs.</li>
         </ul>
-        <MermaidDiagram
-          code={moidasArchitecture.en}
-          alt="Architecture overview of Moidas' Greater China digital systems: SSO connecting the brand website and digital platform, AI skin analysis, AI skincare consultant, two WeChat mini-programs and the BA authorization verification platform"
-          zoomLabel="View larger"
-          closeLabel="Close"
-        />
       </div>
       <div class="entry">
         <div class="entry-header entry-header--stacked">
@@ -195,9 +187,10 @@ const ld = {
           </div>
         </div>
         <ul class="project-points">
-          <li>Independently delivered the company website end-to-end, from architecture and UI/UX design to production deployment, with first-screen load under 1.5s.</li>
-          <li>Completed an internal MVP campus patrol management platform via secondary development on the Unitree robot dog SDK, validating product feasibility.</li>
-          <li>Drove the company's first internal adoption of an AI Q&amp;A assistant with a RAG pipeline (answer accuracy above 85%) and participated in business discussions with Baidu's Enterprise Q&amp;A team.</li>
+          <li>Independently delivered the company website across architecture, UI/UX design, UI assets and full-stack development, with a CMS backend for autonomous content management and first-screen load under 1.5s.</li>
+          <li>Completed an internal MVP campus patrol management platform via secondary development on the Unitree robot dog SDK, validating product feasibility and the path for further iteration.</li>
+          <li>Drove the company's first internal adoption of an AI Q&amp;A assistant, achieving 85%+ answer accuracy with a RAG retrieval pipeline, and participated in business discussions with Baidu's Enterprise Q&amp;A team.</li>
+          <li>Contributed to the exhibition hall setup and on-site implementation for the company at Chuangjing Technology Center, Lingang Group Headquarters.</li>
         </ul>
       </div>
     </section>
@@ -300,6 +293,10 @@ const ld = {
       <div class="skills-row">
         <span class="skills-label">English:</span>
         <span class="skills-content">College English Test Band 4 (CET-4)</span>
+      </div>
+      <div class="skills-row">
+        <span class="skills-label">Korean:</span>
+        <span class="skills-content">Beginner</span>
       </div>
     </section>
 

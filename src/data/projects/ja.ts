@@ -31,9 +31,14 @@ export const projects: Project[] = [
     displayName: "NIHPLOD プロジェクトクラスター",
     date: "2025年10月 – 現在",
     owner: "プロダクト・デザイン・フルスタック開発・デプロイ・運用：独立担当",
+    links: [
+      { href: "https://www.nihplod.cn", label: "www.nihplod.cn" },
+      { href: "https://smart.nihplod.cn", label: "smart.nihplod.cn" },
+      { href: "https://ba.nihplod.cn", label: "ba.nihplod.cn" },
+    ],
     logo: "/images/NIHPLOD-logo.svg",
     diagram: true,
-    diagramAlt: "Moidas大中華圏デジタルシステムの構成図：SSOがブランド公式サイトとデジタルプラットフォーム、AI 肌診断、AI スキンケアアドバイザー、WeChatミニプログラム2種、BA認証検証プラットフォームを接続",
+    diagramAlt: "Moidas · NIHPLOD デジタルシステムの構成図：ブランド公式サイト、会員センターミニプログラム、AI肌診断ミニプログラムがデジタルプラットフォームとAI肌診断に接続。デジタルプラットフォームは統合認証・会員・ポイントモール・運営管理を担当し、AIスキンケアアドバイザーが公式サイトの会話とAI肌診断機能を連携。BA認証検証プラットフォームは管理者SSOと通知に独立して接続",
     summary:
       "ブランドの大中華圏事業のためにゼロから構築した7システムのクラスター：デジタルプラットフォームを基盤に、公式サイトとミニプログラム2種がユーザー接点、AI肌診断とAIスキンケアアドバイザーが知能エンジン、BAプラットフォームがチャネルガバナンスを担う。統一アカウントとプロフィールデータが「肌診断 → スキンケア提案 → AI / 有人アドバイザー → リピート購入」の全工程を接続。メインサイトと肌診断のコードベース合計：458 APIルート / 124データモデル / 4,000件以上の自動テスト。",
     details: [
@@ -42,7 +47,7 @@ export const projects: Project[] = [
         body: "デジタルプラットフォームが統合認証、会員、ポイントモール、運営バックオフィスを提供。ブランド公式サイトとミニプログラム2種は同じアカウントと会員制度を共有するユーザー接点。肌診断サブサイトが10次元 + 6ゾーンのレポートと商品提案を出力し、AIスキンケアアドバイザーがメインサイトの会話プラットフォームとサブサイトのAI機能をHMAC署名APIで連携。BAプラットフォームは販売店認証と公開検証を独立して担う。",
       },
       {
-        title: "ブランド公式サイト（nihplod.cn）：",
+        title: "ブランド公式サイト（www.nihplod.cn）：",
         body: "ブランドポータル兼プロダクトコンテンツプラットフォーム：商品紹介、成分・効能、外部EC誘導、Journalコンテンツでオンライン販売の立ち上げとリピート購入を支援。",
       },
       {
@@ -72,13 +77,32 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "myskin-website",
-    id: "project-myskin",
-    name: "That's Skin（Myskin.Today）B2Bサイト & Vision Engine",
+    slug: "thats-skin-website",
+    id: "project-thats-skin",
+    name: "That's Skin サイト",
     date: "2026年1月 – 2026年2月；2026年12月 – 現在",
     owner: "プロダクト・デザイン・フルスタック開発・AIGCビジュアル・デプロイ・運用：独立担当",
-    link: { href: "https://myskin.today", label: "myskin.today" },
+    link: { href: "https://www.thats.skin/", label: "www.thats.skin" },
     summary:
-      "That's Skin B2Bサイト & Vision Engine：Next.js 16 + Tailwind v4で製品紹介、APIドキュメント、内部解析デモを構築し、問い合わせフォームはUpstash Redisの冪等 / レート制限とWeComボット通知を連携。FastAPI + MediaPipe 468キーポイントのVision Engineが顔品質チェック、4領域の特徴推定、ヒートマップ、オプションのニキビモデルを提供し、元画像はメモリ内のみで処理。",
+      "That's Skinサイト：Next.js 16 + Tailwind v4で製品紹介、APIドキュメント、内部解析デモを構築し、FastAPI + MediaPipeベースのVision Engine（顔品質チェック、4領域の特徴推定、ヒートマップ、オプションのニキビモデル、元画像はメモリ内のみで処理）を統合。問い合わせフォームはUpstash Redisの冪等 / レート制限とWeComボット通知を連携。",
+  },
+  {
+    slug: "codata",
+    id: "project-codata",
+    name: "Co-data クリエイター提携管理プラットフォーム",
+    date: "2026年11月 – 現在",
+    owner: "プロダクト・デザイン・フルスタック開発・デプロイ・運用を一貫して担当",
+    summary:
+      "グループの事業向けクリエイター提携管理プラットフォーム：複数のデータ取得チャネルを接続し、クリエイター検索、リード登録・アカウント検証、人手レビュー、提携フォロー、メールコミュニケーションのワークフローを統合。ジョブスケジューリング、フェイルオーバー、コスト追跡、テンプレートと送信ポリシー、ワンクリック配信停止と抑制リスト、ロールベース権限と監査ログを備える。フロントエンドは React 19 + TypeScript + Tailwind CSS v4、バックエンドは FastAPI + SQLite（WAL + FTS5）。",
+  },
+  {
+    slug: "lingangjh-website",
+    id: "project-lingangjh",
+    name: "Lingang Jinghong 企業サイト",
+    date: "2025年7月 – 2025年9月",
+    owner: "プロダクト・デザイン・UI素材・フルスタック開発を一貫して担当",
+    link: { href: "https://www.lingangjh.com", label: "www.lingangjh.com" },
+    summary:
+      "セキュリティ業界向けの企業公式サイトおよびコンテンツ管理システム：Next.js 15（App Router）+ React 19 + TypeScript + Tailwind CSS でホームページ、製品センター、ソリューション、サービスサポート、会社概要、採用情報を構築し、CMS バックエンドでコンテンツ、採用、メディア、管理者権限、SEO 設定を管理。SQLite + Prisma + NextAuth.js を採用し、レスポンシブ対応、SEO、WCAG アクセシビリティを実現。Docker + Nginx のデプロイ設定を同梱し、ファーストビュー表示 1.5 秒未満。",
   },
 ];

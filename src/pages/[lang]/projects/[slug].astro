@@ -43,6 +43,8 @@ const alternates = Object.fromEntries(
 
 const title = `${project.name} · ${ui.personName}`;
 const details = project.details ?? [];
+const linksFor = (project: Project) =>
+  project.links ?? (project.link ? [project.link] : []);
 const stack = PROJECT_STACKS[slug];
 const diagramKeyMap: Record<string, keyof typeof moidasArchitecture> = {
   "zh-CN": "cn",
@@ -228,13 +230,18 @@ const ld = {
                 <td>{project.date}</td>
               </tr>
               {
-                project.link && (
+                linksFor(project).length > 0 && (
                   <tr>
                     <th scope="row">{ui.websiteLabel}</th>
                     <td>
-                      <a href={project.link.href} target="_blank" rel="noopener noreferrer">
-                        {project.link.label}
-                      </a>
+                      {linksFor(project).map((link, index) => (
+                        <>
+                          {index > 0 && <br />}
+                          <a href={link.href} target="_blank" rel="noopener noreferrer">
+                            {link.label}
+                          </a>
+                        </>
+                      ))}
                     </td>
                   </tr>
                 )

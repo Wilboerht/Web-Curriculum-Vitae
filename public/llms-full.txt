@@ -12,46 +12,49 @@
 - Location: Shanghai, China
 - Email: me@wilboerht.cn
 - Website: https://wilboerht.com
-- Employer entity: https://nihplod.cn/#organization
+- Employer entity: https://www.nihplod.cn/#organization
 - GitHub: https://github.com/wilboerht
 - X: https://x.com/wilboerht
 - LinkedIn: https://www.linkedin.com/in/wilboerht/
 
-Summary: Digital Development Manager and full-stack engineer specializing in TypeScript / React / Next.js / AI / RAG. First engineer of Moidas' Greater China division — built the brand's digital systems and infrastructure from the ground up, independently delivering 7 core systems plus an independent B2B website within 12 months with 4,000+ automated test cases, and connected the business loop of "skin analysis → personalized regimen → AI / human advisor follow-up → repurchase" through unified accounts and profile data. Also built the SEO / GEO / AEO search and AI discoverability layer across the brand website and AI skin-analysis site.
+Summary: Digital Development Manager and full-stack engineer specializing in TypeScript / React / Next.js / AI / RAG. First engineer for Greater China in the brand business unit at Moidas · NIHPLOD — built the brand's digital systems and infrastructure from the ground up, independently delivering 7 core systems within 12 months with 4,000+ automated test cases, and connected the business loop of "skin analysis → personalized regimen → AI / human advisor follow-up → repurchase" through unified accounts and profile data. Also leads group projects including That's Skin and Co-data, and built the SEO / GEO / AEO search and AI discoverability layer across the brand website and AI skin-analysis site.
 
 ## 中文摘要
 
-王泓坤，常驻上海的数字开发经理、全栈工程师，专注 TypeScript / React / Next.js 与 AI / RAG。作为 Moidas（NIHPLOD）大中华区首位工程师，12 个月内从 0 到 1 交付 7 个核心系统（品牌官网、数字中台、AI 测肤、AI 护肤顾问、授权验真平台与两个微信小程序）与 1 个独立 B2B 官网（That's Skin），累计 4,000+ 自动化测试，并构建 SEO / GEO / AEO 搜索与 AI 可发现性体系。详见 [简体中文简历](https://cv.wilboerht.com/CV-cn/)。
+王泓坤，常驻上海的数字开发经理、全栈工程师，专注 TypeScript / React / Next.js 与 AI / RAG。作为品牌事业部大中华区首位工程师，12 个月内从 0 到 1 交付 7 个核心系统（品牌官网、数字中台、AI 测肤、AI 护肤顾问、授权验真平台与两个微信小程序），累计 4,000+ 自动化测试；同时主导 That's Skin、Co-data 等集团项目，并构建 SEO / GEO / AEO 搜索与 AI 可发现性体系。详见 [简体中文简历](https://cv.wilboerht.com/CV-cn/)。
 
 ## Experience
 
-### Moidas | NIHPLOD Greater China Division — Digital Development Manager (Oct 2025 – Present)
+### Moidas · NIHPLOD Business Unit — Digital Development Manager (Oct 2025 – Present)
 
-Joined as a full-time intern in Oct 2025 while completing studies and transitioned to a full-time role in Jul 2026, reporting directly to the brand lead. As the division's first engineer, built the brand's digital systems and infrastructure from the ground up — independently delivering 7 core systems (brand website, digital platform, AI skin analysis, AI skincare consultant, authorization verification platform and two WeChat mini-programs) plus an independent B2B website (That's Skin) within 12 months, backed by 4,000+ automated test cases, and connected the business loop of "skin analysis → personalized regimen → AI / human advisor follow-up → repurchase" through unified accounts and profile data.
+Joined as a full-time intern in Oct 2025 while completing studies and transitioned to a full-time role in Jul 2026, reporting to the Brand APAC Vice President. As the first engineer for Greater China in the brand business unit, built the brand's digital systems and infrastructure from the ground up — independently delivering 7 core systems (brand website, digital platform, AI skin analysis, AI skincare consultant, authorization verification platform and two WeChat mini-programs) within 12 months, backed by 4,000+ automated test cases, and connected the business loop of "skin analysis → personalized regimen → AI / human advisor follow-up → repurchase" through unified accounts and profile data. Also leads group projects including That's Skin and Co-data.
 
-- Owned planning and delivery of the brand's Greater China digital product portfolio, covering the full lifecycle of 7 core systems and 1 B2B website from requirements and design to development, launch and operations.
-- Contributed to defining the Greater China membership system with brand and operations teams — four membership tiers, benefits, points and redemption rules — and delivered it across the official website and mini-program member center, covering the points ledger, redemption and after-sales, SF Express tracking, offline purchase record adjustments and tier-benefit integration.
-- Established AI-assisted development workflows and design standards, reducing average delivery cycles by about 50% while enabling parallel multi-project delivery.
-- As technical lead, gathered requirements from product and marketing teams and translated them into delivery schedules, owning requirement reviews and iteration cadence, supporting the brand's online retail channel (official China website) from inception to launch.
-- Built the search and AI discoverability stack for the brand website and AI skin-analysis site (SEO / GEO / AEO): dynamic sitemap, AI crawler policy, Organization / Product / FAQ / HowTo JSON-LD, llms.txt / llms-full.txt, admin-maintainable product-level GEO FAQs, and Baidu / IndexNow push.
-- Lead off-site brand information governance: drive corrections, claiming and maintenance of brand introductions, profiles and related data on Baidu Baike, Meili Xiuxing and other beauty-vertical / high-authority platforms, aligning external messaging to improve credibility and discoverability in search and AI.
-- Built platform-level security and operations: OAuth 2.0 / OIDC unified authentication, TOTP 2FA and step-up verification for sensitive actions, owner approvals with four-eyes separation, audit hash chain with daily integrity anchors, database-persisted rate limiting, notification Outbox / dead-letter retries, and complete backup and recovery procedures.
-- Led ICP filing, privacy policy and user agreement drafting and versioning, and designed consent evidence chains, account-deletion cooling-off periods and cross-site data purge for data compliance, ensuring compliant launches across systems.
-- Dynamically adjusted server resources based on traffic to optimize infrastructure costs.
+- Lead planning and technology selection for the brand's Greater China digital product portfolio; design shared foundation architecture covering unified authentication, membership and points, AI capabilities, and channel verification.
+- Contribute to defining the Greater China membership system with brand and operations teams — four membership tiers, benefits, points and redemption rules; deliver the member center across the official website and mini-program, covering the points ledger, redemption and after-sales, SF Express tracking, offline purchase record adjustments and tier-benefit integration.
+- Establish AI-assisted development workflows and design standards, reducing average delivery cycles by about 50% while enabling parallel multi-project delivery.
+- As technical lead, work with product and marketing teams to break down requirements and schedules, own requirement reviews and iteration cadence, and support the launch of the brand's official China website and online retail channel from scratch.
+- Build the search and AI discoverability stack for the brand website and AI skin-analysis site (SEO / GEO / AEO), covering dynamic sitemap, AI crawler access policy, Organization / Product / FAQ / HowTo JSON-LD, llms.txt / llms-full.txt, admin-maintainable product-level GEO FAQs, and Baidu / IndexNow push.
+- Lead off-site brand information governance: drive corrections, claiming and maintenance of brand introductions, profiles and related data on Baidu Baike, Meili Xiuxing and other vertical / high-authority platforms, aligning external messaging and improving credibility and discoverability in search and AI.
+- Build platform-level security and operations: OAuth 2.0 / OIDC unified authentication, TOTP 2FA and step-up verification for sensitive actions, owner approvals with four-eyes separation, audit hash chain with daily integrity anchors, database-persisted rate limiting, notification Outbox / dead-letter retries, and complete backup and recovery procedures.
+- Lead ICP filing and the drafting and versioning of the privacy policy and user agreement; design consent evidence chains, account-deletion cooling-off periods and cross-site data purge mechanisms to ensure compliant launches across systems.
+- Dynamically adjust server resources based on traffic fluctuations to optimize infrastructure costs.
 
 ### Shanghai Lingang Jinghong Security Technology Development Co., Ltd. — R&D Intern (Jul 2025 – Sep 2025)
 
-- Independently delivered the company website end-to-end, from architecture and UI/UX design to production deployment.
-- Completed an internal MVP campus patrol management platform via secondary development on the Unitree robot dog SDK, validating product feasibility.
-- Drove the company's first internal adoption of AI Q&A tools and engaged with Baidu's official Enterprise Q&A team on business collaboration.
+- Independently delivered the company website across architecture, UI/UX design, UI assets and full-stack development, with a CMS backend for autonomous content management and first-screen load under 1.5s.
+- Completed an internal MVP campus patrol management platform via secondary development on the Unitree robot dog SDK, validating product feasibility and the path for further iteration.
+- Drove the company's first internal adoption of an AI Q&A assistant, achieving 85%+ answer accuracy with a RAG retrieval pipeline, and participated in business discussions with Baidu's Enterprise Q&A team.
+- Contributed to the exhibition hall setup and on-site implementation for the company at Chuangjing Technology Center, Lingang Group Headquarters.
 
 ## NIHPLOD Project Cluster
 
 A 7-system cluster built from scratch for the brand's Greater China business: the digital platform provides unified identity, membership, points mall and operations console; the brand website and two mini-programs are user touchpoints sharing the same accounts; the skin-analysis sub-site provides 10-dimension + 6-zone reports and product recommendations; the AI skincare consultant connects the main site's conversation platform with the sub-site's AI capabilities via HMAC-signed APIs; the BA platform independently handles dealer authorization and public verification. Main-site and skin-analysis codebases combined: 458 API routes / 124 data models / 4,000+ automated test cases.
 
-### Brand Website (nihplod.cn) — Nov 2025 – Present
+Websites: https://www.nihplod.cn · https://smart.nihplod.cn · https://ba.nihplod.cn
 
-Live: https://nihplod.cn · Independently delivered (product design · UI/UX · full-stack · deployment and operations)
+### Brand Website (www.nihplod.cn) — Nov 2025 – Present
+
+Live: https://www.nihplod.cn · Independently delivered (product design · UI/UX · full-stack · deployment and operations)
 
 - Brand Website & Shopping Experience: Built the brand portal and product content system with Next.js 16 + Prisma + PostgreSQL: product catalog and detail pages (category visibility, ingredients / benefits / usage, image galleries and related articles), third-party e-commerce referral (Tmall Global / Douyin / Xiaohongshu / WeChat Shop links and mini-program short links), user center entry (profile / skincare archive / membership / points mall / security center), and responsive layouts with loading / error boundaries; products, prices and purchase links are maintained centrally in the digital platform.
 - Content & Product Experience Design: Owned product design and authored the PRD independently; completed information architecture, interaction and UI/UX design and implemented directly in code. Built multi-step skincare ritual guides and immersive brand storytelling with Framer Motion + View Transitions, integrated the product drawer with detail pages, and delivered Journal articles / topics / RSS / legacy-slug redirects with JSON-LD (BlogPosting / CollectionPage / Blog) for long-term content operations.
@@ -107,19 +110,26 @@ Independently delivered (product design · mini-program development · deploymen
 - Lightweight Architecture Without a Custom Backend: Connects directly to the official website's OAuth 2.0 endpoints and business APIs, reusing unified accounts and member data; a custom TypeScript request layer implements access / refresh tokens, single-flight refresh and 401 replay, refresh-failure classification (invalid / transient), login-source return, forced logout for disabled accounts, and session-race fixes.
 - Cross-Client Business Loop: Shares UnionID / OAuth accounts and member points benefits with the skin-analysis mini-program; bidirectional jumps connect "skin analysis → member benefits → points redemption → repurchase"; the home screen aggregates points, membership card, skin-analysis count, and expiring-points reminders, and subscribes to shipping / spent-adjustment review messages.
 
-### That's Skin (Myskin.Today) B2B Website & Vision Engine — Jan 2026 – Feb 2026; Dec 2026 – Present
+### That's Skin Website — Jan 2026 – Feb 2026; Dec 2026 – Present
 
-Live: https://myskin.today · Independently delivered (product design · UI/UX · full-stack · AIGC visual assets · deployment and operations)
+Live: https://www.thats.skin/ · Independently led (product design · UI/UX · full-stack · AIGC visual assets · deployment and operations)
 
-- Official Site & Commercialization: Built the official B2B website of That's Skin with Next.js 16 + Tailwind CSS v4, covering product capability showcases, three B2B business-model landing pages (API integration / white-label customization / strategic partnership), API docs and an internal face-upload analysis demo; partnership inquiry forms use Upstash Redis for idempotent submission, distributed rate limiting and WeCom bot notifications.
-- Vision Engine: Includes a Python FastAPI Vision Engine using MediaPipe 468 landmarks for face quality gating, four-region masks and redness / oiliness / texture / pore feature estimation, heatmap overlays and an optional acne model; images are processed in memory only and never persisted.
+- Official Site & Commercialization: Built the official website of That's Skin with Next.js 16 + Tailwind CSS v4, covering product capability showcases, three business-model landing pages (API integration / white-label customization / strategic partnership), API docs and an internal face-upload analysis demo; partnership inquiry forms use Upstash Redis for idempotent submission, distributed rate limiting and WeCom bot notifications.
+- Embedded Vision Engine: Includes a Python FastAPI Vision Engine using MediaPipe 468 landmarks for face quality gating, four-region masks and redness / oiliness / texture / pore feature estimation, heatmap overlays and an optional acne model; images are processed in memory only and never persisted.
 - Design System & SEO: Built a custom brand design system (color / typography / spacing variables, Bento grid, light & dark themes) with AIGC visuals, scroll-aware navigation and Framer Motion interactions; site-wide metadata / OpenGraph / JSON-LD / sitemap / PWA and next/image optimization with domain whitelisting.
+
+### Co-data Creator Partnership Platform — Nov 2026 – Present
+
+Independently led (product design · full-stack · deployment and operations) · React 19 + TypeScript + Vite + Tailwind CSS v4 · FastAPI + SQLite (WAL + FTS5)
+
+- Creator Partnership Workflow: Built a creator partnership management platform for the group's business, integrating multiple data acquisition channels and connecting creator search, lead intake and account verification, manual review, partnership pipeline and email communication workflows.
+- Operations & Governance: Added job scheduling with live progress and logs, failover, cost tracking, templates and sending policies, one-click unsubscribe and suppression lists, role-based permissions, credential encryption and audit logs; includes automated tests across backend modules and frontend components.
 
 ### Shanghai Lingang Jinghong Security Technology Website System — Jul 2025 – Sep 2025
 
-Live: https://www.lingangjh.com · Independently delivered (product design · UI/UX · full-stack)
+Live: https://www.lingangjh.com · Independently delivered (product design · UI/UX · UI assets · full-stack)
 
-- Full-Stack Development & Design Delivery: Independently built the company website end-to-end with Next.js plus a CMS backend for autonomous content management, and independently designed the visual system and interaction prototypes in Figma — first-screen load under 1.5s, fully responsive across devices.
+- Full-Stack Development & Design Delivery: Independently built the company website with Next.js plus a CMS backend for autonomous content management, covering architecture, UI/UX, UI assets and full-stack development; first-screen load under 1.5s, fully responsive across devices, with Docker + Nginx deployment configuration.
 - AI Q&A & Security Architecture: Locally deployed the Wenxin/Qwen LLM-powered Q&A assistant (Weknora) with a RAG retrieval pipeline, achieving answer accuracy above 85%; implemented JWT authentication, RLS data isolation, and CSP policies for data security and access control.
 
 ## Tech Stack
@@ -149,7 +159,7 @@ School of Communication & Electronic Engineering, Information Security Technolog
 
 - GPA: 3.41/4.00
 - School Awards: 2nd-Class Scholarship for two consecutive academic years (2023–2025), Outstanding Student (2023–2024), Outstanding Graduate
-- English Proficiency: College English Test Band 4 (CET-4)
+- Languages: Chinese (native), English (College English Test Band 4, CET-4), Korean (beginner)
 - Major Courses: Network Security, Programming, Algorithms & Data Structures, Computer Architecture, Operating Systems, Database Systems, Computer Networks
 
 ## Others

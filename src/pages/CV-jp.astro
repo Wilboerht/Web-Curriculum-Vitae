@@ -1,8 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PrintFooter from "../components/PrintFooter.astro";
-import MermaidDiagram from "../components/MermaidDiagram.astro";
-import { moidasArchitecture } from "../diagrams/moidas-architecture";
 import { CONTENT_LAST_UPDATED } from "../data/site";
 import ProjectSection from "../components/ProjectSection.astro";
 import { PROJECT_DATA } from "../data/projects";
@@ -32,7 +30,7 @@ const ld = {
     "alternateName": ["王泓坤", "Hank Wong", "wilboerht", "왕홍곤"],
     "givenName": "Hongkun",
     "familyName": "Wang",
-    "description": "上海を拠点とするデジタル開発マネージャー兼フルスタックエンジニア（TypeScript / React / Next.js / AI / RAG）。Moidas（NIHPLOD）大中華圏事業センター初のエンジニアとして、ブランド公式サイト、デジタルプラットフォーム（SSO / 会員 / ポイントモール / 運営バックオフィス）、AI 肌診断、AI スキンケアアドバイザー、認証検証プラットフォーム、ミニプログラム2種をゼロから構築。",
+    "description": "上海を拠点とするデジタル開発マネージャー兼フルスタックエンジニア（TypeScript / React / Next.js / AI / RAG）。ブランド事業部の大中華圏初のエンジニアとして、ブランド公式サイト、デジタルプラットフォーム（SSO / 会員 / ポイントモール / 運営バックオフィス）、AI 肌診断、AI スキンケアアドバイザー、認証検証プラットフォーム、ミニプログラム2種をゼロから構築。",
     "email": "me@wilboerht.cn",
     "url": "https://wilboerht.com",
     "image": {
@@ -83,9 +81,9 @@ const ld = {
     "jobTitle": "デジタル開発マネージャー",
     "worksFor": {
       "@type": "Organization",
-      "@id": "https://nihplod.cn/#organization",
-      "name": "Moidas",
-      "url": "https://nihplod.cn"
+      "@id": "https://www.nihplod.cn/#organization",
+      "name": "Moidas · NIHPLOD",
+      "url": "https://www.nihplod.cn"
     },
     "hasCredential": [
       {
@@ -127,7 +125,7 @@ const ld = {
 <Layout
   title="王泓坤 - 履歴書"
   lang="ja"
-  description="王泓坤の履歴書：上海拠点のデジタル開発マネージャー兼フルスタックエンジニア。Moidas（NIHPLOD）大中華圏初のエンジニアとして、7つの基幹システムとThat's Skin B2B・Vision Engineを構築。"
+  description="王泓坤の履歴書：上海拠点のデジタル開発マネージャー兼フルスタックエンジニア。ブランド事業部の大中華圏初のエンジニアとして、7つの基幹システムとThat's Skin・Co-dataを構築。"
 >
   <Fragment slot="head">
     <script type="application/ld+json" is:inline set:html={JSON.stringify(ld, null, 2)} />
@@ -155,32 +153,26 @@ const ld = {
       <h2>職務経歴</h2>
       <div class="entry">
         <div class="entry-header entry-header--stacked">
-          <h3 class="entry-org">Moidas · NIHPLOD 大中華圏事業センター</h3>
+          <h3 class="entry-org">Moidas · NIHPLOD 事業部</h3>
           <div class="entry-meta">
             <span class="entry-role">デジタル開発マネージャー</span>
             <span class="entry-date">2025年10月 – 現在</span>
           </div>
         </div>
         <p class="entry-summary">
-          2025年10月に在学中ながらフルタイムインターンとして入社し、2026年7月に正社員へ登用。ブランド責任者に直接報告。事業センター初のエンジニアとして、プロダクト思考とAIを活用した開発ワークフローで、要件定義・設計から開発・リリースまでのフルスタック開発を独力で担当。入社後12か月で7つの基幹システム（ブランド公式サイト、デジタルプラットフォーム、AI 肌診断、AI スキンケアアドバイザー、認証検証プラットフォーム、WeChatミニプログラム2種）と独立ブランドのB2Bサイト1件（That's Skin）をゼロから構築・リリースし、4,000件以上の自動テストで支えながら、統一アカウントとプロフィールデータを通じて「肌診断 → パーソナライズされたスキンケア提案 → AI / 有人アドバイザーによるフォローアップ → リピート購入」の購買サイクルを実現。
+          2025年10月に在学中ながらフルタイムインターンとして入社し、2026年7月に正社員へ登用され、デジタル開発マネージャーに就任。ブランドAPAC副社長に報告。ブランド事業部の大中華圏初のエンジニアとして、要件定義・設計から開発・リリース・運用までのフルスタック開発を独力で担当し、AIツールを活用して開発効率を高める。12か月で7つの基幹システム（ブランド公式サイト、デジタルプラットフォーム、AI 肌診断、AI スキンケアアドバイザー、認証検証プラットフォーム、WeChatミニプログラム2種）をゼロから構築・リリースし、4,000件以上の自動テストで支えながら、統一アカウントとプロフィールデータを通じて「肌診断 → パーソナライズされたスキンケア提案 → AI / 有人アドバイザーによるフォローアップ → リピート購入」の購買サイクルを実現。また、That's SkinやCo-dataなどのグループプロジェクトを主導。
         </p>
         <ul class="project-points">
-          <li>大中華圏におけるブランドのデジタルプロダクト群について、企画・技術選定・フルスタック開発を統括。7つの基幹システムとB2Bサイト1件の要件定義、設計、開発、リリース、運用まで全ライフサイクルを担当。</li>
-          <li>ブランド・運営チームと協力し、4段階の会員ランク、特典、ポイント、交換ルールを含む大中華圏向け会員制度の策定に貢献。公式サイトとミニプログラムの会員センターに実装し、ポイント台帳、交換とアフターサービス、SF Express追跡、オフライン購入履歴の後付け登録、ランク特典連動を整備。</li>
+          <li>大中華圏におけるブランドのデジタルプロダクト群について、企画・技術選定を主導し、統合認証、会員ポイント、AI 機能、チャネル検証などの共通基盤アーキテクチャを設計。</li>
+          <li>大中華圏向け会員制度の策定に参加し、ブランド・運営チームと協力して4段階の会員ランク、特典、ポイント、交換ルールを設計。公式サイトとミニプログラムに会員センターを展開し、ポイント台帳、交換とアフターサービス、SF Express追跡、オフライン購入履歴の後付け登録、ランク特典連動を整備。</li>
           <li>AIを活用した開発ワークフローとデザイン標準を確立し、平均開発期間を約50%短縮すると同時に、複数プロジェクトの並行開発を支援。</li>
-          <li>技術リードとして、プロダクト・マーケティングチームからの要件を集約して納期計画に落とし込み、要件レビューとイテレーションの進行を管理。ブランドのオンライン直販チャネル（中国公式サイト）の立ち上げを支援。</li>
-          <li>ブランド公式サイトと AI 肌診断サイトの検索・AI 可発見性基盤（SEO / GEO / AEO）を構築。動的 sitemap、AI クローラー戦略、Organization / Product / FAQ / HowTo の JSON-LD、llms.txt / llms-full.txt、管理画面で更新可能な製品別 GEO FAQ、Baidu / IndexNow プッシュを実装。</li>
-          <li>サイト外のブランド情報ガバナンスを主導：Baidu百科事典、美麗修行（Meili Xiuxing）および複数のビューティー特化・高権威プラットフォームにおけるブランド紹介・基本情報・関連データの修正、クレーム申請、保守を推進し、対外メッセージを統一して検索・AI での信頼性と可発見性を向上。</li>
+          <li>技術リードとしてプロダクト・マーケティングチームと連携して要件とスケジュールを分解し、要件レビューとイテレーションの進行を主導。ブランドの中国公式サイトおよびオンライン直販チャネルの立ち上げを支援。</li>
+          <li>ブランド公式サイトと AI 肌診断サイトの検索・AI 可発見性基盤（SEO / GEO / AEO）を構築。動的 sitemap、AI クローラーアクセスポリシー、Organization / Product / FAQ / HowTo の JSON-LD、llms.txt / llms-full.txt、管理画面で更新可能な製品別 GEO FAQ、Baidu / IndexNow プッシュを実装。</li>
+          <li>サイト外のブランド情報ガバナンスを主導：Baidu百科事典、美麗修行（Meili Xiuxing）および複数の特化・高権威プラットフォームにおけるブランド紹介・基本情報・関連データの修正、クレーム申請、保守を推進し、対外メッセージを統一して検索・AI での信頼性と可発見性を向上。</li>
           <li>プラットフォームレベルのセキュリティと運用基盤を構築：OAuth 2.0 / OIDC 統合認証、TOTP二要素認証と重要操作のStep-up、Owner承認と四眼分離、監査ハッシュチェーンと日次整合性アンカー、データベース永続化のレート制限、通知Outbox / デッドレターリトライ、完全なバックアップ・復旧手順。</li>
-          <li>ICP届出、プライバシーポリシー・利用規約の起草とバージョン管理を主導し、同意証跡チェーン、アカウント削除のクーリングオフ、サイト横断データ削除などのデータコンプライアンス設計を完了し、各システムのコンプライアンスを確保。</li>
-          <li>トラフィックに応じてサーバーリソースを動的に調整し、インフラコストを最適化。</li>
+          <li>ICP届出、プライバシーポリシー・利用規約の起草とバージョン管理を主導し、同意証跡チェーン、アカウント削除のクーリングオフ、サイト横断データ削除の仕組みを設計し、各システムのコンプライアンスを確保。</li>
+          <li>トラフィックの変動に応じてサーバーリソースを動的に調整し、インフラコストを最適化。</li>
         </ul>
-        <MermaidDiagram
-          code={moidasArchitecture.ja}
-          alt="Moidas大中華圏デジタルシステムの構成図：SSOがブランド公式サイトとデジタルプラットフォーム、AI 肌診断、AI スキンケアアドバイザー、WeChatミニプログラム2種、BA認証検証プラットフォームを接続"
-          zoomLabel="拡大表示"
-          closeLabel="閉じる"
-        />
       </div>
       <div class="entry">
         <div class="entry-header entry-header--stacked">
@@ -191,9 +183,10 @@ const ld = {
           </div>
         </div>
         <ul class="project-points">
-          <li>アーキテクチャ設計、UI/UXデザインから本番環境へのデプロイまで、企業公式サイトの全工程を独力で担当。</li>
-          <li>Unitreeロボット犬SDKの二次開発により、構内巡回管理プラットフォームの社内MVPを完成させ、製品の実現可能性を検証。</li>
-          <li>AI Q&amp;Aツールの社内初導入を推進し、百度公式の企業向けQ&amp;Aチームとの業務連携に参画。</li>
+          <li>企業公式サイトのアーキテクチャ設計、UI/UXデザイン、UI素材、フルスタック開発を独力で担当。CMS バックエンドによるコンテンツの自主運用とファーストビュー表示 1.5 秒未満を実現。</li>
+          <li>Unitreeロボット犬SDKの二次開発により、構内巡回管理プラットフォームの社内MVPを完成させ、製品の実現可能性と今後の改善方針を検証。</li>
+          <li>AI Q&amp;Aアシスタントの社内初導入を推進し、RAG検索パイプラインで85%+の回答精度を達成。百度公式の企業向けQ&amp;Aチームとの業務連携に参画。</li>
+          <li>臨港グループ本社の創晶科技中心（Chuangjing Technology Center）にて、会社の展示場設営や現場実装などを担当。</li>
         </ul>
       </div>
     </section>
@@ -293,6 +286,10 @@ const ld = {
       <div class="skills-row">
         <span class="skills-label">英語：</span>
         <span class="skills-content">大学英語4級（CET-4）</span>
+      </div>
+      <div class="skills-row">
+        <span class="skills-label">韓国語：</span>
+        <span class="skills-content">入門</span>
       </div>
     </section>
 

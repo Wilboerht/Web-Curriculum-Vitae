@@ -1,8 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PrintFooter from "../components/PrintFooter.astro";
-import MermaidDiagram from "../components/MermaidDiagram.astro";
-import { moidasArchitecture } from "../diagrams/moidas-architecture";
 import { CONTENT_LAST_UPDATED } from "../data/site";
 import ProjectSection from "../components/ProjectSection.astro";
 import { PROJECT_DATA } from "../data/projects";
@@ -32,7 +30,7 @@ const ld = {
     "alternateName": ["王泓坤", "Hank Wong", "wilboerht", "왕홍곤"],
     "givenName": "Hongkun",
     "familyName": "Wang",
-    "description": "상하이에 거주하는 디지털 개발 매니저이자 풀스택 엔지니어(TypeScript / React / Next.js / AI / RAG). Moidas(NIHPLOD) 중화권 사업 센터의 첫 엔지니어로 브랜드 공식 사이트, 디지털 플랫폼(SSO / 멤버십 / 포인트 샵 / 운영 백오피스), AI 피부 측정, AI 스킨케어 어드바이저, 인증 검증 플랫폼, 미니프로그램 2종을 처음부터 구축.",
+    "description": "상하이에 거주하는 디지털 개발 매니저이자 풀스택 엔지니어(TypeScript / React / Next.js / AI / RAG). 브랜드 사업부 중화권 첫 엔지니어로 브랜드 공식 사이트, 디지털 플랫폼(SSO / 멤버십 / 포인트 샵 / 운영 백오피스), AI 피부 측정, AI 스킨케어 어드바이저, 인증 검증 플랫폼, 미니프로그램 2종을 처음부터 구축.",
     "email": "me@wilboerht.cn",
     "url": "https://wilboerht.com",
     "image": {
@@ -83,9 +81,9 @@ const ld = {
     "jobTitle": "디지털 개발 매니저",
     "worksFor": {
       "@type": "Organization",
-      "@id": "https://nihplod.cn/#organization",
-      "name": "모이다스",
-      "url": "https://nihplod.cn"
+      "@id": "https://www.nihplod.cn/#organization",
+      "name": "Moidas · NIHPLOD",
+      "url": "https://www.nihplod.cn"
     },
     "hasCredential": [
       {
@@ -127,7 +125,7 @@ const ld = {
 <Layout
   title="Hongkun Wang - 이력서"
   lang="ko"
-  description="Hongkun Wang 이력서: 상하이 거주 디지털 개발 매니저·풀스택 엔지니어. Moidas(NIHPLOD) 중화권 첫 엔지니어로 7개 핵심 시스템과 That's Skin B2B·Vision Engine을 구축."
+  description="Hongkun Wang 이력서: 상하이 거주 디지털 개발 매니저·풀스택 엔지니어. 브랜드 사업부 중화권 첫 엔지니어로 7개 핵심 시스템과 That's Skin·Co-data를 구축."
 >
   <Fragment slot="head">
     <script type="application/ld+json" is:inline set:html={JSON.stringify(ld, null, 2)} />
@@ -155,32 +153,26 @@ const ld = {
       <h2>경력</h2>
       <div class="entry">
         <div class="entry-header entry-header--stacked">
-          <h3 class="entry-org">모이다스 · NIHPLOD 중화권 사업 센터</h3>
+          <h3 class="entry-org">Moidas · NIHPLOD 사업부</h3>
           <div class="entry-meta">
             <span class="entry-role">디지털 개발 매니저</span>
             <span class="entry-date">2025년 10월 – 현재</span>
           </div>
         </div>
         <p class="entry-summary">
-          2025년 10월 재학 중 풀타임 인턴으로 합류, 2026년 7월 정규직으로 전환해 브랜드 책임자에게 직접 보고; 사업 센터 최초의 엔지니어로서 제품 관점과 AI 보조 개발을 바탕으로 요구사항·디자인·개발·출시까지 풀스택 개발과 출시를 독립 수행. 입사 후 12개월 동안 7개 핵심 시스템(브랜드 공식 사이트, 디지털 플랫폼, AI 피부 측정, AI 스킨케어 어드바이저, 인증 검증 플랫폼, 위챗 미니프로그램 2종)과 독립 브랜드 B2B 웹사이트 1개(That's Skin)를 처음부터 구축·출시했고, 4,000+ 자동화 테스트 케이스로 뒷받침하며 통합 계정 및 프로필 데이터로 「피부 측정 → 맞춤 솔루션 → AI / 사람 어드바이저 팔로업 → 재구매」 선순환 구조를 완성.
+          2025년 10월 재학 중 풀타임 인턴으로 합류, 2026년 7월 정규직으로 전환해 디지털 개발 매니저 직책을 맡고 브랜드 APAC 부사장에게 보고; 브랜드 사업부 중화권 첫 엔지니어로서 요구사항·디자인·개발·출시·운영까지 풀스택 딜리버리를 독립 수행하고, AI 도구를 활용해 개발 효율을 높임. 12개월 동안 7개 핵심 시스템(브랜드 공식 사이트, 디지털 플랫폼, AI 피부 측정, AI 스킨케어 어드바이저, 인증 검증 플랫폼, 위챗 미니프로그램 2종)을 처음부터 구축·출시하고, 4,000+ 자동화 테스트로 뒷받침하며 통합 계정 및 프로필 데이터로 「피부 측정 → 맞춤 솔루션 → AI / 사람 어드바이저 팔로업 → 재구매」 선순환 구조를 완성. 또한 That's Skin, Co-data 등 그룹 프로젝트를 주도.
         </p>
         <ul class="project-points">
-          <li>브랜드 중화권 디지털 제품 매트릭스의 기획, 기술 선정 및 풀스택 딜리버리 총괄; 7개 핵심 시스템과 B2B 웹사이트 1개의 요구사항·디자인·개발·출시·운영 전 과정을 아우르는 수명 주기 관리.</li>
-          <li>브랜드 중화권 멤버십 체계 수립에 참여하여 브랜드·운영 팀과 함께 4단계 회원 등급, 혜택, 포인트 및 교환 규칙을 설계하고 공식 사이트 / 미니프로그램 멤버십 센터에 구현 — 포인트 원장, 교환과 사후 서비스, 순펑 물류, 오프라인 구매 보정, 등급 혜택 연동 포함.</li>
+          <li>브랜드 중화권 디지털 제품 매트릭스의 기획과 기술 선정을 주도하고, 통합 인증·멤버십 포인트·AI 기능·채널 검증 등 공통 기반 아키텍처를 설계.</li>
+          <li>중화권 멤버십 체계 수립에 참여해 브랜드·운영 팀과 함께 4단계 회원 등급, 혜택, 포인트 및 교환 규칙을 설계; 공식 사이트와 미니프로그램에 멤버십 센터를 출시해 포인트 원장, 교환과 사후 서비스, 순펑 물류, 오프라인 구매 보정, 등급 혜택 연동을 지원.</li>
           <li>AI 보조 개발 워크플로우 및 디자인 표준 수립, 평균 개발 기간 약 50% 단축, 다수 프로젝트 병렬 진행 지원.</li>
-          <li>기술 리드로서 제품·마케팅 팀의 요구사항을 취합해 납기 계획으로 구체화하고 요구사항 리뷰와 이터레이션 주기를 주도, 브랜드 온라인 판매 채널(중국 공식 사이트)의 론칭을 지원.</li>
-          <li>브랜드 공식 사이트와 AI 피부 측정 사이트의 검색 및 AI 발견 가능성 체계(SEO / GEO / AEO)를 구축: 동적 sitemap, AI 크롤러 전략, Organization / Product / FAQ / HowTo JSON-LD, llms.txt / llms-full.txt, 관리자에서 유지보수 가능한 제품별 GEO FAQ, Baidu / IndexNow 푸시.</li>
-          <li>사이트 외 브랜드 정보 거버넌스 주도: Baidu Baike, Meili Xiuxing(메이리슈싱) 및 여러 뷰티 버티컬 / 고권위 플랫폼의 브랜드 소개·기본 정보·관련 데이터 수정, 점유(클레임), 유지보수를 추진해 대외 브랜드 메시지를 통일하고 검색 및 AI 환경의 신뢰도와 발견 가능성을 개선.</li>
+          <li>기술 리드로서 제품·마케팅 팀과 요구사항 및 일정을 구체화하고 요구사항 리뷰와 이터레이션 주기를 주도해 브랜드 중국 공식 사이트와 온라인 판매 채널의 론칭을 지원.</li>
+          <li>브랜드 공식 사이트와 AI 피부 측정 사이트의 검색 및 AI 발견 가능성 체계(SEO / GEO / AEO)를 구축: 동적 sitemap, AI 크롤러 접근 정책, Organization / Product / FAQ / HowTo JSON-LD, llms.txt / llms-full.txt, 관리자에서 유지보수 가능한 제품별 GEO FAQ, Baidu / IndexNow 푸시 포함.</li>
+          <li>사이트 외 브랜드 정보 거버넌스 주도: Baidu Baike, Meili Xiuxing(메이리슈싱) 및 여러 버티컬 / 고권위 플랫폼의 브랜드 소개·기본 정보·관련 데이터 수정, 클레임, 유지보수를 추진해 대외 메시지를 통일하고 검색 및 AI 환경의 신뢰도와 발견 가능성을 개선.</li>
           <li>플랫폼 수준 보안 및 운영 체계 구축: OAuth 2.0 / OIDC 통합 인증, TOTP 2단계 인증과 민감 작업 Step-up, Owner 승인과 상호 견제, 감사 해시 체인과 일일 무결성 앵커, 데이터베이스 기반 레이트 리미팅, 알림 Outbox / 데드레터 재시도, 완전한 백업 및 복구 절차.</li>
-          <li>ICP 등록, 개인정보 보호정책 및 이용약관 초안 작성과 버전 관리 주도, 동의 증빙 체인, 계정 삭제 냉각기, 사이트 간 데이터 삭제 등 데이터 컴플라이언스 설계를 완료해 여러 시스템의 컴플라이언스 준수 론칭을 보장.</li>
-          <li>트래픽에 따라 서버 리소스를 동적으로 조정해 인프라 비용을 최적화.</li>
+          <li>ICP 등록, 개인정보 보호정책 및 이용약관 초안 작성과 버전 관리를 주도하고, 동의 증빙 체인·계정 삭제 냉각기·사이트 간 데이터 삭제 메커니즘을 설계해 여러 시스템의 컴플라이언스 론칭을 보장.</li>
+          <li>트래픽 변동에 따라 서버 리소스를 동적으로 조정해 인프라 비용을 최적화.</li>
         </ul>
-        <MermaidDiagram
-          code={moidasArchitecture.kr}
-          alt="모이다스 중화권 디지털 시스템 아키텍처: SSO가 브랜드 공식 사이트와 디지털 플랫폼, AI 피부 측정, AI 스킨케어 어드바이저, 위챗 미니프로그램 2종, BA 인증 검증 플랫폼을 연결"
-          zoomLabel="크게 보기"
-          closeLabel="닫기"
-        />
       </div>
       <div class="entry">
         <div class="entry-header entry-header--stacked">
@@ -191,9 +183,10 @@ const ld = {
           </div>
         </div>
         <ul class="project-points">
-          <li>기업 웹사이트 전 과정(아키텍처, UI/UX, 풀스택 개발, 프로덕션 배포) 딜리버리 독립 완료.</li>
-          <li>Unitree 로봇견 SDK 기반 2차 개발로 단지 순찰 관리 제어 플랫폼 사내 초기 버전 완성, 제품 타당성 검증.</li>
-          <li>AI Q&amp;A 어시스턴트의 사내 최초 도입을 주도하고, 기업과 바이두 공식 기업 Q&amp;A 팀 간의 업무 협업에 참여.</li>
+          <li>기업 웹사이트의 아키텍처 설계, UI/UX 디자인, UI 에셋, 풀스택 개발을 독립 수행; 콘텐츠 자율 관리를 위한 CMS 백엔드 구축, 첫 화면 로딩 1.5초 미만.</li>
+          <li>Unitree 로봇견 SDK 기반 2차 개발로 단지 순찰 관리 제어 플랫폼 사내 MVP 완성, 제품 타당성과 후속 고도화 방향 검증.</li>
+          <li>AI Q&amp;A 어시스턴트의 사내 최초 도입을 주도해 RAG 검색 파이프라인으로 85%+ 답변 정확도 달성, 기업과 바이두 공식 기업 Q&amp;A 팀 간의 업무 협업에 참여.</li>
+          <li>린강그룹 본사 Chuangjing Technology Center에서 회사 전시장 연출 및 현장 구현 업무 참여.</li>
         </ul>
       </div>
     </section>
@@ -294,6 +287,10 @@ const ld = {
       <div class="skills-row">
         <span class="skills-label">영어:</span>
         <span class="skills-content">대학 영어 4급(CET-4)</span>
+      </div>
+      <div class="skills-row">
+        <span class="skills-label">한국어:</span>
+        <span class="skills-content">입문</span>
       </div>
     </section>
 

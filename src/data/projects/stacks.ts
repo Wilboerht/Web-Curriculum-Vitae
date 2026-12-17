@@ -7,4 +7,8 @@ export const PROJECT_STACKS: Record<string, string> = {
     "OAuth 2.0 / OIDC · JWT (RS256) · PKCE / DPoP · Next.js 16 · Prisma · PostgreSQL · Redis",
   "ai-skincare-advisor":
     "Next.js 16 · Prisma · PostgreSQL · Redis · Qwen3-VL / DeepSeek · face-api.js",
+  codata:
+    "React 19 · TypeScript · Vite · Tailwind CSS v4 · FastAPI · SQLite (WAL + FTS5) · SMTP / Microsoft 365 OAuth",
+  "lingangjh-website":
+    "Next.js 15 · React 19 · TypeScript · Tailwind CSS · Prisma · SQLite · NextAuth.js · Docker · Nginx",
 };

@@ -17,6 +17,7 @@ export interface Project {
   owner: string;
   logo?: string;
   link?: ProjectLink;
+  links?: ProjectLink[];
   summary: string;
   diagram?: boolean;
   diagramAlt?: string;

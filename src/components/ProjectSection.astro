@@ -14,6 +14,8 @@ const hrefFor = (slug: string) => `${localeInfo.path}projects/${slug}/`;
 
 const featured = projects.filter((project) => project.details?.length);
 const extra = projects.filter((project) => !project.details?.length);
+const linksFor = (project: Project) =>
+  project.links ?? (project.link ? [project.link] : []);
 ---
 
 <section>
@@ -42,27 +44,19 @@ const extra = projects.filter((project) => !project.details?.length);
         </div>
         <div class="project-meta">
           <span class="project-meta-owner">{project.owner}</span>
-          {project.link && (
+          {linksFor(project).map((link) => (
             <a
-              href={project.link.href}
+              href={link.href}
               target="_blank"
               rel="noopener noreferrer"
               class="project-meta-link"
             >
-              <span>{project.link.label}</span>
+              <span>{link.label}</span>
               <svg class="project-meta-link__icon" aria-hidden="true"><use href="#icon-external"></use></svg>
             </a>
-          )}
+          ))}
         </div>
         <p class="project-summary">{project.summary}</p>
-        <a
-          class="project-more"
-          href={hrefFor(project.slug)}
-          aria-label={`${ui.detailsAriaPrefix}${project.name}`}
-        >
-          <svg class="project-more__icon" aria-hidden="true"><use href="#icon-file-text"></use></svg>
-          {ui.detailsLabel}
-        </a>
       </div>
     ))
   }
@@ -78,17 +72,17 @@ const extra = projects.filter((project) => !project.details?.length);
             </div>
             <div class="project-meta">
               <span class="project-meta-owner">{project.owner}</span>
-              {project.link && (
+              {linksFor(project).map((link) => (
                 <a
-                  href={project.link.href}
+                  href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="project-meta-link"
                 >
-                  <span>{project.link.label}</span>
+                  <span>{link.label}</span>
                   <svg class="project-meta-link__icon" aria-hidden="true"><use href="#icon-external"></use></svg>
                 </a>
-              )}
+              ))}
             </div>
             <p class="project-summary">{project.summary}</p>
           </div>

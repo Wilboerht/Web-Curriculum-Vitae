@@ -59,6 +59,10 @@ h1 {
 }
 .entry-header.entry-header--stacked {
   display: block;
+  margin-bottom: 12px;
+}
+.entry-header--stacked .entry-meta {
+  margin-top: 4px;
 }
 .entry-meta {
   display: flex;
