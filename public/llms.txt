@@ -1,11 +1,11 @@
 # Hongkun Wang (王泓坤) — CV
 
-> Digital Development Manager and full-stack engineer based in Shanghai, China. Specializes in TypeScript / React / Next.js, Node.js / FastAPI, and LLM / RAG applications. As the first engineer of Moidas' Greater China division, built the brand's official website & membership platform, unified SSO, AI skincare advisor, WeChat AI customer service, brand authorization platform, AI skin-analysis mini-program, and member-center mini-program from the ground up — 7 core systems plus a B2B website within 12 months, backed by 3,700+ automated test cases.
+> Digital Development Manager and full-stack engineer based in Shanghai, China. Specializes in TypeScript / React / Next.js, Node.js / FastAPI, and LLM / RAG applications. As the first engineer of Moidas' Greater China division, built the brand website, digital platform (SSO / membership / points mall / operations), AI skin analysis, AI skincare consultant (AI + human), authorization verification platform, and two WeChat mini-programs from the ground up — 7 core systems plus an independent B2B website within 12 months, backed by 4,000+ automated test cases.
 
 Key facts:
 
 - Also known as: Hank Wong · wilboerht · 王泓坤
-- Last updated: 2026-11-16
+- Last updated: 2026-12-17
 - Current role: Digital Development Manager at Moidas (NIHPLOD Greater China Division), Oct 2025 – present
 - Location: Shanghai, China
 - Contact: me@wilboerht.cn
@@ -14,7 +14,7 @@ Key facts:
 - GitHub: https://github.com/wilboerht · X: https://x.com/wilboerht · LinkedIn: https://www.linkedin.com/in/wilboerht/
 - Education: Shanghai Scientific and Technical Vocational College (2023–2026), Information Security Technology Application, Associate Degree, GPA 3.41/4.00
 - Languages: Chinese (native), English (CET-4)
-- Core skills: TypeScript, React, Next.js, Vue 3, uni-app, WeChat Mini Program, Canvas 2D, Node.js, FastAPI, Prisma, PostgreSQL, Redis, OAuth 2.0 / OIDC, LLM integration, RAG, SEO, GEO, AEO, JSON-LD structured data, dynamic sitemap, llms.txt, Baidu push, IndexNow, Docker, Linux, Nginx, product design (PRD), UI/UX design, interaction design, design review, design-to-code
+- Core skills: TypeScript, React, Next.js, Vue 3, uni-app, WeChat Mini Program, WeChat VisionKit, Canvas 2D, Node.js, FastAPI, Prisma, PostgreSQL, Redis, OAuth 2.0 / OIDC, PKCE / DPoP, LLM integration (Qwen / DeepSeek), RAG, AI cost engineering, SEO, GEO, AEO, JSON-LD structured data, dynamic sitemap, llms.txt, Baidu push, IndexNow, Docker, Linux, Nginx, PM2, product design (PRD), UI/UX design, interaction design, design review, design-to-code
 
 ## CV pages (multilingual)
 
@@ -32,4 +32,4 @@ Key facts:
 
 ## 中文摘要
 
-王泓坤，常驻上海的数字开发经理、全栈工程师，专注 TypeScript / React / Next.js 与 AI / RAG。作为 Moidas（NIHPLOD）大中华区首位工程师，12 个月内从零搭建并上线 7 个核心系统与 1 个 B2B 官网、3,700+ 自动化测试，覆盖品牌官网与会员平台、统一认证（SSO）、AI 护肤顾问、企微 AI 客服、授权验真平台、AI 测肤小程序与会员中心小程序，并构建 SEO / GEO / AEO 搜索与 AI 可发现性体系。详见 [简体中文简历](https://cv.wilboerht.com/CV-cn/)。
+王泓坤，常驻上海的数字开发经理、全栈工程师，专注 TypeScript / React / Next.js 与 AI / RAG。作为 Moidas（NIHPLOD）大中华区首位工程师，12 个月内从零搭建并上线 7 个核心系统（品牌官网、数字中台、AI 测肤、AI 护肤顾问、授权验真平台与两个微信小程序）与 1 个独立 B2B 官网（That's Skin），累计 4,000+ 自动化测试，并构建 SEO / GEO / AEO 搜索与 AI 可发现性体系。详见 [简体中文简历](https://cv.wilboerht.com/CV-cn/)。

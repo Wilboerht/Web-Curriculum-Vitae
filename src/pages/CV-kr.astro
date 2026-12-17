@@ -32,7 +32,7 @@ const ld = {
     "alternateName": ["王泓坤", "Hank Wong", "wilboerht", "왕홍곤"],
     "givenName": "Hongkun",
     "familyName": "Wang",
-    "description": "상하이에 거주하는 디지털 개발 매니저이자 풀스택 엔지니어(TypeScript / React / Next.js / AI / RAG). Moidas(NIHPLOD) 중화권 사업 센터의 첫 엔지니어로 브랜드 공식 사이트, 멤버십·포인트 체계, 통합 인증(SSO), AI 스킨케어 어드바이저, 위챗워크(WeCom) AI 고객서비스, 인증 검증 플랫폼, 미니프로그램 2종을 처음부터 구축.",
+    "description": "상하이에 거주하는 디지털 개발 매니저이자 풀스택 엔지니어(TypeScript / React / Next.js / AI / RAG). Moidas(NIHPLOD) 중화권 사업 센터의 첫 엔지니어로 브랜드 공식 사이트, 디지털 플랫폼(SSO / 멤버십 / 포인트 샵 / 운영 백오피스), AI 피부 측정, AI 스킨케어 어드바이저, 인증 검증 플랫폼, 미니프로그램 2종을 처음부터 구축.",
     "email": "me@wilboerht.cn",
     "url": "https://wilboerht.com",
     "image": {
@@ -69,7 +69,11 @@ const ld = {
       "PostgreSQL",
       "Redis",
       "Large Language Models",
+      "Qwen / DeepSeek",
       "RAG",
+      "OAuth 2.0 / OIDC",
+      "위챗 미니프로그램",
+      "WeChat VisionKit",
       "SEO",
       "GEO (Generative Engine Optimization)",
       "AEO (Answer Engine Optimization)",
@@ -120,7 +124,11 @@ const ld = {
 };
 ---
 
-<Layout title="Hongkun Wang - 이력서" lang="ko">
+<Layout
+  title="Hongkun Wang - 이력서"
+  lang="ko"
+  description="Hongkun Wang 이력서: 상하이 거주 디지털 개발 매니저·풀스택 엔지니어. Moidas(NIHPLOD) 중화권 첫 엔지니어로 7개 핵심 시스템과 That's Skin B2B·Vision Engine을 구축."
+>
   <Fragment slot="head">
     <script type="application/ld+json" is:inline set:html={JSON.stringify(ld, null, 2)} />
   </Fragment>
@@ -154,20 +162,21 @@ const ld = {
           </div>
         </div>
         <p class="entry-summary">
-          2025년 10월 재학 중 풀타임 인턴으로 합류, 2026년 7월 정규직으로 전환해 브랜드 책임자에게 직접 보고; 사업 센터 최초의 엔지니어로서 제품 관점과 AI 보조 개발을 바탕으로 요구사항·디자인·개발·출시까지 풀스택 개발과 출시를 독립 수행. 입사 후 12개월 동안 7개 핵심 시스템을 처음부터 구축·출시했고(미니프로그램 2종은 지속 개선 중, B2B 웹사이트 1개 별도 납품), 3,700+ 자동화 테스트 케이스로 뒷받침하며 통합 계정 및 프로필 데이터로 「피부 측정 → 맞춤 솔루션 → 7×24 AI 어드바이저 팔로업 → 재구매」 선순환 구조를 완성.
+          2025년 10월 재학 중 풀타임 인턴으로 합류, 2026년 7월 정규직으로 전환해 브랜드 책임자에게 직접 보고; 사업 센터 최초의 엔지니어로서 제품 관점과 AI 보조 개발을 바탕으로 요구사항·디자인·개발·출시까지 풀스택 개발과 출시를 독립 수행. 입사 후 12개월 동안 7개 핵심 시스템(브랜드 공식 사이트, 디지털 플랫폼, AI 피부 측정, AI 스킨케어 어드바이저, 인증 검증 플랫폼, 위챗 미니프로그램 2종)과 독립 브랜드 B2B 웹사이트 1개(That's Skin)를 처음부터 구축·출시했고, 4,000+ 자동화 테스트 케이스로 뒷받침하며 통합 계정 및 프로필 데이터로 「피부 측정 → 맞춤 솔루션 → AI / 사람 어드바이저 팔로업 → 재구매」 선순환 구조를 완성.
         </p>
         <ul class="project-points">
           <li>브랜드 중화권 디지털 제품 매트릭스의 기획, 기술 선정 및 풀스택 딜리버리 총괄; 7개 핵심 시스템과 B2B 웹사이트 1개의 요구사항·디자인·개발·출시·운영 전 과정을 아우르는 수명 주기 관리.</li>
-          <li>브랜드 중화권 멤버십 체계 수립에 참여하여 브랜드·운영 팀과 함께 4단계 회원 등급, 혜택, 포인트 및 교환 규칙을 설계하고 공식 사이트 / 미니프로그램 멤버십 센터에 구현하여 회원 유지 및 재구매 지원.</li>
+          <li>브랜드 중화권 멤버십 체계 수립에 참여하여 브랜드·운영 팀과 함께 4단계 회원 등급, 혜택, 포인트 및 교환 규칙을 설계하고 공식 사이트 / 미니프로그램 멤버십 센터에 구현 — 포인트 원장, 교환과 사후 서비스, 순펑 물류, 오프라인 구매 보정, 등급 혜택 연동 포함.</li>
           <li>AI 보조 개발 워크플로우 및 디자인 표준 수립, 평균 개발 기간 약 50% 단축, 다수 프로젝트 병렬 진행 지원.</li>
           <li>기술 리드로서 제품·마케팅 팀의 요구사항을 취합해 납기 계획으로 구체화하고 요구사항 리뷰와 이터레이션 주기를 주도, 브랜드 온라인 판매 채널(중국 공식 사이트)의 론칭을 지원.</li>
           <li>브랜드 공식 사이트와 AI 피부 측정 사이트의 검색 및 AI 발견 가능성 체계(SEO / GEO / AEO)를 구축: 동적 sitemap, AI 크롤러 전략, Organization / Product / FAQ / HowTo JSON-LD, llms.txt / llms-full.txt, 관리자에서 유지보수 가능한 제품별 GEO FAQ, Baidu / IndexNow 푸시.</li>
-          <li>ICP 등록, 개인정보 보호정책 및 이용약관 초안 작성 주도, 데이터 컴플라이언스 심사를 완료해 여러 시스템의 컴플라이언스 준수 론칭을 보장.</li>
+          <li>플랫폼 수준 보안 및 운영 체계 구축: OAuth 2.0 / OIDC 통합 인증, TOTP 2단계 인증과 민감 작업 Step-up, Owner 승인과 상호 견제, 감사 해시 체인과 일일 무결성 앵커, 데이터베이스 기반 레이트 리미팅, 알림 Outbox / 데드레터 재시도, 완전한 백업 및 복구 절차.</li>
+          <li>ICP 등록, 개인정보 보호정책 및 이용약관 초안 작성과 버전 관리 주도, 동의 증빙 체인, 계정 삭제 냉각기, 사이트 간 데이터 삭제 등 데이터 컴플라이언스 설계를 완료해 여러 시스템의 컴플라이언스 준수 론칭을 보장.</li>
           <li>트래픽에 따라 서버 리소스를 동적으로 조정해 인프라 비용을 최적화.</li>
         </ul>
         <MermaidDiagram
           code={moidasArchitecture.kr}
-          alt="모이다스 중화권 디지털 시스템 아키텍처: 통합 SSO가 공식 사이트, AI 피부 측정, AI 고객서비스, 인증 검증 시스템을 연결"
+          alt="모이다스 중화권 디지털 시스템 아키텍처: SSO가 브랜드 공식 사이트와 디지털 플랫폼, AI 피부 측정, AI 스킨케어 어드바이저, 위챗 미니프로그램 2종, BA 인증 검증 플랫폼을 연결"
           zoomLabel="크게 보기"
           closeLabel="닫기"
         />
@@ -194,15 +203,15 @@ const ld = {
       <h2>기술 스택</h2>
       <div class="skills-row">
         <span class="skills-label">프론트엔드 &amp; 미니프로그램:</span>
-        <span class="skills-content">TypeScript · React · Next.js · Vue 3 · uni-app · 위챗 미니프로그램 · Tailwind CSS · Canvas 2D</span>
+        <span class="skills-content">TypeScript · React · Next.js · Vue 3 · uni-app · 위챗 미니프로그램(네이티브 / TypeScript) · WeChat VisionKit · Tailwind CSS · Canvas 2D · Framer Motion</span>
       </div>
       <div class="skills-row">
         <span class="skills-label">백엔드 &amp; 데이터:</span>
-        <span class="skills-content">Node.js · Python (FastAPI) · Prisma · PostgreSQL · Redis · RESTful API</span>
+        <span class="skills-content">Node.js · Python (FastAPI) · Prisma · PostgreSQL · Redis · RESTful API · 멱등성 및 상태 머신 · 메시지 Outbox / 재시도 큐</span>
       </div>
       <div class="skills-row">
         <span class="skills-label">AI 엔지니어링:</span>
-        <span class="skills-content">LLM 통합 · 비전 기반 피부 분석 · RAG · 프롬프트 / 지식베이스 · AI 비용 엔지니어링(서킷 브레이커 / 예산 상한) · 모델 평가 &amp; 회귀 테스트 · AI 보조 개발(Claude Code / Codex)</span>
+        <span class="skills-content">Qwen / DeepSeek LLM 통합 · 비전 기반 피부 분석(face-api / MediaPipe) · RAG · 프롬프트 / 지식베이스 · AI 비용 엔지니어링(큐 / 서킷 브레이커 / 예산 상한 / 멀티 키 폴백) · 모델 평가 &amp; 회귀 테스트 · AI 보조 개발(Claude Code / Codex)</span>
       </div>
       <div class="skills-row">
         <span class="skills-label">검색 및 AI 발견 가능성:</span>
@@ -210,11 +219,11 @@ const ld = {
       </div>
       <div class="skills-row">
         <span class="skills-label">엔지니어링 &amp; 플랫폼:</span>
-        <span class="skills-content">Linux · Docker · Nginx · CDN · 자동화 테스트(단위 / 통합 / 회귀)</span>
+        <span class="skills-content">Linux · Docker · Nginx · CDN · PM2 · GitHub Actions CI · 자동화 테스트(단위 / 통합 / 정적 무결성 검사)</span>
       </div>
       <div class="skills-row">
         <span class="skills-label">보안 &amp; 컴플라이언스:</span>
-        <span class="skills-content">OAuth 2.0 · OIDC · SSO · JWT · TOTP · CSP · RLS(행 수준 보안) · ICP 등록 · 개인정보 &amp; 데이터 컴플라이언스(PIPL)</span>
+        <span class="skills-content">OAuth 2.0 / OIDC · PKCE / DPoP · JWT(RS256) · TOTP / Step-up · HMAC 서비스 서명 · CSP · ICP 등록 · 개인정보 &amp; 데이터 컴플라이언스(PIPL / 동의 증빙 체인)</span>
       </div>
       <div class="skills-row">
         <span class="skills-label">제품 &amp; UI/UX:</span>

@@ -2,7 +2,7 @@ export const PROJECT_STACKS: Record<string, string> = {
   "nihplod-website":
     "Next.js 16 · Prisma · PostgreSQL · Redis · TypeScript · Tiptap",
   "nihplod-sso":
-    "OAuth 2.0 / OIDC · JWT (RS256) · PKCE / DPoP · Node.js · TypeScript",
+    "OAuth 2.0 / OIDC · JWT (RS256) · PKCE / DPoP · Next.js 16 · Prisma · PostgreSQL · Redis",
   "ai-skincare-advisor":
-    "Next.js 16 · Prisma · PostgreSQL · Qwen VL / DeepSeek · face-api.js",
+    "Next.js 16 · Prisma · PostgreSQL · Redis · Qwen3-VL / DeepSeek · face-api.js",
 };

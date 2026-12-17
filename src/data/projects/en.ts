@@ -27,26 +27,22 @@ export const projects: Project[] = [
   {
     slug: "nihplod-website",
     id: "project-website",
-    name: "NIHPLOD China Official Website",
-    displayName: "China Official Website",
+    name: "NIHPLOD Brand Website (nihplod.cn)",
+    displayName: "Brand Website",
     date: "Nov 2025 – Present",
     owner: "Independently led product, UI/UX, full-stack development, deployment, and operations",
     logo: "/images/NIHPLOD-logo.svg",
     link: { href: "https://nihplod.cn", label: "nihplod.cn" },
     summary:
-      "Brand website and membership platform for the China market: integrates product discovery, e-commerce referral, member points and skin profiles into one experience, unifies WeChat / Douyin / phone-number identities, and supports the brand's online retail launch and repeat purchases; 274 API routes / 60 models / 2,700+ tests (this system alone).",
+      "Official portal and product content platform for the China market: integrates product showcase, ingredients and benefits, third-party e-commerce referral (Tmall / Douyin / Xiaohongshu / WeChat Shop links + GA event tracking), Journal CMS, user center entry and SEO / GEO / AEO; supports the brand's online retail launch and repeat purchases.",
     details: [
       {
-        title: "Brand Website & Member Platform:",
-        body: "Built the brand's official website and member platform with Next.js 16 + Prisma + PostgreSQL — product showcases, third-party e-commerce referral (Tmall / Douyin / Xiaohongshu / WeChat Shop links + GA event tracking), membership tiers, points ledger, points redemption (SF Express tracking), manual purchase record entry for offline purchases, skin profiles, and an account security center; consolidated WeChat, Douyin, and phone OTP identities into a unified account system — 274 API routes, 60 data models, and 2,700+ automated test cases (this system alone).",
+        title: "Brand Website & Shopping Experience:",
+        body: "Built the brand portal and product content system with Next.js 16 + Prisma + PostgreSQL: product catalog and detail pages (category visibility, ingredients / benefits / usage, image galleries and related articles), third-party e-commerce referral (Tmall Global / Douyin / Xiaohongshu / WeChat Shop links and mini-program short links), user center entry (profile / skincare archive / membership / points mall / security center), and responsive layouts with loading / error boundaries; products, prices and purchase links are maintained centrally in the digital platform.",
       },
       {
-        title: "Product & Interaction Design:",
-        body: "Owned product design and authored the PRD independently; completed the information architecture, interaction, and UI/UX design independently and implemented directly in code. Built multi-step skincare ritual guides and immersive brand storytelling with Framer Motion + View Transitions, integrated the product drawer with detail pages, and delivered fully responsive layouts.",
-      },
-      {
-        title: "Admin Console & Security Governance:",
-        body: "Built an admin console covering products / categories / members / points redemption / manual purchase record entry / job postings / messages / OAuth clients (Tiptap rich text), with TOTP two-factor authentication and step-up verification for sensitive actions, operation audit logs and daily integrity checkpoints, scheduled jobs, database-persisted rate limiting, and webhook failure retries.",
+        title: "Content & Product Experience Design:",
+        body: "Owned product design and authored the PRD independently; completed the information architecture, interaction and UI/UX design and implemented directly in code. Built multi-step skincare ritual guides and immersive brand storytelling with Framer Motion + View Transitions, integrated the product drawer with detail pages, and delivered Journal articles / topics / RSS / legacy-slug redirects with JSON-LD (BlogPosting / CollectionPage / Blog) for long-term content operations.",
       },
       {
         title: "Search & AI Discoverability (SEO / GEO / AEO):",
@@ -57,59 +53,67 @@ export const projects: Project[] = [
   {
     slug: "nihplod-sso",
     id: "project-sso",
-    name: "NIHPLOD Unified Authentication Platform (SSO / OIDC)",
-    displayName: "Unified Authentication Platform (SSO / OIDC)",
-    date: "Jul 2026 – Present",
+    name: "NIHPLOD Digital Platform (SSO / Membership / Points Mall / Operations)",
+    displayName: "Digital Platform (SSO / Membership / Points Mall / Operations)",
+    date: "Nov 2025 – Present",
     owner: "Independently led product, full-stack development, deployment, and operations",
     logo: "/images/NIHPLOD-logo.svg",
     summary:
-      "Unified identity foundation for Greater China: a self-built OAuth 2.0 / OIDC single sign-on covering 5 systems — two WeChat mini-programs, the official website (user and admin sides), the skin-analysis sub-site (user and admin sides), and the BA authorization verification platform (admin side); it enables cross-system single sign-on and global sign-out, with TOTP 2FA on admin consoles, packaged as a reusable npm SDK.",
+      "Unified digital platform for Greater China: identity (OAuth 2.0 / OIDC SSO + admin SSO + internal HMAC-signed channel), four-tier membership and points mall (points ledger, 11-state redemption state machine with after-sales, spent adjustment / Excel import / reconciliation), operations console (products / content / careers / legal / email / OAuth clients / subsite management) and security governance (TOTP / step-up / owner approvals / audit hash chain); covers 5 systems — two WeChat mini-programs, the official website, the skin-analysis sub-site and the BA platform; main-site codebase total: 353 API routes / 97 data models / 3,300+ automated test cases.",
     details: [
       {
-        title: "Protocol Implementation:",
-        body: "Built a self-hosted OAuth 2.0 / OIDC SSO, co-deployed on the same domain as the official main site, which acts as the Authorization Server issuing RS256 JWTs — fully implementing the authorize / token / userinfo / introspect / revoke / end-session protocol endpoints with support for PKCE and DPoP; the admin console is protected by TOTP two-factor authentication.",
+        title: "Unified Identity & Open Platform (SSO / OIDC):",
+        body: "Built a self-hosted OAuth 2.0 / OIDC single sign-on (co-deployed on the main site as Authorization Server), implementing authorize / token / userinfo / introspect / revoke / end-session and .well-known discovery endpoints with RS256, PKCE, DPoP, refresh-token rotation and reuse detection; provides OAuth resource endpoints (membership, points, addresses, spent adjustments, security center) gated by both scope and client allowlist; packaged and published @nihplod/sso-sdk / @nihplod/sso-verify for minute-level integration across 5 systems; admin SSO uses one-time code + RS256 assertion + mandatory TOTP + step-up, while internal services communicate via HMAC-SHA256 (method / path / query / timestamp / nonce / bodyHash binding, nonce anti-replay, previousSecrets rotation).",
       },
       {
-        title: "SDK & Integration:",
-        body: "Packaged and published npm SDKs (@nihplod/sso-sdk / @nihplod/sso-verify) so sub-projects can integrate in minutes; enables cross-system SSO and global sign-out via Token Introspection + Backchannel Logout, supporting unified login across two WeChat mini-programs, the official website (user and admin sides), the skin-analysis sub-site (user and admin sides), and the BA authorization verification platform (admin side).",
+        title: "Membership, Points & Mall System:",
+        body: "Designed and shipped the four-tier membership system (REGULAR / SILVER / GOLD / DIAMOND, recalculated in real time from cumulative spend) and the points ledger (1 point per ¥1 spent, 6-month expiry, FIFO consumption, idempotent credit and reconciliation invariants); implemented the points mall and redemption (stock / purchase limits, 11-state state machine, after-sales / returns / inspection / point refunds, SF Express tracking, four-eyes separation), offline spent adjustments (private proof uploads, pending limits, Excel batch import / undo / conflict claims) and shipping addresses, with internal APIs for sub-site check-in points and mall sync.",
       },
       {
-        title: "Security Hardening:",
-        body: "Supports secret rotation, token revocation (RFC 7009), and multi-instance blacklist sharing for a maintainable and auditable auth system.",
+        title: "Operations Console & Content System:",
+        body: "Built an operations console covering products / categories / Journal articles and topics / careers / media / versioned legal documents / email inbox & outbox / OAuth clients / subsite management (Tiptap 3 rich text, drafts / revisions / trash / scheduled publishing, IMAP + SMTP async sending and attachment scanning), backed by database-persisted rate limiting, 60+ scheduled jobs (lease locks and run logs), and notification Outbox / webhook / backchannel retry and dead-letter management.",
+      },
+      {
+        title: "Security Governance & Compliance:",
+        body: "Built platform-level security and compliance: TOTP 2FA with two-phase rebinding / recovery codes, step-up verification for sensitive actions, RBAC with 6 roles + 90+ permissions and owner approvals (amount thresholds / four-eyes), audit hash chain + daily anchors + archive / legal hold / retention cleanup, CSP / CSRF / proof-of-work / login rate limiting and token blacklist; implemented versioned legal documents with consent evidence chains, 7-day cooling-off account deletion and cross-subsite data purge orchestration.",
+      },
+      {
+        title: "Reliability & Multi-System Integration:",
+        body: "Built a multi-instance-ready architecture with Next.js 16 + Prisma 7 + PostgreSQL (Redis cacheHandler, database rate limiting and blacklist, HMAC internal APIs, webhook / Outbox retries, health checks and alert routing), supporting account, membership, points and data sync across two WeChat mini-programs, the official website, the skin-analysis sub-site and the BA platform.",
       },
     ],
   },
   {
     slug: "ai-skincare-advisor",
     id: "project-ai-advisor",
-    name: "NIHPLOD AI Skincare Advisor System",
-    displayName: "AI Skincare Advisor System",
+    name: "NIHPLOD AI Skin Analysis (smart.nihplod.cn)",
+    displayName: "AI Skin Analysis (smart.nihplod.cn)",
     date: "Jan 2026 – Present",
     owner: "Independently led product, interaction, and full-stack development, deployment, and operations, with UI visual design in collaboration",
     logo: "/images/NIHPLOD-logo.svg",
     link: { href: "https://smart.nihplod.cn", label: "smart.nihplod.cn" },
     summary:
-      "AI skincare advisor for consumers: dual-channel skin analysis via questionnaire + face scan, personalized product recommendations based on skin type, season and region, with reports and profiles passed to WeCom advisors — closing the loop from analysis to regimen, follow-up and repurchase; 100 API routes / 616 tests.",
+      "Consumer AI skin analysis and reporting system: a questionnaire plus a single frontal-face scan produces 10-dimension + 6-zone skin analysis, matches 8 skin-persona profiles and personalized product regimens, and outputs ReportV3 reports, product recommendations, a skincare diary and trend archive; 105 API routes / 27 data models / 700+ automated test cases (skin-analysis codebase total, including advisor AI generation APIs).",
     details: [
       {
         title: "AI Skin Analysis & Personalized Recommendations:",
-        body: "Integrated Qwen VL / DeepSeek LLMs for dual-channel (questionnaire + facial scan) skin analysis; a custom rule engine scores and matches products against 7 skin types plus seasonal / regional environmental factors, configurable through a visual admin console so operations teams can adjust without code.",
+        body: "Integrated Qwen3-VL-Plus vision and Qwen / DeepSeek text models for questionnaire + frontal-scan skin analysis (the four-step pose flow is on-device guidance only; only the frontal image enters AI, side / chin images are not uploaded and the local cache is cleared after success); a custom rule engine outputs 10-dimension + 6-zone assessments and 8 skin-persona profiles, scoring and matching products with skin type / season / region / pregnancy and ingredient contraindications, with admin-configurable recommendation rules, contraindications and AI FAQs.",
       },
       {
         title: "Conversion & Attribution:",
-        body: "Led model integration and core API development; e-commerce outbound links (Tmall / Douyin / Xiaohongshu / WeChat Shop) support UTM / pid tracking and click-event instrumentation, forming an attributable consultation-to-conversion path together with WeCom advisor short links.",
+        body: "Led model integration and core API development; e-commerce outbound links (Tmall / Douyin / Xiaohongshu / WeChat Shop) support UTM / pid tracking and click-event instrumentation, forming an attributable consultation-to-conversion path together with in-site advisor context and channel ref attribution; 29 event types cover questionnaire, scan, report, product clicks, advisor and retest journeys.",
       },
       {
         title: "Growth & Membership Operations:",
-        body: "Integrated four-tier member skin-analysis quotas (Standard: 10 lifetime sessions; Silver: base 10 + 20 per ¥1,000 spent; Gold / Diamond: unlimited total; all paid tiers: max 10/day), with reports and profiles tied to the logged-in account; designed share posters, channel ref attribution, and registration-conversion popups, and exported desensitized aggregate CSV statistics to inform the brand whitepaper and market insights.",
+        body: "Integrated four-tier member skin-analysis quotas (Standard: 10 lifetime sessions; Silver: base 10 + 20 per ¥1,000 spent; Gold / Diamond: unlimited total; all paid tiers: max 10/day), with reports and profiles tied to the logged-in account; added skincare diary check-ins with streak points, 28-day product feedback, share posters (8 personas × male/female), channel ref attribution and registration-conversion popups, and exported desensitized aggregate CSV statistics to inform the brand whitepaper and market insights.",
       },
       {
         title: "AI Cost & Reliability Engineering:",
-        body: "Designed an AI request queue with concurrency control, circuit breakers, daily / monthly token and cost budget caps, persisted per-call billing, and a model whitelist with provider fallback; used idempotent retries and quota reservation / release to prevent duplicate charges; skin profiles have a rolling 90-day validity with retest prompts, full reports are retained for 365 days, and hot / cold tiered storage keeps the latest 10 full reports plus desensitized cold-tier summaries for up to 3 years.",
+        body: "Designed an AI request queue with concurrency control, circuit breakers, daily / monthly token and cost budget caps, persisted per-call billing (AIUsageLog), and a model whitelist with Qwen / DeepSeek multi-key active-standby fallback; used idempotent retries and quota reservation / release to prevent duplicate charges; uploaded face images are deleted immediately after use and identical-image results are cached for 10 minutes; skin profiles have a rolling 90-day validity with retest prompts, full reports are retained for 365 days, and hot / cold tiered storage keeps the latest 10 full reports plus desensitized cold-tier summaries for up to 3 years.",
       },
       {
-        title: "Data Asset Loop:",
-        body: "Designed a server-to-server API with HMAC signatures + IP rate limiting; skin-analysis reports and skincare profiles are passed to WeCom AI customer service via session_id, turning one-off skin tests into user data assets that support ongoing engagement and repeat purchases.",
+        title: "Data Assets & Internal APIs:",
+        body: "Designed a server-to-server API with HMAC signatures, timestamp windows and nonce anti-replay to sync reports, skincare profiles, usage and check-in data across the main site, skin-analysis sub-site and mini-programs; provides 90-day report summaries, profiles and product context for the AI skincare consultant, and supports account merge / deletion purge.",
       },
       {
         title: "Search & AI Discoverability (SEO / GEO / AEO):",
@@ -118,33 +122,22 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "wecom-ai-service",
-    id: "project-wecom-ai",
-    name: "WeCom AI Customer Service",
-    date: "Aug 2026",
+    slug: "ai-skincare-consultant",
+    id: "project-ai-consultant",
+    name: "NIHPLOD AI Skincare Consultant (AI + Human)",
+    date: "Aug 2026 – Present",
     owner: "Independently led product, full-stack development, deployment, and operations",
-    link: { href: "https://kf.nihplod.cn", label: "kf.nihplod.cn" },
     summary:
-      "WeCom AI customer service built with FastAPI + Redis + DeepSeek, centered on WeCom customer service as the primary entry point with WeCom app / WeChat Official Account callbacks also integrated: supports smart human handoff, inherits skincare profiles, and provides 7×24 AI responses; 44KB brand FAQ knowledge base, 49 golden regression cases, 370+ automated tests, and PIPL-compliant PII export/deletion.",
-  },
-  {
-    slug: "authorization-verification",
-    id: "project-authorization",
-    name: "NIHPLOD Authorization & Verification Platform",
-    date: "Apr 2026 – Present",
-    owner: "Independently led product, design, full-stack development, deployment, and operations",
-    link: { href: "https://ba.nihplod.cn", label: "ba.nihplod.cn" },
-    summary:
-      "Dealer authorization management and anti-counterfeit verification platform built with Next.js 16 + PostgreSQL: two-level review workflow and certificate state machine, Canvas + jsPDF real-time synthesis of authorization certificates with e-seal and dynamic QR codes; public verification with three-tier fallback matching and camera QR scanning, plus counterfeit-report ticketing, JWT blacklisting, and operation audit.",
+      "AI / human skincare consultant built on the main site's conversation platform and the skin-analysis sub-site's AI capabilities: Silver+ members get the AI consultant and Diamond members get a dedicated human advisor with strict FIFO queueing; supports text / image messages, a daily 5-image AI quota, product cards, 90-day report / profile context, profilePatch updates, versioned AI consent and a customer-service workbench (claim / transfer / quick replies / CSAT / SLA); evolved from the former WeCom AI customer service (FastAPI + Redis + DeepSeek, 44KB knowledge base, 49 golden regression cases, 370+ tests).",
   },
   {
     slug: "skin-analysis-miniprogram",
     id: "project-skin-miniprogram",
-    name: "NIHPLOD AI Skin Analysis Mini-Program",
+    name: "NIHPLOD AI Skin Analysis Mini-Program (Jizhipai)",
     date: "Oct 2026 – Present",
     owner: "Independently led product, design, mini-program development, deployment, and operations",
     summary:
-      "WeChat mini-program version of the skin-analysis flow: 15 pages, with WeChat VisionKit and 106 keypoints for four-step pose guidance (front / right / left / chin-up) and auto-capture; async analysis polling, Canvas 2D 10-dimension radar chart and skin trend curve, dynamic score poster, and retest subscription messages.",
+      "WeChat mini-program version of the skin-analysis flow: 17 pages across 4 tabs (Home / Archive / Advisor / Me), with WeChat VisionKit and 106 keypoints for four-step pose guidance (front / right / left / chin-up) and auto-capture (only the frontal image enters AI; side / chin photos are deleted right after capture); async analysis polling, Canvas 2D 10-dimension radar chart and 6-zone insights, 8 skin personas, skin trend curve and check-ins, dynamic score poster, product feedback, AI / human advisor chat and retest subscription messages.",
   },
   {
     slug: "member-center-miniprogram",
@@ -153,16 +146,26 @@ export const projects: Project[] = [
     date: "Oct 2026 – Present",
     owner: "Independently led product, mini-program development, deployment, and operations",
     summary:
-      "19-page member center mini-program in native TypeScript: WeChat one-click login, member tiers and upgrade progress, points balance and transactions, gift redemption (requestId idempotency), address book, SF Express tracking, manual purchase record entry, security center, and account deletion; connects directly to the official website's OAuth 2.0 and business APIs with no custom backend.",
+      "19-page member center mini-program in native TypeScript across 3 tabs (Membership / Points / Me): WeChat one-click login, member tiers and upgrade progress, points balance and transactions, gift redemption (requestId idempotency + expectedPoints price validation), address book, SF Express tracking, manual purchase record entry, security center and account deletion; connects directly to the official website's OAuth 2.0 and business APIs with no custom backend.",
+  },
+  {
+    slug: "authorization-verification",
+    id: "project-authorization",
+    name: "NIHPLOD Authorization & Verification Platform (BA)",
+    date: "Apr 2026 – Present",
+    owner: "Independently led product, design, full-stack development, deployment, and operations",
+    link: { href: "https://ba.nihplod.cn", label: "ba.nihplod.cn" },
+    summary:
+      "Dealer authorization management and anti-counterfeit verification platform built with Next.js 16 + native PostgreSQL driver: two-level review workflow and certificate state machine, server-side Canvas + PDF synthesis of authorization certificates with e-seal and dynamic QR codes (SHA-256 artifact verification); public verification with certificate-number / shop-name three-tier matching and camera QR scanning, plus anonymous infringement complaints with private evidence storage, admin main-site SSO + TOTP + step-up, JWT blacklisting, append-only audit and notification retry / dead-letter queues.",
   },
   {
     slug: "myskin-website",
     id: "project-myskin",
-    name: "Myskin.Today B2B Website",
-    date: "Jan 2026 – Feb 2026",
+    name: "That's Skin (Myskin.Today) B2B Website & Vision Engine",
+    date: "Jan 2026 – Feb 2026; Dec 2026 – Present",
     owner: "Independently led product, design, full-stack development, AIGC visuals, deployment, and operations",
     link: { href: "https://myskin.today", label: "myskin.today" },
     summary:
-      "B2B website for the AI skin-analysis platform built with Next.js 16 + Tailwind CSS v4: product capability showcase, three business-model landing pages (API integration / white-label / strategic partnership), and API documentation; partnership inquiries pushed to a WeCom bot in real time, with a custom design system, light/dark themes, and AIGC visual assets.",
+      "That's Skin B2B website and Vision Engine for the AI skin-analysis platform: built with Next.js 16 + Tailwind CSS v4, covering product capability showcases, three business-model landing pages (API integration / white-label / strategic partnership), API docs and an internal face-upload analysis demo; partnership inquiries use Upstash Redis for idempotent submission, distributed rate limiting and WeCom bot notifications; added a Python FastAPI Vision Engine using MediaPipe 468 landmarks for face quality gating, four-region masks and redness / oiliness / texture / pore feature estimation, heatmap overlays and an optional acne model, with images processed in memory only and never persisted.",
   },
 ];

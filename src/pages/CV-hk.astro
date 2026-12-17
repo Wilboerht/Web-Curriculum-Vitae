@@ -18,7 +18,7 @@ const ld = {
   "url": "https://cv.wilboerht.com/CV-hk/",
   "inLanguage": "zh-HK",
   "name": "王泓坤 - 履歷",
-  "description": "王泓坤的個人履歷頁面：常駐上海的數碼開發經理、全端工程師。",
+  "description": "王泓坤的個人履歷：常駐上海的數碼開發經理、全端工程師；作為 Moidas（NIHPLOD）大中華區首位工程師，從零構建品牌官網、數碼中台、AI 測膚、AI 護膚顧問、授權驗真與雙小程式等 7 個核心系統。",
   "isPartOf": { "@id": "https://cv.wilboerht.com/#website" },
   "speakable": {
     "@type": "SpeakableSpecification",
@@ -32,7 +32,7 @@ const ld = {
     "alternateName": ["王泓坤", "Hank Wong", "wilboerht", "왕홍곤"],
     "givenName": "Hongkun",
     "familyName": "Wang",
-    "description": "數碼開發經理、全棧工程師（TypeScript / React / Next.js / AI / RAG），常駐上海。作為 Moidas（NIHPLOD）大中華區首位工程師，從零構建品牌官網、會員與積分體系、統一認證（SSO）、AI 護膚顧問、企微 AI 客服、授權驗真與雙小程式等數碼系統。",
+    "description": "數碼開發經理、全棧工程師（TypeScript / React / Next.js / AI / RAG），常駐上海。作為 Moidas（NIHPLOD）大中華區首位工程師，從零構建品牌官網、數碼中台（SSO / 會員 / 積分商城 / 營運後台）、AI 測膚、AI 護膚顧問、授權驗真與雙小程式等 7 個核心系統。",
     "email": "me@wilboerht.cn",
     "url": "https://wilboerht.com",
     "image": {
@@ -69,7 +69,11 @@ const ld = {
       "PostgreSQL",
       "Redis",
       "Large Language Models",
+      "Qwen / DeepSeek",
       "RAG",
+      "OAuth 2.0 / OIDC",
+      "微信小程式",
+      "微信 VisionKit",
       "SEO",
       "GEO (Generative Engine Optimization)",
       "AEO (Answer Engine Optimization)",
@@ -120,7 +124,11 @@ const ld = {
 };
 ---
 
-<Layout title="王泓坤 - 履歷" lang="zh-HK">
+<Layout
+  title="王泓坤 - 履歷"
+  lang="zh-HK"
+  description="王泓坤的個人履歷：常駐上海的數碼開發經理、全端工程師。Moidas（NIHPLOD）大中華區首位工程師，從零構建品牌官網、數碼中台、AI 測膚、AI 護膚顧問、授權驗真與雙小程式等 7 個核心系統。"
+>
   <Fragment slot="head">
     <script type="application/ld+json" is:inline set:html={JSON.stringify(ld, null, 2)} />
   </Fragment>
@@ -154,20 +162,21 @@ const ld = {
           </div>
         </div>
         <p class="entry-summary">
-          2025.10 以全職實習生加入，2026.07 轉正為數碼開發經理並直接匯報品牌負責人；作為事業中心首位工程師，以產品思維與 AI 輔助研發獨立完成從需求、設計到開發、上線的全棧交付。入職 12 個月內從零構建並上線 7 個核心系統（其中 2 個小程式持續迭代，另交付 1 個 B2B 官網），配套 3,700+ 自動化測試用例，並以統一帳戶與檔案數據形成「測膚 → 個人化方案 → 7×24 AI 顧問跟進 → 回購」業務閉環。
+          2025.10 以全職實習生加入，2026.07 轉正為數碼開發經理並直接匯報品牌負責人；作為事業中心首位工程師，以產品思維與 AI 輔助研發獨立完成從需求、設計到開發、上線的全棧交付。入職 12 個月內從零構建並上線 7 個核心系統（品牌官網、數碼中台、AI 測膚、AI 護膚顧問、授權驗真及 2 個微信小程式）與 1 個獨立品牌 B2B 官網（That's Skin），累計交付 4,000+ 自動化測試用例，並以統一帳戶與檔案數據形成「測膚 → 個人化方案 → AI / 人工顧問跟進 → 回購」業務閉環。
         </p>
         <ul class="project-points">
-          <li>負責品牌大中華區數碼化產品矩陣的規劃、技術選型與全棧交付，統籌 7 個核心系統及 1 個 B2B 官網從需求、設計、開發到上線運維的完整生命週期。</li>
-          <li>參與品牌大中華區會員體系制定，聯合品牌與營運團隊設計四檔會員等級、權益、積分與兌禮規則，並上線官網與小程式會員中心，支撐會員留存與回購。</li>
+          <li>負責品牌大中華區數碼化產品矩陣的規劃、技術選型與全棧交付，統籌 7 個核心系統與 1 個 B2B 官網從需求、設計、開發到上線運維的完整生命週期。</li>
+          <li>參與品牌大中華區會員體系制定，聯合品牌與營運團隊設計四檔會員等級、權益、積分與兌禮規則，並上線官網與小程式會員中心，覆蓋積分帳本、積分兌禮與售後、順豐物流、線下消費補錄及等級權益聯動。</li>
           <li>建立 AI 輔助研發工作流與設計規範，將平均交付週期縮短約 50%，支撐多專案並行交付。</li>
           <li>作為技術側負責人對接產品、營銷團隊需求並拆解排期，主導需求評審與迭代節奏，支撐品牌網上零售渠道（中國官網）從零上線。</li>
           <li>建立品牌官網與 AI 測膚站的搜尋與 AI 可發現性體系（SEO / GEO / AEO）：動態 sitemap、AI 爬蟲策略、Organization / Product / FAQ / HowTo JSON-LD、llms.txt / llms-full.txt、可後台維護的產品級 GEO FAQ，以及百度 / IndexNow 主動推送。</li>
-          <li>主導 ICP 備案、私隱政策及用戶協議起草，完成數據合規審查，保障多系統合規上線。</li>
+          <li>搭建平台級安全與運維體系：OAuth 2.0 / OIDC 統一認證、TOTP 雙因素與敏感操作 Step-up、Owner 審批與四眼隔離、稽核雜湊鏈與每日完整性錨點、數據庫持久化限流、通知 Outbox / 死信重試及完整備份恢復流程。</li>
+          <li>主導 ICP 備案、私隱政策及用戶協議起草與版本化，完成同意證據鏈、帳號註銷冷靜期與跨站數據清除等數據合規設計，保障多系統合規上線。</li>
           <li>依據流量動態調整伺服器資源配置，優化伺服器成本。</li>
         </ul>
         <MermaidDiagram
           code={moidasArchitecture.hk}
-          alt="穆埃達思 大中華區數碼化系統架構圖：統一認證（SSO）連接官網、AI 測膚、AI 客服與授權驗真等核心系統"
+          alt="穆埃達思 大中華區數碼化系統架構圖：SSO 連接官網與數碼中台、AI 測膚、AI 護膚顧問、兩個小程式與 BA 授權驗真平台"
           zoomLabel="查看大圖"
           closeLabel="關閉"
         />
@@ -194,15 +203,15 @@ const ld = {
       <h2>技術棧</h2>
       <div class="skills-row">
         <span class="skills-label">前端 &amp; 小程式：</span>
-        <span class="skills-content">TypeScript · React · Next.js · Vue 3 · uni-app · 微信小程式 · Tailwind CSS · Canvas 2D</span>
+        <span class="skills-content">TypeScript · React · Next.js · Vue 3 · uni-app · 微信小程式（原生 / TypeScript） · 微信 VisionKit · Tailwind CSS · Canvas 2D · Framer Motion</span>
       </div>
       <div class="skills-row">
         <span class="skills-label">後端 &amp; 數據：</span>
-        <span class="skills-content">Node.js · Python (FastAPI) · Prisma · PostgreSQL · Redis · RESTful API</span>
+        <span class="skills-content">Node.js · Python (FastAPI) · Prisma · PostgreSQL · Redis · RESTful API · 冪等與狀態機 · 訊息 Outbox / 重試隊列</span>
       </div>
       <div class="skills-row">
         <span class="skills-label">AI 工程：</span>
-        <span class="skills-content">大模型整合 · 視覺測膚 · RAG · 提示詞 / 知識庫 · AI 成本工程（熔斷 / 預算上限） · 模型評估與回歸測試 · AI 輔助研發（Claude Code / Codex）</span>
+        <span class="skills-content">Qwen / DeepSeek 大模型整合 · 視覺測膚（face-api / MediaPipe） · RAG · 提示詞 / 知識庫 · AI 成本工程（隊列 / 熔斷 / 預算上限 / 多 Key 降級） · 模型評估與回歸測試 · AI 輔助研發（Claude Code / Codex）</span>
       </div>
       <div class="skills-row">
         <span class="skills-label">搜尋與 AI 可發現性：</span>
@@ -210,11 +219,11 @@ const ld = {
       </div>
       <div class="skills-row">
         <span class="skills-label">工程化 &amp; 平台：</span>
-        <span class="skills-content">Linux · Docker · Nginx · CDN · 自動化測試（單元 / 整合 / 回歸）</span>
+        <span class="skills-content">Linux · Docker · Nginx · CDN · PM2 · GitHub Actions CI · 自動化測試（單元 / 整合 / 靜態完整性檢查）</span>
       </div>
       <div class="skills-row">
         <span class="skills-label">安全 &amp; 合規：</span>
-        <span class="skills-content">OAuth 2.0 · OIDC · SSO · JWT · TOTP · CSP · RLS（行級安全） · ICP 備案 · 私隱與數據合規（PIPL）</span>
+        <span class="skills-content">OAuth 2.0 / OIDC · PKCE / DPoP · JWT（RS256） · TOTP / Step-up · HMAC 服務簽名 · CSP · ICP 備案 · 私隱與數據合規（PIPL / 同意證據鏈）</span>
       </div>
       <div class="skills-row">
         <span class="skills-label">產品 &amp; UI/UX：</span>

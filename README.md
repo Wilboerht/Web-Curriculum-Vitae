@@ -67,6 +67,7 @@ Open <http://localhost:4321>.
 | `npm run dev` | Start the local dev server |
 | `npm run build` | Build the static site to `dist/` |
 | `npm run preview` | Preview the production build locally |
+| `npm run check` | Validate built HTML links, JSON-LD, headings, canonical URLs, and locale project parity |
 
 ## Project structure
 

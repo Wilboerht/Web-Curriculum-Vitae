@@ -69,7 +69,7 @@ const extra = projects.filter((project) => !project.details?.length);
 
   {
     extra.length > 0 && (
-      <div class="project-extra" id="project-extra" hidden>
+      <div class="project-extra" id="project-extra">
         {extra.map((project) => (
           <div class="project-entry" id={project.id}>
             <div class="entry-header">
@@ -93,23 +93,6 @@ const extra = projects.filter((project) => !project.details?.length);
             <p class="project-summary">{project.summary}</p>
           </div>
         ))}
-      </div>
-    )
-  }
-
-  {
-    extra.length > 0 && (
-      <div class="project-toggle-wrap">
-        <button
-          type="button"
-          class="project-toggle"
-          data-project-toggle
-          aria-expanded="false"
-          aria-controls="project-extra"
-        >
-          <span class="project-toggle__more">{ui.moreLabel}</span>
-          <span class="project-toggle__less">{ui.lessLabel}</span>
-        </button>
       </div>
     )
   }
