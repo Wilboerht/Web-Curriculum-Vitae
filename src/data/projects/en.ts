@@ -14,6 +14,8 @@ export const ui: ProjectUi = {
   languageLabel: "Language",
   headingsLabel: "Headings",
   tocLabel: "Contents",
+  abstractLabel: "Abstract",
+  diagramCaption: "System Architecture",
   overviewLabel: "Overview",
   detailsSectionLabel: "Project Details",
   infoLabel: "Project Info",
@@ -30,8 +32,10 @@ export const projects: Project[] = [
     id: "project-nihplod-cluster",
     name: "NIHPLOD Project Cluster",
     displayName: "NIHPLOD Project Cluster",
-    date: "Oct 2025 – Present",
+    date: "Nov 2025 – Present",
     owner: "Independently led product, UX interaction, full-stack development, deployment, and operations (UI visuals in collaboration)",
+    intro:
+      "Related sites include www.nihplod.cn, smart.nihplod.cn, and ba.nihplod.cn; the stack includes Next.js 16, TypeScript, Prisma, PostgreSQL, Redis, OAuth 2.0 / OIDC, Qwen / DeepSeek, and WeChat VisionKit.",
     links: [
       { href: "https://www.nihplod.cn", label: "www.nihplod.cn" },
       { href: "https://smart.nihplod.cn", label: "smart.nihplod.cn" },
@@ -39,9 +43,9 @@ export const projects: Project[] = [
     ],
     logo: "/images/NIHPLOD-logo.svg",
     diagram: true,
-    diagramAlt: "Architecture overview of Moidas · NIHPLOD digital systems: the brand website, member center mini-program and AI skin analysis mini-program connect to the digital platform and AI skin analysis; the digital platform hosts unified auth, membership, points mall and operations; the AI skincare consultant connects website conversations with skin-analysis AI capabilities; the BA authorization verification platform independently connects to admin SSO and notifications",
+    diagramAlt: "Architecture overview of Moidas · NIHPLOD digital systems: the brand website, member center mini-program and Jizhipai AI Skin Analysis mini-program connect to the digital platform and Jizhipai AI Skin Analysis; the digital platform hosts unified auth, membership, points mall and operations; the AI skincare consultant connects website conversations with skin-analysis AI capabilities; the BA authorization verification platform independently connects to admin SSO and notifications",
     summary:
-      "A 7-system cluster built from scratch for the brand's Greater China business: the digital platform as foundation, the official website and two mini-programs as user touchpoints, AI skin analysis and AI skincare consultant as intelligent engines, and the BA platform for channel governance; unified accounts and profile data connect the full loop of skin analysis → regimen → AI / human advisor → repurchase. Main-site and skin-analysis codebases combined: 458 API routes / 124 data models / 4,000+ automated test cases.",
+      "A 7-system cluster built from scratch for the brand's Greater China business: the digital platform as foundation, the official website and two mini-programs as user touchpoints, Jizhipai AI Skin Analysis and AI skincare consultant as intelligent engines, and the BA platform for channel governance; unified accounts and profile data connect the full loop of skin analysis → regimen → AI / human advisor → repurchase. Main-site and skin-analysis codebases combined: 458 API routes / 124 data models / 4,000+ automated test cases.",
     details: [
       {
         title: "Cluster Architecture & Relationships:",
@@ -56,7 +60,7 @@ export const projects: Project[] = [
         body: "Unified identity, four-tier membership and points mall, 11-state redemption and after-sales, spent adjustments, operations console and security audit, supporting 5 systems. SSO is built on OAuth 2.0 / OIDC with RS256, PKCE, DPoP, refresh-token rotation and reuse detection, and scope / client allowlists; RBAC includes 6 roles / 90+ permissions with four-eyes separation, TOTP 2FA, step-up for sensitive actions, audit hash chain with daily anchors, CSP / CSRF / rate limiting; the operations console supports versioned Tiptap content, 60+ scheduled jobs and Outbox / dead-letter retries. Main-site codebase: 353 API routes / 97 data models / 3,300+ tests.",
       },
       {
-        title: "AI Skin Analysis (smart.nihplod.cn):",
+        title: "Jizhipai AI Skin Analysis (smart.nihplod.cn):",
         body: "Questionnaire + multi-angle facial scan (front / left / right / chin-up) combines Qwen3-VL-Plus vision with Qwen / DeepSeek text models for 10-dimension + 6-zone analysis, matching 8 skin personas and product regimens and outputting ReportV3 reports, product recommendations, skincare diary and trend archive; supports UTM / pid attribution and 29 conversion events. Tiered member quotas: Standard 10 sessions; Silver 10 + 20 per ¥1,000 spent; Gold / Diamond unlimited; paid tiers capped at 10/day. Includes an AI request queue, circuit breakers, daily / monthly token and cost budget caps, multi-key fallback, 10-minute identical-image cache and quota reservation / release; reports / profiles sync via HMAC APIs, reports are retained for 365 days with hot / cold tiering. Skin-analysis codebase: 105 API routes / 27 data models / 700+ tests.",
       },
       {
@@ -64,7 +68,7 @@ export const projects: Project[] = [
         body: "Silver+ members get the AI consultant, Diamond members get a dedicated human advisor with FIFO queueing; supports text / image messages, a daily 5-image AI quota, product cards, 90-day report / profile context, profilePatch updates and versioned AI consent. The main site persists conversations / messages / attachments while the skin-analysis sub-site handles AI generation; images are compressed to WebP server-side, stored privately and served through short-lived signed URLs; the customer-service workbench supports claim / transfer / quick replies / CSAT / SLA.",
       },
       {
-        title: "AI Skin Analysis Mini-Program (Jizhipai):",
+        title: "Jizhipai AI Skin Analysis Mini-Program:",
         body: "17 pages across 4 tabs, with WeChat VisionKit 106 keypoints for four-step pose guidance (front / right / left / chin-up) and auto-capture; the questionnaire supports dependsOn conditional questions and quota interception. Compressed facial images are submitted as base64; async analysis polls every 3s for up to 60 rounds, with retries reusing sessionId and server-side reservation to avoid duplicate quota deduction. Canvas 2D renders the 10-dimension radar chart, 6-zone insights and skin trend curve; supports dynamic-score certificate posters, history, trend check-ins, product feedback, AI / human advisor chat and report-completion / retest subscription messages. Integrates the official website OAuth public client and skin-analysis dual backends via a unified request layer handling token injection, single-flight refresh, 401 replay and cache cleanup on account deletion.",
       },
       {
@@ -72,7 +76,7 @@ export const projects: Project[] = [
         body: "19 pages across 3 tabs (Membership / Points / Me): WeChat one-click login and phone binding, member tiers and upgrade progress, past-year points transactions with serial numbers, gift redemption (requestId idempotency + expectedPoints validation), redemption records, address book, SF Express tracking, offline purchase record entry, security center (devices / authorizations / login history) and account deletion. Connects directly to official OAuth 2.0 and business APIs; a custom TypeScript request layer handles dual tokens, single-flight refresh, 401 replay, refresh-failure classification and forced logout. Shares UnionID / points benefits with the skin-analysis mini-program and supports bidirectional jumps; the home screen aggregates points, membership card, skin-analysis count and expiring-points reminders, and subscribes to shipping / spent-adjustment review messages.",
       },
       {
-        title: "Authorization & Verification Platform (BA):",
+        title: "Authorization & Verification Platform (ba.nihplod.cn):",
         body: "Built on Next.js 16 + native PostgreSQL driver: two-level certificate review and state machine, server-side Canvas + PDF certificate synthesis (e-seal / dynamic QR / SHA-256 verification); public verification supports three-tier matching by certificate number / shop name and camera QR scanning; anonymous infringement complaints with private evidence storage, admin SSO + TOTP + step-up, JWT blacklist, append-only audit and notification retry / dead-letter queues.",
       },
     ],

@@ -15,6 +15,7 @@
     "astro": "^5.7.14"
   },
   "devDependencies": {
+    "@iconify-json/fluent-color": "^1.2.21",
     "beautiful-mermaid": "^1.1.3"
   }
 }

@@ -5,8 +5,8 @@ import { PROJECT_DATA } from "../../../data/projects";
 import { PROJECT_STACKS } from "../../../data/projects/stacks";
 import type { Project, ProjectUi } from "../../../data/projects";
 import { CONTENT_LAST_UPDATED } from "../../../data/site";
-import MermaidDiagram from "../../../components/MermaidDiagram.astro";
-import { moidasArchitecture } from "../../../diagrams/moidas-architecture";
+import ArchitectureCard from "../../../components/ArchitectureCard.astro";
+import PlatformStack from "../../../components/PlatformStack.astro";
 import "../../../styles/global.css";
 import "../../../styles/project.css";
 
@@ -44,29 +44,105 @@ const alternates = Object.fromEntries(
 const title = `${project.name} · ${ui.personName}`;
 const details = project.details ?? [];
 const links = project.links ?? (project.link ? [project.link] : []);
-const stack = PROJECT_STACKS[slug];
+const escapeRegExp = (value: string) =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const linkLabels = links
+  .map((link) => link.label)
+  .sort((a, b) => b.length - a.length);
+const introSegments = project.intro
+  ? linkLabels.length
+    ? project.intro.split(
+        new RegExp(`(${linkLabels.map(escapeRegExp).join("|")})`, "g"),
+      )
+    : [project.intro]
+  : [];
+const linkForLabel = (label: string) =>
+  links.find((link) => link.label === label);
 
-const diagramKeyMap: Record<string, keyof typeof moidasArchitecture> = {
-  "zh-CN": "cn",
-  "zh-TW": "tw",
-  "zh-HK": "hk",
-  en: "en",
-  de: "de",
-  ko: "kr",
-  ja: "ja",
+const sectionDatesByLocale: Record<string, string[]> = {
+  "zh-CN": ["", "2025.11 – 至今", "2025.11 – 至今", "2026.01 – 至今", "2026.08 – 至今", "2026.10 – 至今", "2026.10 – 至今", "2026.04 – 至今"],
+  "zh-TW": ["", "2025.11 – 至今", "2025.11 – 至今", "2026.01 – 至今", "2026.08 – 至今", "2026.10 – 至今", "2026.10 – 至今", "2026.04 – 至今"],
+  "zh-HK": ["", "2025.11 – 至今", "2025.11 – 至今", "2026.01 – 至今", "2026.08 – 至今", "2026.10 – 至今", "2026.10 – 至今", "2026.04 – 至今"],
+  en: ["", "Nov 2025 – Present", "Nov 2025 – Present", "Jan 2026 – Present", "Aug 2026 – Present", "Oct 2026 – Present", "Oct 2026 – Present", "Apr 2026 – Present"],
+  de: ["", "Nov. 2025 – heute", "Nov. 2025 – heute", "Jan. 2026 – heute", "Aug. 2026 – heute", "Okt. 2026 – heute", "Okt. 2026 – heute", "Apr. 2026 – heute"],
+  ko: ["", "2025년 11월 – 현재", "2025년 11월 – 현재", "2026년 1월 – 현재", "2026년 8월 – 현재", "2026년 10월 – 현재", "2026년 10월 – 현재", "2026년 4월 – 현재"],
+  ja: ["", "2025年11月 – 現在", "2025年11月 – 現在", "2026年1月 – 現在", "2026年8月 – 現在", "2026年10月 – 現在", "2026年10月 – 現在", "2026年4月 – 現在"],
 };
-const diagramLabelMap: Record<string, { zoom: string; close: string }> = {
-  "zh-CN": { zoom: "查看大图", close: "关闭" },
-  "zh-TW": { zoom: "查看大圖", close: "關閉" },
-  "zh-HK": { zoom: "查看大圖", close: "關閉" },
-  en: { zoom: "View larger", close: "Close" },
-  de: { zoom: "Vergrößern", close: "Schließen" },
-  ko: { zoom: "크게 보기", close: "닫기" },
-  ja: { zoom: "拡大表示", close: "閉じる" },
+const sectionDates = sectionDatesByLocale[locale] ?? sectionDatesByLocale.en;
+
+const sectionRolesByLocale: Record<string, string[]> = {
+  "zh-CN": [
+    "",
+    "产品设计、UI/UX、全栈开发、部署与运维",
+    "产品、全栈开发、部署与运维",
+    "产品设计、UX 交互、全栈开发、部署与运维（UI 视觉协作）",
+    "产品、全栈开发、部署与运维",
+    "产品设计、UI/UX、小程序开发、部署与运维",
+    "产品设计、小程序开发、部署与运维",
+    "产品设计、UI/UX、全栈开发、部署与运维",
+  ],
+  "zh-TW": [
+    "",
+    "產品設計、UI/UX、全端開發、部署與維運",
+    "產品、全端開發、部署與維運",
+    "產品設計、UX 互動、全端開發、部署與維運（UI 視覺協作）",
+    "產品、全端開發、部署與維運",
+    "產品設計、UI/UX、小程式開發、部署與維運",
+    "產品設計、小程式開發、部署與維運",
+    "產品設計、UI/UX、全端開發、部署與維運",
+  ],
+  "zh-HK": [
+    "",
+    "產品設計、UI/UX、全棧開發、部署與運維",
+    "產品、全棧開發、部署與運維",
+    "產品設計、UX 互動、全棧開發、部署與運維（UI 視覺協作）",
+    "產品、全棧開發、部署與運維",
+    "產品設計、UI/UX、小程式開發、部署與運維",
+    "產品設計、小程式開發、部署與運維",
+    "產品設計、UI/UX、全棧開發、部署與運維",
+  ],
+  en: [
+    "",
+    "Product design, UI/UX, full-stack development, deployment and operations",
+    "Product, full-stack development, deployment and operations",
+    "Product design, UX interaction, full-stack development, deployment and operations (UI visuals in collaboration)",
+    "Product, full-stack development, deployment and operations",
+    "Product design, UI/UX, mini-program development, deployment and operations",
+    "Product design, mini-program development, deployment and operations",
+    "Product design, UI/UX, full-stack development, deployment and operations",
+  ],
+  de: [
+    "",
+    "Produktdesign, UI/UX, Full-Stack-Entwicklung, Deployment und Betrieb",
+    "Produkt, Full-Stack-Entwicklung, Deployment und Betrieb",
+    "Produktdesign, UX-Interaktion, Full-Stack-Entwicklung, Deployment und Betrieb (UI-Visuals in Zusammenarbeit)",
+    "Produkt, Full-Stack-Entwicklung, Deployment und Betrieb",
+    "Produktdesign, UI/UX, Mini-Programm-Entwicklung, Deployment und Betrieb",
+    "Produktdesign, Mini-Programm-Entwicklung, Deployment und Betrieb",
+    "Produktdesign, UI/UX, Full-Stack-Entwicklung, Deployment und Betrieb",
+  ],
+  ko: [
+    "",
+    "제품 디자인, UI/UX, 풀스택 개발, 배포 및 운영",
+    "제품, 풀스택 개발, 배포 및 운영",
+    "제품 디자인, UX 인터랙션, 풀스택 개발, 배포 및 운영 (UI 비주얼 협업)",
+    "제품, 풀스택 개발, 배포 및 운영",
+    "제품 디자인, UI/UX, 미니프로그램 개발, 배포 및 운영",
+    "제품 디자인, 미니프로그램 개발, 배포 및 운영",
+    "제품 디자인, UI/UX, 풀스택 개발, 배포 및 운영",
+  ],
+  ja: [
+    "",
+    "プロダクトデザイン、UI/UX、フルスタック開発、デプロイ・運用",
+    "プロダクト、フルスタック開発、デプロイ・運用",
+    "プロダクトデザイン、UXインタラクション、フルスタック開発、デプロイ・運用（UIビジュアルは協業）",
+    "プロダクト、フルスタック開発、デプロイ・運用",
+    "プロダクトデザイン、UI/UX、ミニプログラム開発、デプロイ・運用",
+    "プロダクトデザイン、ミニプログラム開発、デプロイ・運用",
+    "プロダクトデザイン、UI/UX、フルスタック開発、デプロイ・運用",
+  ],
 };
-const diagramKey = diagramKeyMap[locale] ?? "en";
-const diagramLabels = diagramLabelMap[locale] ?? diagramLabelMap.en;
-const diagramCode = project.diagram ? moidasArchitecture[diagramKey] : null;
+const sectionRoles = sectionRolesByLocale[locale] ?? sectionRolesByLocale.en;
 
 const titleMatch = project.name.match(/^NIHPLOD\s+(.+)$/i);
 const showLogo = Boolean(titleMatch);
@@ -74,6 +150,12 @@ const titleText = titleMatch ? titleMatch[1] : project.name;
 const logoSrc = project.logo ?? "/images/NIHPLOD-logo.svg";
 
 const stripColon = (value: string) => value.replace(/[:：]\s*$/, "");
+const splitRole = (value: string) => {
+  const match = value.match(/^(.*?)(\s*[（(][^）)]*[）)])$/);
+  return match
+    ? { main: match[1], note: match[2].trim() }
+    : { main: value, note: "" };
+};
 
 const ld = {
   "@context": "https://schema.org",
@@ -105,149 +187,107 @@ const ld = {
     <script type="application/ld+json" is:inline set:html={JSON.stringify(ld, null, 2)} />
   </Fragment>
 
-  <header class="case-topbar">
-    <div class="case-topbar__inner">
-      <a class="case-back" href={backHref}>
-        <svg
-          class="case-back__icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m12 19-7-7 7-7"></path>
-          <path d="M19 12H5"></path>
-        </svg>
-        <span>{ui.backLabel}</span>
-      </a>
+  <div class="project-shell">
+    <a class="project-back" href={backHref}>
+      <svg class="project-back__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>{ui.backLabel}</span>
+    </a>
 
-      <label class="case-lang">
-        <span class="case-lang__current" aria-hidden="true">{localeInfo.label}</span>
-        <span class="case-lang__chevron" aria-hidden="true"></span>
-        <select
-          class="case-lang__select"
-          aria-label={ui.languageLabel}
-          onchange="location.href=this.value"
-        >
-          {
-            LOCALES.map((item) => (
-              <option value={alternates[item.code]} selected={item.code === locale}>
-                {item.full}
-              </option>
-            ))
-          }
-        </select>
-      </label>
-    </div>
-  </header>
+    <label class="project-lang">
+      <span aria-hidden="true">{localeInfo.label}</span>
+      <span class="project-lang__chevron" aria-hidden="true"></span>
+      <select
+        class="project-lang__select"
+        aria-label={ui.languageLabel}
+        onchange="location.href=this.value"
+      >
+        {
+          LOCALES.map((item) => (
+            <option value={alternates[item.code]} selected={item.code === locale}>
+              {item.full}
+            </option>
+          ))
+        }
+      </select>
+    </label>
 
-  <div class="case-shell">
-    <article class="case-article">
-      <header class="case-hero">
-        <h1 class="case-title">
-          {
-            showLogo && (
-              <>
-                <img
-                  class="case-title__logo"
-                  src={logoSrc}
-                  alt="NIHPLOD"
-                  decoding="async"
-                />
-                <span class="case-title__separator" aria-hidden="true"></span>
-              </>
-            )
-          }
-          <span class="case-title__text">{titleText}</span>
-        </h1>
+    <article class="project-article">
+      <h1 class="project-title">
+        {
+          showLogo && (
+            <img
+              class="project-title__logo"
+              src={logoSrc}
+              alt="NIHPLOD"
+              decoding="async"
+            />
+          )
+        }
+        {
+          showLogo && (
+            <span class="project-title__separator" aria-hidden="true"></span>
+          )
+        }
+        <span>{titleText}</span>
+      </h1>
 
-        <p class="case-lead">{project.summary}</p>
-
-        <dl class="case-facts">
-          <div class="case-fact">
-            <dt>{ui.roleLabel}</dt>
-            <dd>{project.owner}</dd>
-          </div>
-          <div class="case-fact">
-            <dt>{ui.timelineLabel}</dt>
-            <dd>{project.date}</dd>
-          </div>
-          {
-            links.length > 0 && (
-              <div class="case-fact case-fact--wide">
-                <dt>{ui.websiteLabel}</dt>
-                <dd class="case-links">
-                  {links.map((link) => (
-                    <a
-                      class="case-link"
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span>{link.label}</span>
-                      <svg class="case-link__icon" aria-hidden="true">
-                        <use href="#icon-external"></use>
-                      </svg>
-                    </a>
-                  ))}
-                </dd>
-              </div>
-            )
-          }
-          {
-            stack && (
-              <div class="case-fact case-fact--wide">
-                <dt>{ui.stackLabel}</dt>
-                <dd>{stack}</dd>
-              </div>
-            )
-          }
-        </dl>
-      </header>
+      <p class="project-lead">{project.summary}</p>
 
       {
-        diagramCode && diagramLabels && (
-          <section class="case-diagram" aria-label={ui.overviewLabel}>
-            <MermaidDiagram
-              code={diagramCode}
-              alt={project.diagramAlt ?? project.summary}
-              zoomLabel={diagramLabels.zoom}
-              closeLabel={diagramLabels.close}
-            />
-          </section>
+        project.intro && (
+          <p class="project-intro">
+            {introSegments.map((segment) => {
+              const matchedLink = linkForLabel(segment);
+              return matchedLink ? (
+                <a
+                  href={matchedLink.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {segment}
+                </a>
+              ) : (
+                segment
+              );
+            })}
+          </p>
         )
       }
 
-      {
-        details.map((detail, index) => (
-          <section class="case-section">
-            <h2 id={`section-${index + 1}`}>{stripColon(detail.title)}</h2>
-            <p>{detail.body}</p>
-          </section>
-        ))
-      }
+      <ArchitectureCard locale={locale} />
 
-      <footer class="case-footer">
-        <a class="case-back-bottom" href={backHref}>
-          <svg
-            class="case-back__icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="m12 19-7-7 7-7"></path>
-            <path d="M19 12H5"></path>
-          </svg>
-          <span>{ui.backLabel}</span>
-        </a>
-      </footer>
+      {
+        details.map((detail, index) => {
+          const role = splitRole(sectionRoles[index] ?? "");
+          return (
+            <section class="project-section">
+              <h2 id={`section-${index + 1}`}>
+                <span class="project-section__title">
+                  {index > 0 && (
+                    <span class="project-section__number">{index}.</span>
+                  )}
+                  {stripColon(detail.title)}
+                </span>
+                {sectionDates[index] && (
+                  <span class="project-section__date">{sectionDates[index]}</span>
+                )}
+              </h2>
+              {role.main && (
+                <p class="project-section__role">
+                  {role.main}
+                  {role.note && (
+                    <span class="project-section__role-note">{role.note}</span>
+                  )}
+                </p>
+              )}
+              <p class="project-section__body">{detail.body}</p>
+              {index === 2 && <PlatformStack locale={locale} />}
+            </section>
+          );
+        })
+      }
     </article>
   </div>
 </Layout>

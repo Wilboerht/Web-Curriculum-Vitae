@@ -19,6 +19,7 @@ export interface Project {
   link?: ProjectLink;
   links?: ProjectLink[];
   summary: string;
+  intro?: string;
   diagram?: boolean;
   diagramAlt?: string;
   details?: ProjectDetail[];
@@ -38,6 +39,8 @@ export interface ProjectUi {
   languageLabel: string;
   headingsLabel: string;
   tocLabel: string;
+  abstractLabel: string;
+  diagramCaption: string;
   overviewLabel: string;
   detailsSectionLabel: string;
   infoLabel: string;

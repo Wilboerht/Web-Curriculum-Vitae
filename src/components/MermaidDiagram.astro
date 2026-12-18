@@ -19,8 +19,12 @@ const svg = renderMermaidSVG(code, {
   bg: "#ffffff",
   fg: "#27272a",
   accent: "#1a5490",
+  muted: "#52525b",
   font: "Inter",
-  padding: 24,
+  padding: 16,
+  nodeSpacing: 16,
+  layerSpacing: 24,
+  componentSpacing: 16,
 }).replace(/@import url\([^)]*\);\s*/g, "");
 ---
 

@@ -6,7 +6,7 @@ body {
 }
 .container {
   max-width: 880px;
-  margin: 40px auto;
+  margin: 56px auto 40px;
   padding: 0 40px;
 }
 header {
@@ -709,7 +709,7 @@ body.diagram-open {
 
 @media (max-width: 600px) {
   .container {
-    margin: 20px auto;
+    margin: 56px auto 20px;
     padding: 0 clamp(12px, 4vw, 16px);
   }
   .skills-row {

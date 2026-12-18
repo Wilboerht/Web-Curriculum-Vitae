@@ -2,12 +2,12 @@ const en = `flowchart TB
   subgraph T["User Touchpoints"]
     WEB["Brand Website<br/>www.nihplod.cn"]
     MP1["Member Center Mini Program"]
-    MP2["AI Skin Analysis Mini Program"]
+    MP2["Jizhipai AI Skin Analysis Mini Program"]
   end
 
   subgraph P["Core Platform"]
     PLAT["Digital Platform<br/>Unified Auth / Membership / Points Mall / Operations"]
-    SKIN["AI Skin Analysis<br/>smart.nihplod.cn"]
+    SKIN["Jizhipai AI Skin Analysis<br/>smart.nihplod.cn"]
     CHAT["AI Skincare Consultant<br/>AI / Human"]
   end
 
@@ -28,12 +28,12 @@ const cn = `flowchart TB
   subgraph T["用户触点"]
     WEB["品牌官网<br/>www.nihplod.cn"]
     MP1["会员中心小程序"]
-    MP2["AI 测肤小程序"]
+    MP2["肌智派 AI 测肤小程序"]
   end
 
   subgraph P["核心平台"]
     PLAT["数字中台<br/>统一认证 / 会员 / 积分商城 / 运营后台"]
-    SKIN["AI 测肤<br/>smart.nihplod.cn"]
+    SKIN["肌智派 AI 测肤<br/>smart.nihplod.cn"]
     CHAT["AI 护肤顾问<br/>AI / 人工"]
   end
 
@@ -54,12 +54,12 @@ const tw = `flowchart TB
   subgraph T["用戶觸點"]
     WEB["品牌官網<br/>www.nihplod.cn"]
     MP1["會員中心小程式"]
-    MP2["AI 測膚小程式"]
+    MP2["肌智派 AI 測膚小程式"]
   end
 
   subgraph P["核心平台"]
     PLAT["數位中台<br/>統一認證 / 會員 / 積分商城 / 營運後台"]
-    SKIN["AI 測膚<br/>smart.nihplod.cn"]
+    SKIN["肌智派 AI 測膚<br/>smart.nihplod.cn"]
     CHAT["AI 護膚顧問<br/>AI / 人工"]
   end
 
@@ -80,12 +80,12 @@ const hk = `flowchart TB
   subgraph T["用戶觸點"]
     WEB["品牌官網<br/>www.nihplod.cn"]
     MP1["會員中心小程式"]
-    MP2["AI 測膚小程式"]
+    MP2["肌智派 AI 測膚小程式"]
   end
 
   subgraph P["核心平台"]
     PLAT["數碼中台<br/>統一認證 / 會員 / 積分商城 / 營運後台"]
-    SKIN["AI 測膚<br/>smart.nihplod.cn"]
+    SKIN["肌智派 AI 測膚<br/>smart.nihplod.cn"]
     CHAT["AI 護膚顧問<br/>AI / 人工"]
   end
 
@@ -106,12 +106,12 @@ const de = `flowchart TB
   subgraph T["Nutzer-Touchpoints"]
     WEB["Markenwebsite<br/>www.nihplod.cn"]
     MP1["Mitgliedercenter-Mini-Programm"]
-    MP2["KI-Hautanalyse-Mini-Programm"]
+    MP2["Jizhipai AI-Hautanalyse-Mini-Programm"]
   end
 
   subgraph P["Kernplattform"]
     PLAT["Digitale Plattform<br/>Einheitliche Authentifizierung / Mitgliedschaft / Punkte-Shop / Betrieb"]
-    SKIN["KI-Hautanalyse<br/>smart.nihplod.cn"]
+    SKIN["Jizhipai AI-Hautanalyse<br/>smart.nihplod.cn"]
     CHAT["KI-Hautpflegeberater<br/>KI / Mensch"]
   end
 
@@ -132,12 +132,12 @@ const kr = `flowchart TB
   subgraph T["사용자 접점"]
     WEB["브랜드 공식 사이트<br/>www.nihplod.cn"]
     MP1["멤버십 센터 미니프로그램"]
-    MP2["AI 피부 측정 미니프로그램"]
+    MP2["Jizhipai AI 피부 측정 미니프로그램"]
   end
 
   subgraph P["핵심 플랫폼"]
     PLAT["디지털 플랫폼<br/>통합 인증 / 멤버십 / 포인트 샵 / 운영 백오피스"]
-    SKIN["AI 피부 측정<br/>smart.nihplod.cn"]
+    SKIN["Jizhipai AI 피부 측정<br/>smart.nihplod.cn"]
     CHAT["AI 스킨케어 어드바이저<br/>AI / 사람"]
   end
 
@@ -158,12 +158,12 @@ const ja = `flowchart TB
   subgraph T["ユーザー接点"]
     WEB["ブランド公式サイト<br/>www.nihplod.cn"]
     MP1["会員センターミニプログラム"]
-    MP2["AI肌診断ミニプログラム"]
+    MP2["Jizhipai AI 肌診断ミニプログラム"]
   end
 
   subgraph P["コアプラットフォーム"]
     PLAT["デジタルプラットフォーム<br/>統合認証 / 会員 / ポイントモール / 運営管理"]
-    SKIN["AI肌診断<br/>smart.nihplod.cn"]
+    SKIN["Jizhipai AI 肌診断<br/>smart.nihplod.cn"]
     CHAT["AIスキンケアアドバイザー<br/>AI / 有人"]
   end
 

@@ -1,6 +1,6 @@
 # Hongkun Wang (王泓坤) — CV
 
-> Digital Development Manager and full-stack engineer based in Shanghai, China. Specializes in TypeScript / React / Next.js, Node.js / FastAPI, and LLM / RAG applications. As the first engineer for Greater China in the brand business unit at Moidas · NIHPLOD, built an integrated 7-system NIHPLOD Project Cluster (brand website, digital platform with SSO / membership / points mall / operations, AI skin analysis, AI skincare consultant, two WeChat mini-programs and the BA authorization verification platform) plus group projects including That's Skin and Co-data, backed by 4,000+ automated test cases across the core systems. Also leads off-site brand information governance, including Baidu Baike, Meili Xiuxing and other beauty-vertical / high-authority platforms for brand introduction and data corrections and claims.
+> Digital Development Manager and full-stack engineer based in Shanghai, China. Specializes in TypeScript / React / Next.js, Node.js / FastAPI, and LLM / RAG applications. As the first engineer for Greater China in the brand business unit at Moidas · NIHPLOD, built an integrated 7-system NIHPLOD Project Cluster (brand website, digital platform with SSO / membership / points mall / operations, Jizhipai AI Skin Analysis, AI skincare consultant, two WeChat mini-programs and the BA authorization verification platform) plus group projects including That's Skin and Co-data, backed by 4,000+ automated test cases across the core systems. Also leads off-site brand information governance, including Baidu Baike, Meili Xiuxing and other beauty-vertical / high-authority platforms for brand introduction and data corrections and claims.
 
 Key facts:
 
@@ -32,4 +32,4 @@ Key facts:
 
 ## 中文摘要
 
-王泓坤，常驻上海的数字开发经理、全栈工程师，专注 TypeScript / React / Next.js 与 AI / RAG。作为品牌事业部大中华区首位工程师，12 个月内从零搭建并上线 7 个核心系统（品牌官网、数字中台、AI 测肤、AI 护肤顾问、授权验真平台与两个微信小程序），累计 4,000+ 自动化测试；同时主导 That's Skin、Co-data 等集团项目，并构建 SEO / GEO / AEO 搜索与 AI 可发现性体系。详见 [简体中文简历](https://cv.wilboerht.com/CV-cn/)。
+王泓坤，常驻上海的数字开发经理、全栈工程师，专注 TypeScript / React / Next.js 与 AI / RAG。作为品牌事业部大中华区首位工程师，12 个月内从零搭建并上线 7 个核心系统（品牌官网、数字中台、肌智派 AI 测肤、AI 护肤顾问、授权验真平台与两个微信小程序），累计 4,000+ 自动化测试；同时主导 That's Skin、Co-data 等集团项目，并构建 SEO / GEO / AEO 搜索与 AI 可发现性体系。详见 [简体中文简历](https://cv.wilboerht.com/CV-cn/)。

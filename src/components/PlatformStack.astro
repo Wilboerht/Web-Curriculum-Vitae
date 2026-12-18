@@ -1,0 +1,391 @@
+---
+import fluentColor from "@iconify-json/fluent-color/icons.json";
+
+interface Props {
+  locale: string;
+}
+
+interface Layer {
+  tone: "primary" | "violet" | "sky" | "teal";
+  icon: string;
+  title: string;
+  desc: string;
+}
+
+interface Copy {
+  ariaLabel: string;
+  title: string;
+  subtitle: string;
+  hint: string;
+  layers: Layer[];
+}
+
+const { locale } = Astro.props;
+
+const colorIcons = fluentColor.icons as Record<
+  string,
+  { body: string; width?: number; height?: number }
+>;
+
+const icon = (name: string) => {
+  const item = colorIcons[name];
+  if (!item) return "";
+  const width = item.width ?? 24;
+  const height = item.height ?? 24;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" aria-hidden="true">${item.body}</svg>`;
+};
+
+const copy: Record<string, Copy> = {
+  "zh-CN": {
+    ariaLabel: "数字中台四层能力结构",
+    title: "数字中台能力栈",
+    subtitle: "四层共用同一套身份、权限与数据",
+    hint: "悬停或点击查看",
+    layers: [
+      {
+        tone: "primary",
+        icon: "person-key-24",
+        title: "接入与认证",
+        desc: "OAuth 2.0 / OIDC 统一认证，支持 RS256、PKCE、DPoP、Refresh Token 轮换与复用检测、Scope / Client 白名单，提供密码 / 短信 / 微信 / 抖音 / 小程序登录，以及账号安全中心（设备、授权、登录记录、账号注销）。",
+      },
+      {
+        tone: "violet",
+        icon: "lock-shield-24",
+        title: "权限与安全",
+        desc: "RBAC 6 角色 / 96 项权限与四眼审批隔离，敏感操作需 Step-up；配套 TOTP 双因素、令牌黑名单、审计哈希链与每日锚点、审计导出 / 保留 / 法律保留，以及 CSP / CSRF / 限流。",
+      },
+      {
+        tone: "sky",
+        icon: "gift-24",
+        title: "业务能力",
+        desc: "四档会员与等级变更、积分规则与流水（消费、生日、打卡、过期、退款冲正）、积分商城、11 态兑礼售后、消费补录 / 凭证审核 / 批量导入 / 对账，为 5 个系统提供统一会员与积分能力。",
+      },
+      {
+        tone: "teal",
+        icon: "calendar-sync-24",
+        title: "运营与任务",
+        desc: "运营后台统一管理商品、内容、招聘、法务、邮件、客服与子站：站内完成经销商授权证书审核 / 核发 / 撤销 / 投诉处理，以及测肤子站报表与用户档案、客服会话 / 快捷回复 / CSAT / SLA，配套 Tiptap 版本化、60+ 定时任务、Outbox / 死信重试与告警。",
+      },
+    ],
+  },
+  "zh-TW": {
+    ariaLabel: "數位中台四層能力結構",
+    title: "數位中台能力棧",
+    subtitle: "四層共用同一套身分、權限與資料",
+    hint: "懸停或點擊查看",
+    layers: [
+      {
+        tone: "primary",
+        icon: "person-key-24",
+        title: "接入與認證",
+        desc: "OAuth 2.0 / OIDC 統一認證，支援 RS256、PKCE、DPoP、Refresh Token 輪換與重複使用檢測、Scope / Client 白名單，提供密碼 / 簡訊 / 微信 / 抖音 / 小程式登入，以及帳號安全中心（裝置、授權、登入紀錄、帳號註銷）。",
+      },
+      {
+        tone: "violet",
+        icon: "lock-shield-24",
+        title: "權限與安全",
+        desc: "RBAC 6 角色 / 96 項權限與四眼審批隔離，敏感操作需 Step-up；搭配 TOTP 雙因素、權杖黑名單、審計雜湊鏈與每日錨點、審計匯出 / 保留 / 法律保留，以及 CSP / CSRF / 限流。",
+      },
+      {
+        tone: "sky",
+        icon: "gift-24",
+        title: "業務能力",
+        desc: "四檔會員與等級變更、積分規則與流水（消費、生日、打卡、過期、退款沖正）、積分商城、11 態兌禮售後、消費補錄 / 憑證審核 / 批次匯入 / 對帳，為 5 個系統提供統一會員與積分能力。",
+      },
+      {
+        tone: "teal",
+        icon: "calendar-sync-24",
+        title: "營運與任務",
+        desc: "營運後台統一管理商品、內容、招聘、法務、郵件、客服與子站：站內完成經銷商授權證書審核 / 核發 / 撤銷 / 投訴處理，以及測膚子站報表與用戶檔案、客服會話 / 快捷回覆 / CSAT / SLA，搭配 Tiptap 版本化、60+ 定時任務、Outbox / 死信重試與告警。",
+      },
+    ],
+  },
+  "zh-HK": {
+    ariaLabel: "數碼中台四層能力結構",
+    title: "數碼中台能力棧",
+    subtitle: "四層共用同一套身分、權限與數據",
+    hint: "懸停或點擊查看",
+    layers: [
+      {
+        tone: "primary",
+        icon: "person-key-24",
+        title: "接入與認證",
+        desc: "OAuth 2.0 / OIDC 統一認證，支援 RS256、PKCE、DPoP、Refresh Token 輪換與重用檢測、Scope / Client 白名單，提供密碼 / 短訊 / 微信 / 抖音 / 小程式登入，以及帳號安全中心（裝置、授權、登入紀錄、帳號註銷）。",
+      },
+      {
+        tone: "violet",
+        icon: "lock-shield-24",
+        title: "權限與安全",
+        desc: "RBAC 6 角色 / 96 項權限與四眼審批隔離，敏感操作需 Step-up；配合 TOTP 雙因素、Token 黑名單、審計雜湊鏈與每日錨點、審計匯出 / 保留 / 法律保留，以及 CSP / CSRF / 限流。",
+      },
+      {
+        tone: "sky",
+        icon: "gift-24",
+        title: "業務能力",
+        desc: "四檔會員與等級變更、積分規則與流水（消費、生日、打卡、過期、退款沖正）、積分商城、11 態兌禮售後、消費補錄 / 憑證審核 / 批次匯入 / 對賬，為 5 個系統提供統一會員與積分能力。",
+      },
+      {
+        tone: "teal",
+        icon: "calendar-sync-24",
+        title: "營運與任務",
+        desc: "營運後台統一管理商品、內容、招聘、法務、郵件、客服與子站：站內完成經銷商授權證書審核 / 核發 / 撤銷 / 投訴處理，以及測膚子站報表與用戶檔案、客服會話 / 快捷回覆 / CSAT / SLA，配合 Tiptap 版本化、60+ 定時任務、Outbox / 死信重試與告警。",
+      },
+    ],
+  },
+  en: {
+    ariaLabel: "Four-layer capability stack of the digital platform",
+    title: "Digital platform capability stack",
+    subtitle: "Four layers sharing one identity, permission, and data foundation",
+    hint: "Hover or tap to explore",
+    layers: [
+      {
+        tone: "primary",
+        icon: "person-key-24",
+        title: "Access & authentication",
+        desc: "OAuth 2.0 / OIDC SSO with RS256, PKCE, DPoP, Refresh Token rotation and reuse detection, Scope / Client whitelists, password / SMS / WeChat / Douyin / mini-program login, and a security center for devices, authorizations, login history, and account deletion.",
+      },
+      {
+        tone: "violet",
+        icon: "lock-shield-24",
+        title: "Permissions & security",
+        desc: "RBAC with 6 roles / 96 permissions and four-eyes approval isolation, Step-up for sensitive actions, TOTP, token blacklist, audit hash chain with daily anchors, audit export / retention / legal hold, and CSP / CSRF / rate limiting.",
+      },
+      {
+        tone: "sky",
+        icon: "gift-24",
+        title: "Business capabilities",
+        desc: "Four-tier membership and level history, points rules and ledger (spend, birthday, check-in, expiry, refund reversal), points mall, 11-state redemption after-sales, and spend adjustments / proof review / batch import / reconciliation give five systems one unified member and points capability.",
+      },
+      {
+        tone: "teal",
+        icon: "calendar-sync-24",
+        title: "Operations & tasks",
+        desc: "The operations console manages products, content, recruitment, legal, email, customer service, and subsites: it handles dealer authorization certificate review, issuance, revocation, and complaints; skin-site reports and user profiles; and support conversations with claim / transfer, quick replies, CSAT, and SLA — alongside Tiptap versioning, 60+ scheduled tasks, Outbox / dead-letter retries, and alerts.",
+      },
+    ],
+  },
+  de: {
+    ariaLabel: "Vier-Schichten-Stack der digitalen Plattform",
+    title: "Capability-Stack der digitalen Plattform",
+    subtitle: "Vier Schichten auf einer gemeinsamen Identitäts-, Rechte- und Datenbasis",
+    hint: "Hover oder tippen",
+    layers: [
+      {
+        tone: "primary",
+        icon: "person-key-24",
+        title: "Zugang & Authentifizierung",
+        desc: "OAuth 2.0 / OIDC SSO mit RS256, PKCE, DPoP, Refresh-Token-Rotation und Reuse-Erkennung, Scope- / Client-Whitelists, Passwort-, SMS-, WeChat-, Douyin- und Mini-Programm-Login sowie einem Sicherheitscenter für Geräte, Autorisierungen, Login-Verlauf und Kontolöschung.",
+      },
+      {
+        tone: "violet",
+        icon: "lock-shield-24",
+        title: "Rechte & Sicherheit",
+        desc: "RBAC mit 6 Rollen / 96 Rechten und Vier-Augen-Genehmigungsprinzip, Step-up für sensible Aktionen, TOTP, Token-Blacklist, Audit-Hashkette mit täglichen Ankern, Audit-Export / Aufbewahrung / Legal Hold sowie CSP / CSRF / Rate-Limiting.",
+      },
+      {
+        tone: "sky",
+        icon: "gift-24",
+        title: "Geschäftsfunktionen",
+        desc: "Vierstufige Mitgliedschaft und Stufenhistorie, Punkteregeln und -ledger (Verbrauch, Geburtstag, Check-in, Ablauf, Rückerstattungsausgleich), Punkte-Shop, 11-stufige Einlösung & After-Sales sowie Ausgaben-Erfassung / Nachweisprüfung / Batch-Import / Abgleich bilden eine einheitliche Mitglieder- und Punktebasis für fünf Systeme.",
+      },
+      {
+        tone: "teal",
+        icon: "calendar-sync-24",
+        title: "Betrieb & Aufgaben",
+        desc: "Die Betriebskonsole verwaltet Produkte, Inhalte, Recruiting, Recht, E-Mail, Kundenservice und Subsites: Prüfung, Ausstellung und Widerruf von Händler-Autorisierungszertifikaten sowie Beschwerden; Berichte und Nutzerprofile der Hautanalyse-Subsite; Support-Gespräche mit Claim / Transfer, Schnellantworten, CSAT und SLA – dazu Tiptap-Versionierung, 60+ geplante Aufgaben, Outbox- / Dead-Letter-Retries und Alarme.",
+      },
+    ],
+  },
+  ko: {
+    ariaLabel: "디지털 플랫폼 4계층 역량 구조",
+    title: "디지털 플랫폼 역량 스택",
+    subtitle: "하나의 계정·권한·데이터 기반 위에 쌓인 4개 계층",
+    hint: "호버하거나 탭하여 살펴보기",
+    layers: [
+      {
+        tone: "primary",
+        icon: "person-key-24",
+        title: "접근 및 인증",
+        desc: "OAuth 2.0 / OIDC SSO는 RS256, PKCE, DPoP, Refresh Token 순환 및 재사용 감지, Scope / Client 화이트리스트, 비밀번호·SMS·WeChat·Douyin·미니프로그램 로그인을 지원하며, 기기·인증·로그인 기록·계정 삭제를 관리하는 보안 센터를 제공합니다.",
+      },
+      {
+        tone: "violet",
+        icon: "lock-shield-24",
+        title: "권한 및 보안",
+        desc: "RBAC 6개 역할 / 96개 권한과 4-eyes 승인 격리, 민감 작업 Step-up, TOTP, 토큰 블랙리스트, 일일 앵커가 포함된 감사 해시 체인, 감사 내보내기 / 보존 / 법적 보존, CSP / CSRF / 속도 제한을 적용합니다.",
+      },
+      {
+        tone: "sky",
+        icon: "gift-24",
+        title: "비즈니스 기능",
+        desc: "4단계 멤버십과 등급 변경 이력, 포인트 규칙과 원장(소비·생일·출석·만료·환불 상계), 포인트 샵, 11단계 교환 및 사후 처리, 소비 보정 / 증빙 검토 / 일괄 가져오기 / 대사를 통해 5개 시스템에 통합 회원·포인트 역량을 제공합니다.",
+      },
+      {
+        tone: "teal",
+        icon: "calendar-sync-24",
+        title: "운영 및 작업",
+        desc: "운영 콘솔은 상품, 콘텐츠, 채용, 법무, 이메일, 고객 서비스, 하위 사이트를 통합 관리합니다. 공식 판매점 인증서 검토·발급·취소·민원 처리, 피부 측정 하위 사이트 리포트·사용자 프로필, 상담 세션의 배정·이관·빠른 답장·CSAT·SLA를 지원하며, Tiptap 버전 관리, 60+ 예약 작업, Outbox / 데드레터 재시도, 알림 기능을 갖췄습니다.",
+      },
+    ],
+  },
+  ja: {
+    ariaLabel: "デジタルプラットフォームの4層ケイパビリティ構成",
+    title: "デジタルプラットフォームのケイパビリティスタック",
+    subtitle: "ひとつの認証・権限・データ基盤を共有する4層構造",
+    hint: "ホバーまたはタップで詳細表示",
+    layers: [
+      {
+        tone: "primary",
+        icon: "person-key-24",
+        title: "接続と認証",
+        desc: "OAuth 2.0 / OIDC SSO は RS256、PKCE、DPoP、Refresh Token ローテーションと再利用検出、Scope / Client ホワイトリスト、パスワード・SMS・WeChat・Douyin・ミニプログラムログインに対応し、端末・認可・ログイン履歴・アカウント削除を管理するセキュリティセンターを備えます。",
+      },
+      {
+        tone: "violet",
+        icon: "lock-shield-24",
+        title: "権限とセキュリティ",
+        desc: "RBAC 6ロール / 96権限と 4-eyes 承認分離、重要操作の Step-up、TOTP、トークンブラックリスト、日次アンカー付き監査ハッシュチェーン、監査エクスポート・保持・リーガルホールド、CSP / CSRF / レート制限を組み合わせています。",
+      },
+      {
+        tone: "sky",
+        icon: "gift-24",
+        title: "業務機能",
+        desc: "4段階会員と等級変更履歴、ポイント規則と台帳（消費・誕生日・チェックイン・失効・返金相殺）、ポイントモール、11状態の交換・アフターサービス、消費補填・証憑審査・一括インポート・照合により、5システムに統一的な会員・ポイント機能を提供します。",
+      },
+      {
+        tone: "teal",
+        icon: "calendar-sync-24",
+        title: "運用とタスク",
+        desc: "運営コンソールは商品、コンテンツ、採用、法務、メール、カスタマーサポート、サブサイトを一元管理します。販売店向け認証書の審査・発行・失効・苦情対応、肌診断サブサイトのレポートとユーザープロフィール、問い合わせの担当割当・転送・クイック返信・CSAT・SLA に加え、Tiptap バージョン管理、60+ 定期タスク、Outbox・デッドレター再試行、アラートを備えています。",
+      },
+    ],
+  },
+};
+
+const t = copy[locale] ?? copy.en;
+---
+
+<figure class="platform-stack" role="group" aria-label={t.ariaLabel}>
+  <header class="platform-stack__header">
+    <div>
+      <div class="platform-stack__title">{t.title}</div>
+      <div class="platform-stack__subtitle">{t.subtitle}</div>
+    </div>
+    <span class="platform-stack__hint">{t.hint}</span>
+  </header>
+
+  <div class="platform-stack__stage">
+    <div class="platform-stack__stack">
+      {
+        t.layers.map((layer, index) => (
+          <button
+            type="button"
+            class:list={[
+              "platform-stack__layer",
+              `platform-stack__layer--${layer.tone}`,
+              { "is-active": index === 0 },
+            ]}
+            data-layer={index}
+            aria-pressed={index === 0 ? "true" : "false"}
+          >
+            <span class="platform-stack__layer-inner">
+              <span
+                class="platform-stack__layer-icon"
+                set:html={icon(layer.icon)}
+                aria-hidden="true"
+              />
+              <span class="platform-stack__layer-title">{layer.title}</span>
+            </span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <footer class="platform-stack__footer">
+    <div class="platform-stack__panels" aria-live="polite">
+      {
+        t.layers.map((layer, index) => (
+          <div
+            class:list={[
+              "platform-stack__panel",
+              { "is-active": index === 0 },
+            ]}
+            data-layer-panel={index}
+            aria-hidden={index === 0 ? "false" : "true"}
+          >
+            <span
+              class="platform-stack__panel-icon"
+              set:html={icon(layer.icon)}
+              aria-hidden="true"
+            />
+            <div class="platform-stack__panel-text">
+              <div class="platform-stack__panel-title">{layer.title}</div>
+              <div class="platform-stack__panel-desc">{layer.desc}</div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </footer>
+</figure>
+
+<script>
+  document.querySelectorAll(".platform-stack").forEach((figure) => {
+    const layers = Array.from(
+      figure.querySelectorAll("[data-layer]"),
+    ) as HTMLButtonElement[];
+    const panels = Array.from(
+      figure.querySelectorAll("[data-layer-panel]"),
+    ) as HTMLElement[];
+    if (!layers.length || !panels.length) return;
+
+    let selected = layers.findIndex(
+      (layer) => layer.getAttribute("aria-pressed") === "true",
+    );
+    if (selected < 0) selected = 0;
+
+    const render = (index: number) => {
+      layers.forEach((layer, i) => {
+        layer.classList.toggle("is-active", i === index);
+        layer.setAttribute("aria-pressed", i === selected ? "true" : "false");
+      });
+      panels.forEach((panel, i) => {
+        const active = i === index;
+        panel.classList.toggle("is-active", active);
+        panel.setAttribute("aria-hidden", active ? "false" : "true");
+      });
+    };
+
+    layers.forEach((layer, i) => {
+      layer.addEventListener("pointerenter", () => render(i));
+      layer.addEventListener("focus", () => render(i));
+      layer.addEventListener("click", () => {
+        selected = i;
+        render(i);
+      });
+      layer.addEventListener("keydown", (event) => {
+        let next = i;
+        if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+          next = (i + 1) % layers.length;
+        } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+          next = (i - 1 + layers.length) % layers.length;
+        } else if (event.key === "Home") {
+          next = 0;
+        } else if (event.key === "End") {
+          next = layers.length - 1;
+        } else {
+          return;
+        }
+        event.preventDefault();
+        layers[next].focus();
+      });
+    });
+
+    figure.addEventListener("pointerleave", () => render(selected));
+    figure.addEventListener("focusout", (event) => {
+      const next = event.relatedTarget as Node | null;
+      if (!next || !figure.contains(next)) render(selected);
+    });
+  });
+</script>

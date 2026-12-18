@@ -1,0 +1,506 @@
+---
+import fluentColor from "@iconify-json/fluent-color/icons.json";
+
+interface Props {
+  locale: string;
+}
+
+interface Tag {
+  icon: string;
+  label: string;
+  href?: string;
+  index?: number;
+}
+
+interface Group {
+  icon: string;
+  title: string;
+  tags: Tag[];
+}
+
+interface Step {
+  tone: "primary" | "sky" | "violet";
+  icon: string;
+  title: string;
+  subtitle: string;
+  count: string;
+}
+
+interface Copy {
+  ariaLabel: string;
+  title: string;
+  subtitle: string;
+  steps: Step[];
+  groups: Group[];
+}
+
+const { locale } = Astro.props;
+
+const icons: Record<string, string> = {
+  touch: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.6"/><circle cx="6.3" cy="6.5" r=".9" fill="currentColor"/><circle cx="9.1" cy="6.5" r=".9" fill="currentColor"/></svg>`,
+  core: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>`,
+  shield: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 19 6v5.2c0 4.3-2.8 7.8-7 9.6-4.2-1.8-7-5.3-7-9.6V6l7-2.8Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.2 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  data: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.6"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  box: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 8 4.4v9.2L12 21l-8-4.4V7.4L12 3Z" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m4.4 7.6 7.6 4.2 7.6-4.2M12 11.8V21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+};
+
+const arrowIcon = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const arrowBothIcon = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16M8 7l-4 5 4 5M16 7l4 5-4 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+const tagIconNames: Record<string, string> = {
+  key: "person-key-24",
+  coin: "coin-multiple-24",
+  doc: "document-24",
+  sync: "arrow-sync-24",
+  spark: "bot-sparkle-24",
+  shield: "shield-24",
+  lock: "lock-closed-24",
+  bell: "alert-24",
+  globe: "globe-24",
+  server: "apps-24",
+  scan: "scan-person-24",
+  chat: "chat-24",
+  phone: "phone-24",
+  card: "contact-card-24",
+  badge: "certificate-24",
+};
+
+const colorIcons = fluentColor.icons as Record<
+  string,
+  { body: string; width?: number; height?: number }
+>;
+
+const colorIcon = (key: string) => {
+  const icon = colorIcons[tagIconNames[key] ?? key];
+  if (!icon) return "";
+  const width = icon.width ?? 24;
+  const height = icon.height ?? 24;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" aria-hidden="true">${icon.body}</svg>`;
+};
+
+const copy: Record<string, Copy> = {
+  "zh-CN": {
+    ariaLabel: "NIHPLOD 项目集群系统架构与数据关系",
+    title: "一套底座，7 个系统",
+    subtitle: "数字中台连接触点、AI 服务与独立系统",
+    steps: [
+      { tone: "primary", icon: "touch", title: "用户触点", subtitle: "官网 · 双小程序", count: "3 个系统" },
+      { tone: "sky", icon: "core", title: "核心平台", subtitle: "中台 · AI 测肤 · AI 顾问", count: "3 个系统" },
+      { tone: "violet", icon: "shield", title: "独立系统", subtitle: "授权验真平台", count: "1 个系统" },
+    ],
+    groups: [
+      {
+        icon: "data",
+        title: "账号与数据",
+        tags: [
+          { icon: "key", label: "OAuth 2.0 / OIDC" },
+          { icon: "coin", label: "会员与积分" },
+          { icon: "doc", label: "报告与档案" },
+          { icon: "sync", label: "HMAC 同步" },
+          { icon: "spark", label: "AI 上下文" },
+          { icon: "shield", label: "权限与审计" },
+          { icon: "lock", label: "管理员 SSO" },
+          { icon: "bell", label: "消息通知" },
+        ],
+      },
+      {
+        icon: "box",
+        title: "7 个系统",
+        tags: [
+          { icon: "globe", label: "品牌官网", href: "#section-2", index: 1 },
+          { icon: "server", label: "数字中台", href: "#section-3", index: 2 },
+          { icon: "scan", label: "肌智派 AI 测肤", href: "#section-4", index: 3 },
+          { icon: "chat", label: "AI 护肤顾问", href: "#section-5", index: 4 },
+          { icon: "phone", label: "肌智派 AI 测肤小程序", href: "#section-6", index: 5 },
+          { icon: "card", label: "会员中心小程序", href: "#section-7", index: 6 },
+          { icon: "badge", label: "授权验真平台", href: "#section-8", index: 7 },
+        ],
+      },
+    ],
+  },
+  "zh-TW": {
+    ariaLabel: "NIHPLOD 專案叢集系統架構與資料關係",
+    title: "一套底座，7 個系統",
+    subtitle: "數位中台連接觸點、AI 服務與獨立系統",
+    steps: [
+      { tone: "primary", icon: "touch", title: "用戶觸點", subtitle: "官網 · 雙小程式", count: "3 個系統" },
+      { tone: "sky", icon: "core", title: "核心平台", subtitle: "中台 · AI 測膚 · AI 顧問", count: "3 個系統" },
+      { tone: "violet", icon: "shield", title: "獨立系統", subtitle: "授權驗真平台", count: "1 個系統" },
+    ],
+    groups: [
+      {
+        icon: "data",
+        title: "帳號與資料",
+        tags: [
+          { icon: "key", label: "OAuth 2.0 / OIDC" },
+          { icon: "coin", label: "會員與積分" },
+          { icon: "doc", label: "報告與檔案" },
+          { icon: "sync", label: "HMAC 同步" },
+          { icon: "spark", label: "AI 上下文" },
+          { icon: "shield", label: "權限與審計" },
+          { icon: "lock", label: "管理員 SSO" },
+          { icon: "bell", label: "訊息通知" },
+        ],
+      },
+      {
+        icon: "box",
+        title: "7 個系統",
+        tags: [
+          { icon: "globe", label: "品牌官網", href: "#section-2", index: 1 },
+          { icon: "server", label: "數位中台", href: "#section-3", index: 2 },
+          { icon: "scan", label: "肌智派 AI 測膚", href: "#section-4", index: 3 },
+          { icon: "chat", label: "AI 護膚顧問", href: "#section-5", index: 4 },
+          { icon: "phone", label: "肌智派 AI 測膚小程式", href: "#section-6", index: 5 },
+          { icon: "card", label: "會員中心小程式", href: "#section-7", index: 6 },
+          { icon: "badge", label: "授權驗真平台", href: "#section-8", index: 7 },
+        ],
+      },
+    ],
+  },
+  "zh-HK": {
+    ariaLabel: "NIHPLOD 項目集群系統架構與數據關係",
+    title: "一套底座，7 個系統",
+    subtitle: "數碼中台連接觸點、AI 服務與獨立系統",
+    steps: [
+      { tone: "primary", icon: "touch", title: "用戶觸點", subtitle: "官網 · 雙小程式", count: "3 個系統" },
+      { tone: "sky", icon: "core", title: "核心平台", subtitle: "中台 · AI 測膚 · AI 顧問", count: "3 個系統" },
+      { tone: "violet", icon: "shield", title: "獨立系統", subtitle: "授權驗真平台", count: "1 個系統" },
+    ],
+    groups: [
+      {
+        icon: "data",
+        title: "帳號與數據",
+        tags: [
+          { icon: "key", label: "OAuth 2.0 / OIDC" },
+          { icon: "coin", label: "會員與積分" },
+          { icon: "doc", label: "報告與檔案" },
+          { icon: "sync", label: "HMAC 同步" },
+          { icon: "spark", label: "AI 上下文" },
+          { icon: "shield", label: "權限與審計" },
+          { icon: "lock", label: "管理員 SSO" },
+          { icon: "bell", label: "訊息通知" },
+        ],
+      },
+      {
+        icon: "box",
+        title: "7 個系統",
+        tags: [
+          { icon: "globe", label: "品牌官網", href: "#section-2", index: 1 },
+          { icon: "server", label: "數碼中台", href: "#section-3", index: 2 },
+          { icon: "scan", label: "肌智派 AI 測膚", href: "#section-4", index: 3 },
+          { icon: "chat", label: "AI 護膚顧問", href: "#section-5", index: 4 },
+          { icon: "phone", label: "肌智派 AI 測膚小程式", href: "#section-6", index: 5 },
+          { icon: "card", label: "會員中心小程式", href: "#section-7", index: 6 },
+          { icon: "badge", label: "授權驗真平台", href: "#section-8", index: 7 },
+        ],
+      },
+    ],
+  },
+  en: {
+    ariaLabel: "NIHPLOD project cluster architecture and data relationships",
+    title: "One foundation, seven systems",
+    subtitle: "A digital platform connecting touchpoints, AI services, and independent systems",
+    steps: [
+      { tone: "primary", icon: "touch", title: "User touchpoints", subtitle: "Website · 2 mini-programs", count: "3 systems" },
+      { tone: "sky", icon: "core", title: "Core platform", subtitle: "Platform · AI skin analysis · AI advisor", count: "3 systems" },
+      { tone: "violet", icon: "shield", title: "Independent system", subtitle: "Authorization & Verification", count: "1 system" },
+    ],
+    groups: [
+      {
+        icon: "data",
+        title: "Accounts & data",
+        tags: [
+          { icon: "key", label: "OAuth 2.0 / OIDC" },
+          { icon: "coin", label: "Members & points" },
+          { icon: "doc", label: "Reports & profiles" },
+          { icon: "sync", label: "HMAC sync" },
+          { icon: "spark", label: "AI context" },
+          { icon: "shield", label: "Permissions & audit" },
+          { icon: "lock", label: "Admin SSO" },
+          { icon: "bell", label: "Notifications" },
+        ],
+      },
+      {
+        icon: "box",
+        title: "7 systems",
+        tags: [
+          { icon: "globe", label: "Brand website", href: "#section-2", index: 1 },
+          { icon: "server", label: "Digital platform", href: "#section-3", index: 2 },
+          { icon: "scan", label: "Jizhipai AI Skin Analysis", href: "#section-4", index: 3 },
+          { icon: "chat", label: "AI Skincare Consultant", href: "#section-5", index: 4 },
+          { icon: "phone", label: "Jizhipai AI Skin Analysis Mini Program", href: "#section-6", index: 5 },
+          { icon: "card", label: "Member Center Mini Program", href: "#section-7", index: 6 },
+          { icon: "badge", label: "Authorization & Verification", href: "#section-8", index: 7 },
+        ],
+      },
+    ],
+  },
+  de: {
+    ariaLabel: "Architektur und Datenbeziehungen des NIHPLOD-Projektclusters",
+    title: "Eine Basis, sieben Systeme",
+    subtitle: "Eine digitale Plattform verbindet Touchpoints, KI-Dienste und eigenständige Systeme",
+    steps: [
+      { tone: "primary", icon: "touch", title: "Nutzer-Touchpoints", subtitle: "Website · 2 Mini-Programme", count: "3 Systeme" },
+      { tone: "sky", icon: "core", title: "Kernplattform", subtitle: "Plattform · KI-Hautanalyse · KI-Berater", count: "3 Systeme" },
+      { tone: "violet", icon: "shield", title: "Eigenständiges System", subtitle: "Autorisierung & Verifizierung", count: "1 System" },
+    ],
+    groups: [
+      {
+        icon: "data",
+        title: "Konten & Daten",
+        tags: [
+          { icon: "key", label: "OAuth 2.0 / OIDC" },
+          { icon: "coin", label: "Mitglieder & Punkte" },
+          { icon: "doc", label: "Berichte & Profile" },
+          { icon: "sync", label: "HMAC-Sync" },
+          { icon: "spark", label: "KI-Kontext" },
+          { icon: "shield", label: "Rechte & Audit" },
+          { icon: "lock", label: "Admin-SSO" },
+          { icon: "bell", label: "Benachrichtigungen" },
+        ],
+      },
+      {
+        icon: "box",
+        title: "7 Systeme",
+        tags: [
+          { icon: "globe", label: "Markenwebsite", href: "#section-2", index: 1 },
+          { icon: "server", label: "Digitale Plattform", href: "#section-3", index: 2 },
+          { icon: "scan", label: "Jizhipai AI-Hautanalyse", href: "#section-4", index: 3 },
+          { icon: "chat", label: "KI-Hautpflegeberater", href: "#section-5", index: 4 },
+          { icon: "phone", label: "Jizhipai AI-Hautanalyse-Mini-Programm", href: "#section-6", index: 5 },
+          { icon: "card", label: "Mitgliedercenter-Mini-Programm", href: "#section-7", index: 6 },
+          { icon: "badge", label: "Autorisierung & Verifizierung", href: "#section-8", index: 7 },
+        ],
+      },
+    ],
+  },
+  ko: {
+    ariaLabel: "NIHPLOD 프로젝트 클러스터 아키텍처 및 데이터 관계",
+    title: "하나의 기반, 7개 시스템",
+    subtitle: "디지털 플랫폼이 접점, AI 서비스, 독립 시스템을 연결합니다",
+    steps: [
+      { tone: "primary", icon: "touch", title: "사용자 접점", subtitle: "사이트 · 미니프로그램 2종", count: "3개 시스템" },
+      { tone: "sky", icon: "core", title: "핵심 플랫폼", subtitle: "플랫폼 · AI 피부 측정 · AI 어드바이저", count: "3개 시스템" },
+      { tone: "violet", icon: "shield", title: "독립 시스템", subtitle: "인증 검증", count: "1개 시스템" },
+    ],
+    groups: [
+      {
+        icon: "data",
+        title: "계정 및 데이터",
+        tags: [
+          { icon: "key", label: "OAuth 2.0 / OIDC" },
+          { icon: "coin", label: "멤버십 및 포인트" },
+          { icon: "doc", label: "리포트 및 프로필" },
+          { icon: "sync", label: "HMAC 동기화" },
+          { icon: "spark", label: "AI 컨텍스트" },
+          { icon: "shield", label: "권한 및 감사" },
+          { icon: "lock", label: "관리자 SSO" },
+          { icon: "bell", label: "알림" },
+        ],
+      },
+      {
+        icon: "box",
+        title: "7개 시스템",
+        tags: [
+          { icon: "globe", label: "브랜드 공식 사이트", href: "#section-2", index: 1 },
+          { icon: "server", label: "디지털 플랫폼", href: "#section-3", index: 2 },
+          { icon: "scan", label: "Jizhipai AI 피부 측정", href: "#section-4", index: 3 },
+          { icon: "chat", label: "AI 스킨케어 어드바이저", href: "#section-5", index: 4 },
+          { icon: "phone", label: "Jizhipai AI 피부 측정 미니프로그램", href: "#section-6", index: 5 },
+          { icon: "card", label: "멤버십 센터 미니프로그램", href: "#section-7", index: 6 },
+          { icon: "badge", label: "인증 검증", href: "#section-8", index: 7 },
+        ],
+      },
+    ],
+  },
+  ja: {
+    ariaLabel: "NIHPLODプロジェクトクラスターのアーキテクチャとデータ関係",
+    title: "ひとつの基盤、7つのシステム",
+    subtitle: "デジタルプラットフォームが接点、AIサービス、独立システムを結びます",
+    steps: [
+      { tone: "primary", icon: "touch", title: "ユーザー接点", subtitle: "公式サイト · ミニプログラム2種", count: "3システム" },
+      { tone: "sky", icon: "core", title: "コアプラットフォーム", subtitle: "プラットフォーム · AI 肌診断 · AI アドバイザー", count: "3システム" },
+      { tone: "violet", icon: "shield", title: "独立システム", subtitle: "認証確認", count: "1システム" },
+    ],
+    groups: [
+      {
+        icon: "data",
+        title: "アカウントとデータ",
+        tags: [
+          { icon: "key", label: "OAuth 2.0 / OIDC" },
+          { icon: "coin", label: "会員とポイント" },
+          { icon: "doc", label: "レポートとプロフィール" },
+          { icon: "sync", label: "HMAC 同期" },
+          { icon: "spark", label: "AI コンテキスト" },
+          { icon: "shield", label: "権限と監査" },
+          { icon: "lock", label: "管理者SSO" },
+          { icon: "bell", label: "通知" },
+        ],
+      },
+      {
+        icon: "box",
+        title: "7つのシステム",
+        tags: [
+          { icon: "globe", label: "ブランド公式サイト", href: "#section-2", index: 1 },
+          { icon: "server", label: "デジタルプラットフォーム", href: "#section-3", index: 2 },
+          { icon: "scan", label: "Jizhipai AI 肌診断", href: "#section-4", index: 3 },
+          { icon: "chat", label: "AIスキンケアアドバイザー", href: "#section-5", index: 4 },
+          { icon: "phone", label: "Jizhipai AI 肌診断ミニプログラム", href: "#section-6", index: 5 },
+          { icon: "card", label: "会員センターミニプログラム", href: "#section-7", index: 6 },
+          { icon: "badge", label: "認証確認", href: "#section-8", index: 7 },
+        ],
+      },
+    ],
+  },
+};
+
+const t = copy[locale] ?? copy.en;
+const formatSubtitle = (value: string) => value.replaceAll(" · ", "\u00A0· ");
+---
+
+<figure class="arch-card" role="group" aria-label={t.ariaLabel}>
+  <header class="arch-card__header">
+    <div class="arch-card__title">{t.title}</div>
+    <div class="arch-card__subtitle">{t.subtitle}</div>
+  </header>
+
+  <div class="arch-card__body">
+    <div class="arch-flow">
+      {
+        t.steps.map((step, index) => (
+          <Fragment>
+            <button
+              type="button"
+              class={`arch-flow__item arch-flow__item--${step.tone}`}
+              data-layer-group={index}
+              aria-pressed="false"
+            >
+              <span class="arch-flow__icon" set:html={icons[step.icon]} aria-hidden="true" />
+              <span class="arch-flow__text">
+                <span class="arch-flow__title">{step.title}</span>
+                <span class="arch-flow__subtitle">{formatSubtitle(step.subtitle)}</span>
+              </span>
+              <span class="arch-flow__count">{step.count}</span>
+            </button>
+            {index < t.steps.length - 1 && (
+              <span
+                class="arch-flow__arrow"
+                set:html={index === 0 ? arrowBothIcon : arrowIcon}
+                aria-hidden="true"
+              />
+            )}
+          </Fragment>
+        ))
+      }
+    </div>
+
+    <div class="arch-divider" aria-hidden="true"></div>
+
+    <div class="arch-grid">
+      {
+        t.groups.map((group) => (
+          <section class="arch-group">
+            <div class="arch-group__heading">
+              <span class="arch-group__icon" set:html={icons[group.icon]} aria-hidden="true" />
+              <span>{group.title}</span>
+            </div>
+            <div class="arch-tags">
+              {group.tags.map((tag) =>
+                tag.href ? (
+                  <a
+                    class:list={[
+                      "arch-tag",
+                      { "arch-tag--anchor": tag.href.startsWith("#") },
+                    ]}
+                    href={tag.href}
+                    target={tag.href.startsWith("#") ? undefined : "_blank"}
+                    rel={tag.href.startsWith("#") ? undefined : "noopener noreferrer"}
+                    data-system-index={tag.index ?? undefined}
+                  >
+                    {tag.index && <span class="arch-tag__index">{tag.index}</span>}
+                    <span class="arch-tag__icon" set:html={colorIcon(tag.icon)} aria-hidden="true" />
+                    <span>{tag.label}</span>
+                  </a>
+                ) : (
+                  <span class="arch-tag" data-system-index={tag.index ?? undefined}>
+                    {tag.index && <span class="arch-tag__index">{tag.index}</span>}
+                    <span class="arch-tag__icon" set:html={colorIcon(tag.icon)} aria-hidden="true" />
+                    <span>{tag.label}</span>
+                  </span>
+                ),
+              )}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</figure>
+
+<script>
+  const relatedSystems: Record<string, number[]> = {
+    "0": [1, 5, 6],
+    "1": [2, 3, 4],
+    "2": [7],
+  };
+
+  document.querySelectorAll(".arch-card").forEach((card) => {
+    const layerCards = Array.from(
+      card.querySelectorAll("[data-layer-group]"),
+    ) as HTMLButtonElement[];
+    const systemTags = Array.from(
+      card.querySelectorAll("[data-system-index]"),
+    ) as HTMLElement[];
+    if (!layerCards.length || !systemTags.length) return;
+
+    let selected = -1;
+    let preview = -1;
+
+    const render = (index: number) => {
+      layerCards.forEach((layer, i) => {
+        layer.classList.toggle("is-active", i === index);
+        layer.setAttribute("aria-pressed", i === selected ? "true" : "false");
+      });
+      systemTags.forEach((tag) => {
+        const sysIndex = Number(tag.getAttribute("data-system-index"));
+        const isRelated =
+          index >= 0 && (relatedSystems[String(index)] ?? []).includes(sysIndex);
+        tag.classList.toggle("is-related", isRelated);
+        tag.classList.toggle("is-dimmed", index >= 0 && !isRelated);
+      });
+    };
+
+    layerCards.forEach((layer, i) => {
+      layer.addEventListener("pointerenter", () => {
+        preview = i;
+        render(i);
+      });
+      layer.addEventListener("focus", () => {
+        preview = i;
+        render(i);
+      });
+      layer.addEventListener("click", () => {
+        selected = selected === i ? -1 : i;
+        render(selected === -1 ? preview : selected);
+      });
+      layer.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          selected = -1;
+          render(preview);
+        }
+      });
+    });
+
+    card.addEventListener("pointerleave", () => {
+      preview = selected;
+      render(selected);
+    });
+    card.addEventListener("focusout", (event) => {
+      const next = event.relatedTarget as Node | null;
+      if (!next || !card.contains(next)) {
+        preview = selected;
+        render(selected);
+      }
+    });
+  });
+</script>
