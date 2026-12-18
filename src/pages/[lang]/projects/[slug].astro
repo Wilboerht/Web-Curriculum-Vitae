@@ -43,9 +43,9 @@ const alternates = Object.fromEntries(
 
 const title = `${project.name} · ${ui.personName}`;
 const details = project.details ?? [];
-const linksFor = (project: Project) =>
-  project.links ?? (project.link ? [project.link] : []);
+const links = project.links ?? (project.link ? [project.link] : []);
 const stack = PROJECT_STACKS[slug];
+
 const diagramKeyMap: Record<string, keyof typeof moidasArchitecture> = {
   "zh-CN": "cn",
   "zh-TW": "tw",
@@ -99,17 +99,141 @@ const ld = {
   description={project.summary}
   ogType="article"
   alternates={alternates}
-  bodyClass="blog-body"
+  bodyClass="project-body"
 >
   <Fragment slot="head">
     <script type="application/ld+json" is:inline set:html={JSON.stringify(ld, null, 2)} />
   </Fragment>
 
-  <header class="blog-topbar">
-    <div class="blog-topbar__inner">
-        <a class="blog-back" href={backHref}>
+  <header class="case-topbar">
+    <div class="case-topbar__inner">
+      <a class="case-back" href={backHref}>
+        <svg
+          class="case-back__icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m12 19-7-7 7-7"></path>
+          <path d="M19 12H5"></path>
+        </svg>
+        <span>{ui.backLabel}</span>
+      </a>
+
+      <label class="case-lang">
+        <span class="case-lang__current" aria-hidden="true">{localeInfo.label}</span>
+        <span class="case-lang__chevron" aria-hidden="true"></span>
+        <select
+          class="case-lang__select"
+          aria-label={ui.languageLabel}
+          onchange="location.href=this.value"
+        >
+          {
+            LOCALES.map((item) => (
+              <option value={alternates[item.code]} selected={item.code === locale}>
+                {item.full}
+              </option>
+            ))
+          }
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <div class="case-shell">
+    <article class="case-article">
+      <header class="case-hero">
+        <h1 class="case-title">
+          {
+            showLogo && (
+              <>
+                <img
+                  class="case-title__logo"
+                  src={logoSrc}
+                  alt="NIHPLOD"
+                  decoding="async"
+                />
+                <span class="case-title__separator" aria-hidden="true"></span>
+              </>
+            )
+          }
+          <span class="case-title__text">{titleText}</span>
+        </h1>
+
+        <p class="case-lead">{project.summary}</p>
+
+        <dl class="case-facts">
+          <div class="case-fact">
+            <dt>{ui.roleLabel}</dt>
+            <dd>{project.owner}</dd>
+          </div>
+          <div class="case-fact">
+            <dt>{ui.timelineLabel}</dt>
+            <dd>{project.date}</dd>
+          </div>
+          {
+            links.length > 0 && (
+              <div class="case-fact case-fact--wide">
+                <dt>{ui.websiteLabel}</dt>
+                <dd class="case-links">
+                  {links.map((link) => (
+                    <a
+                      class="case-link"
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>{link.label}</span>
+                      <svg class="case-link__icon" aria-hidden="true">
+                        <use href="#icon-external"></use>
+                      </svg>
+                    </a>
+                  ))}
+                </dd>
+              </div>
+            )
+          }
+          {
+            stack && (
+              <div class="case-fact case-fact--wide">
+                <dt>{ui.stackLabel}</dt>
+                <dd>{stack}</dd>
+              </div>
+            )
+          }
+        </dl>
+      </header>
+
+      {
+        diagramCode && diagramLabels && (
+          <section class="case-diagram" aria-label={ui.overviewLabel}>
+            <MermaidDiagram
+              code={diagramCode}
+              alt={project.diagramAlt ?? project.summary}
+              zoomLabel={diagramLabels.zoom}
+              closeLabel={diagramLabels.close}
+            />
+          </section>
+        )
+      }
+
+      {
+        details.map((detail, index) => (
+          <section class="case-section">
+            <h2 id={`section-${index + 1}`}>{stripColon(detail.title)}</h2>
+            <p>{detail.body}</p>
+          </section>
+        ))
+      }
+
+      <footer class="case-footer">
+        <a class="case-back-bottom" href={backHref}>
           <svg
-            class="blog-back__icon"
+            class="case-back__icon"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -123,287 +247,7 @@ const ld = {
           </svg>
           <span>{ui.backLabel}</span>
         </a>
-
-        <div class="blog-topbar__actions">
-          <button
-            type="button"
-            class="blog-toc-toggle"
-            aria-expanded="false"
-            aria-controls="blog-toc-menu"
-            aria-label={ui.headingsLabel}
-          >
-            <svg
-              class="blog-toc-toggle__icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M8 6h13"></path>
-              <path d="M8 12h13"></path>
-              <path d="M8 18h13"></path>
-              <path d="M3 6h.01"></path>
-              <path d="M3 12h.01"></path>
-              <path d="M3 18h.01"></path>
-            </svg>
-          </button>
-
-          <label class="blog-lang">
-            <span class="blog-lang__current" aria-hidden="true">{localeInfo.label}</span>
-            <span class="blog-lang__chevron" aria-hidden="true"></span>
-            <select aria-label={ui.languageLabel} onchange="location.href=this.value">
-              {
-                LOCALES.map((item) => (
-                  <option value={alternates[item.code]} selected={item.code === locale}>
-                    {item.full}
-                  </option>
-                ))
-              }
-            </select>
-          </label>
-        </div>
-      </div>
-
-      <nav class="blog-toc-menu" id="blog-toc-menu" aria-label={ui.headingsLabel} hidden>
-        <p class="blog-toc-menu__label">{ui.headingsLabel}</p>
-        <ul>
-          {
-            details.map((detail, i) => (
-              <li>
-                <a href={`#section-${i + 1}`}>{stripColon(detail.title)}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-
-      <noscript>
-        <nav class="blog-noscript" aria-label={ui.languageLabel}>
-          {
-            LOCALES.map((item) => (
-              <a href={alternates[item.code]} hreflang={item.code} lang={item.code}>
-                {item.full}
-              </a>
-            ))
-          }
-        </nav>
-    </noscript>
-  </header>
-
-  <div class="blog-shell">
-    <div class="blog-layout">
-      <article class="blog-article">
-        <header class="blog-header">
-          <h1 class="blog-title">
-            {
-              showLogo && (
-                <>
-                  <img
-                    class="blog-title__logo"
-                    src={logoSrc}
-                    alt="NIHPLOD"
-                    decoding="async"
-                  />
-                  <span class="blog-title__separator" aria-hidden="true"></span>
-                </>
-              )
-            }
-            <span class="blog-title__text">{titleText}</span>
-          </h1>
-        </header>
-
-        <div class="blog-content">
-          <p class="blog-lead">{project.summary}</p>
-
-          <table class="blog-facts">
-            <caption>{ui.infoLabel}</caption>
-            <tbody>
-              <tr>
-                <th scope="row">{ui.roleLabel}</th>
-                <td>{project.owner}</td>
-              </tr>
-              <tr>
-                <th scope="row">{ui.timelineLabel}</th>
-                <td>{project.date}</td>
-              </tr>
-              {
-                linksFor(project).length > 0 && (
-                  <tr>
-                    <th scope="row">{ui.websiteLabel}</th>
-                    <td>
-                      {linksFor(project).map((link, index) => (
-                        <>
-                          {index > 0 && <br />}
-                          <a href={link.href} target="_blank" rel="noopener noreferrer">
-                            {link.label}
-                          </a>
-                        </>
-                      ))}
-                    </td>
-                  </tr>
-                )
-              }
-              {
-                stack && (
-                  <tr>
-                    <th scope="row">{ui.stackLabel}</th>
-                    <td>{stack}</td>
-                  </tr>
-                )
-              }
-            </tbody>
-          </table>
-
-          {
-            diagramCode && diagramLabels && (
-              <div class="project-diagram">
-                <MermaidDiagram
-                  code={diagramCode}
-                  alt={project.diagramAlt ?? project.summary}
-                  zoomLabel={diagramLabels.zoom}
-                  closeLabel={diagramLabels.close}
-                />
-              </div>
-            )
-          }
-
-          {
-            details.map((detail, i) => (
-              <section class="blog-section">
-                <h2 id={`section-${i + 1}`}>{stripColon(detail.title)}</h2>
-                <p>{detail.body}</p>
-              </section>
-            ))
-          }
-        </div>
-      </article>
-
-      <aside class="blog-toc" aria-label={ui.headingsLabel}>
-        <p class="blog-toc__label">{ui.headingsLabel}</p>
-        <ul>
-          {
-            details.map((detail, i) => (
-              <li>
-                <a href={`#section-${i + 1}`}>{stripColon(detail.title)}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </aside>
-    </div>
+      </footer>
+    </article>
   </div>
-
-  <script>
-    const tocToggle = document.querySelector(".blog-toc-toggle");
-    const tocMenu = document.querySelector(".blog-toc-menu");
-
-    if (tocToggle && tocMenu) {
-      const setOpen = (open, returnFocus = false) => {
-        tocMenu.hidden = !open;
-        tocToggle.setAttribute("aria-expanded", String(open));
-        if (!open && returnFocus) tocToggle.focus();
-      };
-
-      tocToggle.addEventListener("click", () => setOpen(tocMenu.hidden));
-
-      tocMenu.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => setOpen(false));
-      });
-
-      document.addEventListener("click", (event) => {
-        if (tocMenu.hidden) return;
-        if (event.target instanceof Element && (tocMenu.contains(event.target) || tocToggle.contains(event.target))) {
-          return;
-        }
-        setOpen(false);
-      });
-
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && !tocMenu.hidden) setOpen(false, true);
-      });
-
-      const desktopQuery = window.matchMedia("(min-width: 1200px)");
-      const handleViewportChange = (event) => {
-        if (event.matches) setOpen(false);
-      };
-      if (desktopQuery.addEventListener) {
-        desktopQuery.addEventListener("change", handleViewportChange);
-      } else {
-        desktopQuery.addListener(handleViewportChange);
-      }
-    }
-
-    const links = Array.from(
-      document.querySelectorAll('.blog-toc a[href^="#section-"], .blog-toc-menu a[href^="#section-"]'),
-    );
-    if (links.length) {
-      const sections = links
-        .map((link) => {
-          const href = link.getAttribute("href");
-          const heading = href ? document.getElementById(href.slice(1)) : null;
-          const element = heading?.closest(".blog-section");
-          return heading && element ? { id: heading.id, element } : null;
-        })
-        .filter(Boolean);
-      let frame = 0;
-      let lockedUntil = 0;
-
-      const setActive = (id) => {
-        for (const link of links) {
-          if (link.getAttribute("href") === `#${id}`) {
-            link.setAttribute("aria-current", "location");
-          } else {
-            link.removeAttribute("aria-current");
-          }
-        }
-      };
-
-      const update = () => {
-        frame = 0;
-        if (Date.now() < lockedUntil) return;
-
-        const atBottom =
-          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-        let current = sections[0]?.id ?? "";
-
-        if (atBottom) {
-          current = sections[sections.length - 1]?.id ?? current;
-        } else {
-          let visibleHeight = 0;
-          for (const section of sections) {
-            const rect = section.element.getBoundingClientRect();
-            const visible =
-              Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
-            if (visible > visibleHeight) {
-              visibleHeight = visible;
-              current = section.id;
-            }
-          }
-        }
-
-        setActive(current);
-      };
-
-      const requestUpdate = () => {
-        if (frame) return;
-        frame = window.requestAnimationFrame(update);
-      };
-
-      links.forEach((link) => {
-        link.addEventListener("click", () => {
-          const href = link.getAttribute("href");
-          if (!href) return;
-          setActive(href.slice(1));
-          lockedUntil = Date.now() + 1200;
-        });
-      });
-
-      window.addEventListener("scroll", requestUpdate, { passive: true });
-      window.addEventListener("resize", requestUpdate);
-      update();
-    }
-  </script>
 </Layout>

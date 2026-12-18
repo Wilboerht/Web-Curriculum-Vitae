@@ -13,6 +13,7 @@ export const ui: ProjectUi = {
   reportLabel: "Project Report",
   languageLabel: "Language",
   headingsLabel: "Headings",
+  tocLabel: "Contents",
   overviewLabel: "Overview",
   detailsSectionLabel: "Project Details",
   infoLabel: "Project Info",
@@ -30,7 +31,7 @@ export const projects: Project[] = [
     name: "NIHPLOD Project Cluster",
     displayName: "NIHPLOD Project Cluster",
     date: "Oct 2025 – Present",
-    owner: "Independently led product, design, full-stack development, deployment, and operations",
+    owner: "Independently led product, UX interaction, full-stack development, deployment, and operations (UI visuals in collaboration)",
     links: [
       { href: "https://www.nihplod.cn", label: "www.nihplod.cn" },
       { href: "https://smart.nihplod.cn", label: "smart.nihplod.cn" },
@@ -44,35 +45,35 @@ export const projects: Project[] = [
     details: [
       {
         title: "Cluster Architecture & Relationships:",
-        body: "The digital platform provides unified identity, membership, points mall and operations console; the brand website and two mini-programs act as user touchpoints sharing the same accounts and membership; the skin-analysis sub-site delivers 10-dimension + 6-zone reports and product recommendations, while the AI skincare consultant connects the main site's conversation platform with the sub-site's AI capabilities via HMAC-signed APIs; the BA platform independently handles dealer authorization and public verification.",
+        body: "The digital platform provides unified identity, membership, points mall and operations console; the brand website and two mini-programs act as user touchpoints sharing the same accounts and membership; the skin-analysis sub-site delivers 10-dimension + 6-zone reports and product recommendations, while the AI skincare consultant persists conversations / messages / attachments on the main site, with AI generation and profile context provided by the sub-site via HMAC-signed APIs; BA is an independent business system whose admins reuse main-site SSO + TOTP + step-up and independently handles dealer authorization and public verification.",
       },
       {
         title: "Brand Website (www.nihplod.cn):",
-        body: "Brand portal and product content platform: product showcase, ingredients and benefits, third-party e-commerce referral and Journal content, supporting the online retail launch and repeat purchases.",
+        body: "Brand portal and product content platform: product showcase, ingredients and benefits, third-party e-commerce referral (Tmall Global / Douyin / Xiaohongshu / WeChat Shop) and Journal articles / topics / RSS / legacy-slug redirects; provides user center entry points (skincare archive, membership, points mall, security center), with products, prices and purchase links centrally maintained in the digital platform; includes responsive layouts, loading / error boundaries and Framer Motion interactions, supporting the online retail launch and repeat purchases.",
       },
       {
         title: "Digital Platform (SSO / Membership / Points Mall / Operations):",
-        body: "Unified identity, four-tier membership and points mall, 11-state redemption and after-sales, spent adjustments and operations console, security governance and audit, supporting 5 systems. Main-site codebase: 353 API routes / 97 data models / 3,300+ tests.",
+        body: "Unified identity, four-tier membership and points mall, 11-state redemption and after-sales, spent adjustments, operations console and security audit, supporting 5 systems. SSO is built on OAuth 2.0 / OIDC with RS256, PKCE, DPoP, refresh-token rotation and reuse detection, and scope / client allowlists; RBAC includes 6 roles / 90+ permissions with four-eyes separation, TOTP 2FA, step-up for sensitive actions, audit hash chain with daily anchors, CSP / CSRF / rate limiting; the operations console supports versioned Tiptap content, 60+ scheduled jobs and Outbox / dead-letter retries. Main-site codebase: 353 API routes / 97 data models / 3,300+ tests.",
       },
       {
         title: "AI Skin Analysis (smart.nihplod.cn):",
-        body: "Questionnaire + multi-angle facial scan for 10-dimension + 6-zone analysis, matching 8 skin personas and product regimens and outputting ReportV3 reports, product recommendations, skincare diary and trend archive. Includes an AI request queue, circuit breakers, daily / monthly token and cost budget caps, and multi-key fallback. Skin-analysis codebase: 105 API routes / 27 data models / 700+ tests.",
+        body: "Questionnaire + multi-angle facial scan (front / left / right / chin-up) combines Qwen3-VL-Plus vision with Qwen / DeepSeek text models for 10-dimension + 6-zone analysis, matching 8 skin personas and product regimens and outputting ReportV3 reports, product recommendations, skincare diary and trend archive; supports UTM / pid attribution and 29 conversion events. Tiered member quotas: Standard 10 sessions; Silver 10 + 20 per ¥1,000 spent; Gold / Diamond unlimited; paid tiers capped at 10/day. Includes an AI request queue, circuit breakers, daily / monthly token and cost budget caps, multi-key fallback, 10-minute identical-image cache and quota reservation / release; reports / profiles sync via HMAC APIs, reports are retained for 365 days with hot / cold tiering. Skin-analysis codebase: 105 API routes / 27 data models / 700+ tests.",
       },
       {
         title: "AI Skincare Consultant (AI + Human):",
-        body: "Silver+ members get the AI consultant, Diamond members get a dedicated human advisor with FIFO queueing; supports text / image messages, a daily 5-image AI quota, product cards, 90-day report / profile context and a customer-service workbench.",
+        body: "Silver+ members get the AI consultant, Diamond members get a dedicated human advisor with FIFO queueing; supports text / image messages, a daily 5-image AI quota, product cards, 90-day report / profile context, profilePatch updates and versioned AI consent. The main site persists conversations / messages / attachments while the skin-analysis sub-site handles AI generation; images are compressed to WebP server-side, stored privately and served through short-lived signed URLs; the customer-service workbench supports claim / transfer / quick replies / CSAT / SLA.",
       },
       {
         title: "AI Skin Analysis Mini-Program (Jizhipai):",
-        body: "17 pages across 4 tabs, with WeChat VisionKit 106 keypoints for multi-angle four-step pose guidance and auto-capture; supports async analysis, 10-dimension radar chart, trend check-ins, certificate posters, product feedback and advisor chat.",
+        body: "17 pages across 4 tabs, with WeChat VisionKit 106 keypoints for four-step pose guidance (front / right / left / chin-up) and auto-capture; the questionnaire supports dependsOn conditional questions and quota interception. Compressed facial images are submitted as base64; async analysis polls every 3s for up to 60 rounds, with retries reusing sessionId and server-side reservation to avoid duplicate quota deduction. Canvas 2D renders the 10-dimension radar chart, 6-zone insights and skin trend curve; supports dynamic-score certificate posters, history, trend check-ins, product feedback, AI / human advisor chat and report-completion / retest subscription messages. Integrates the official website OAuth public client and skin-analysis dual backends via a unified request layer handling token injection, single-flight refresh, 401 replay and cache cleanup on account deletion.",
       },
       {
         title: "Member Center Mini-Program:",
-        body: "19 pages across 3 tabs, covering WeChat one-click login, member tiers, points ledger, gift redemption (requestId idempotency + expectedPoints validation), address book, SF Express tracking, spent adjustments, security center and account deletion; connects directly to official OAuth 2.0 and business APIs.",
+        body: "19 pages across 3 tabs (Membership / Points / Me): WeChat one-click login and phone binding, member tiers and upgrade progress, past-year points transactions with serial numbers, gift redemption (requestId idempotency + expectedPoints validation), redemption records, address book, SF Express tracking, offline purchase record entry, security center (devices / authorizations / login history) and account deletion. Connects directly to official OAuth 2.0 and business APIs; a custom TypeScript request layer handles dual tokens, single-flight refresh, 401 replay, refresh-failure classification and forced logout. Shares UnionID / points benefits with the skin-analysis mini-program and supports bidirectional jumps; the home screen aggregates points, membership card, skin-analysis count and expiring-points reminders, and subscribes to shipping / spent-adjustment review messages.",
       },
       {
         title: "Authorization & Verification Platform (BA):",
-        body: "Two-level certificate review and state machine, server-side Canvas + PDF certificate synthesis (seal / QR code / SHA-256 verification), public verification and QR scanning, anonymous complaints with private evidence, admin SSO + TOTP + step-up, append-only audit and notification retry / dead-letter queues.",
+        body: "Built on Next.js 16 + native PostgreSQL driver: two-level certificate review and state machine, server-side Canvas + PDF certificate synthesis (e-seal / dynamic QR / SHA-256 verification); public verification supports three-tier matching by certificate number / shop name and camera QR scanning; anonymous infringement complaints with private evidence storage, admin SSO + TOTP + step-up, JWT blacklist, append-only audit and notification retry / dead-letter queues.",
       },
     ],
   },

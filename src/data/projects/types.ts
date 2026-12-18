@@ -37,6 +37,7 @@ export interface ProjectUi {
   reportLabel: string;
   languageLabel: string;
   headingsLabel: string;
+  tocLabel: string;
   overviewLabel: string;
   detailsSectionLabel: string;
   infoLabel: string;

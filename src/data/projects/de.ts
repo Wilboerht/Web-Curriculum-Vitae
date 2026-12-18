@@ -13,6 +13,7 @@ export const ui: ProjectUi = {
   reportLabel: "Projektbericht",
   languageLabel: "Sprache",
   headingsLabel: "Überschriften",
+  tocLabel: "Inhalt",
   overviewLabel: "Überblick",
   detailsSectionLabel: "Projektdetails",
   infoLabel: "Projektinformationen",
@@ -30,7 +31,7 @@ export const projects: Project[] = [
     name: "NIHPLOD Projekt-Cluster",
     displayName: "NIHPLOD Projekt-Cluster",
     date: "Okt. 2025 – heute",
-    owner: "Produkt, Design, Full-Stack-Entwicklung, Deployment und Betrieb eigenverantwortlich geleitet",
+    owner: "Produkt, UX-Interaktion, Full-Stack-Entwicklung, Deployment und Betrieb eigenverantwortlich geleitet (UI-Visuals in Zusammenarbeit)",
     links: [
       { href: "https://www.nihplod.cn", label: "www.nihplod.cn" },
       { href: "https://smart.nihplod.cn", label: "smart.nihplod.cn" },
@@ -44,35 +45,35 @@ export const projects: Project[] = [
     details: [
       {
         title: "Cluster-Architektur & Beziehungen:",
-        body: "Die digitale Plattform liefert einheitliche Identität, Mitgliedschaft, Punkte-Shop und Betriebskonsole; Markenwebsite und zwei Mini-Programme sind Touchpoints mit gemeinsamen Konten und Mitgliedschaft; die Hautanalyse-Subsite liefert 10-Dimensionen- + 6-Zonen-Berichte und Produktempfehlungen, während der KI-Hautpflegeberater Gesprächsplattform der Hauptseite und KI-Funktionen der Subsite über HMAC-signierte APIs verbindet; die BA-Plattform übernimmt unabhängig Händlerautorisierung und öffentliche Verifizierung.",
+        body: "Die digitale Plattform liefert einheitliche Identität, Mitgliedschaft, Punkte-Shop und Betriebskonsole; Markenwebsite und zwei Mini-Programme sind Touchpoints mit gemeinsamen Konten und Mitgliedschaft; die Hautanalyse-Subsite liefert 10-Dimensionen- + 6-Zonen-Berichte und Produktempfehlungen, während der KI-Hautpflegeberater Gespräche / Nachrichten / Anhänge auf der Hauptseite persistiert und die Subsite KI-Generierung sowie Profilkontext über HMAC-signierte APIs bereitstellt; BA ist ein eigenständiges Geschäftssystem, dessen Admins das Hauptseiten-SSO + TOTP + Step-up wiederverwenden, und übernimmt unabhängig Händlerautorisierung und öffentliche Verifizierung.",
       },
       {
         title: "Markenwebsite (www.nihplod.cn):",
-        body: "Markenportal und Produktinhalts-Plattform: Produktpräsentation, Inhaltsstoffe und Wirkung, E-Commerce-Verlinkung und Journal-Inhalte – unterstützt den Online-Handel von Grund auf sowie Wiederkäufe.",
+        body: "Markenportal und Produktinhalts-Plattform: Produktpräsentation, Inhaltsstoffe und Wirkung, E-Commerce-Verlinkung (Tmall Global / Douyin / Xiaohongshu / WeChat Shop) sowie Journal-Artikel / Themen / RSS / Weiterleitungen alter Slugs; bietet Einstiege ins Nutzerzentrum (Hautpflegearchiv, Mitgliedschaft, Punkte-Shop, Sicherheitszentrum), Produkte, Preise und Kauf-Links werden zentral in der digitalen Plattform gepflegt; inkl. responsiver Layouts, Lade- / Fehlergrenzen und Framer-Motion-Interaktionen – unterstützt den Online-Handel-Launch sowie Wiederkäufe.",
       },
       {
         title: "Digitale Plattform (SSO / Mitgliedschaft / Punkte-Shop / Betrieb):",
-        body: "Einheitliche Identität, vierstufige Mitgliedschaft und Punkte-Shop, 11-stufige Einlösung und After-Sales, Ausgaben-Erfassung und Betriebskonsole, Sicherheits-Governance und Audit – für 5 Systeme. Hauptseiten-Codebasis: 353 API-Routen / 97 Datenmodelle / 3.300+ Tests.",
+        body: "Einheitliche Identität, vierstufige Mitgliedschaft und Punkte-Shop, 11-stufige Einlösung und After-Sales, Ausgaben-Erfassung, Betriebskonsole sowie Sicherheits-Governance und Audit – für 5 Systeme. SSO basiert auf OAuth 2.0 / OIDC mit RS256, PKCE, DPoP, Refresh-Token-Rotation und Reuse-Erkennung sowie Scope- / Client-Allowlists; RBAC umfasst 6 Rollen / 90+ Berechtigungen mit Vier-Augen-Prinzip, TOTP-2FA, Step-up für sensible Aktionen, Audit-Hash-Kette mit täglichen Ankern, CSP / CSRF / Rate-Limiting; die Betriebskonsole unterstützt versionierte Tiptap-Inhalte, 60+ geplante Jobs sowie Outbox- / Dead-Letter-Wiederholungen. Hauptseiten-Codebasis: 353 API-Routen / 97 Datenmodelle / 3.300+ Tests.",
       },
       {
         title: "KI-Hautanalyse (smart.nihplod.cn):",
-        body: "Fragebogen + Multi-Winkel-Gesichtsscan für 10-Dimensionen- + 6-Zonen-Analyse, Match mit 8 Haut-Personas und Produktplänen sowie ReportV3-Berichte, Produktempfehlungen, Hautpflegetagebuch und Trendarchiv. Enthält eine KI-Anfrage-Warteschlange, Circuit Breaker, tägliche / monatliche Token- und Kostenbudgetgrenzen sowie Multi-Key-Fallback. Hautanalyse-Codebasis: 105 API-Routen / 27 Datenmodelle / 700+ Tests.",
+        body: "Fragebogen + Multi-Winkel-Gesichtsscan (vorne / links / rechts / Kinn hoch) kombiniert Qwen3-VL-Plus-Vision mit Qwen- / DeepSeek-Textmodellen für 10-Dimensionen- + 6-Zonen-Analyse, Match mit 8 Haut-Personas und Produktplänen sowie ReportV3-Berichte, Produktempfehlungen, Hautpflegetagebuch und Trendarchiv; unterstützt UTM- / pid-Attribution und 29 Conversion-Events. Gestaffelte Mitgliederquoten: Standard 10 Sitzungen; Silber 10 + 20 pro ¥1.000 Umsatz; Gold / Diamant unbegrenzt; bezahlte Stufen max. 10/Tag. Enthält KI-Anfrage-Warteschlange, Circuit Breaker, tägliche / monatliche Token- und Kostenbudgetgrenzen, Multi-Key-Fallback, 10-Minuten-Cache für identische Bilder sowie Quota-Reservierung / -Freigabe; Berichte / Profile werden über HMAC-APIs synchronisiert, Berichte 365 Tage mit Hot-/Cold-Tiering aufbewahrt. Hautanalyse-Codebasis: 105 API-Routen / 27 Datenmodelle / 700+ Tests.",
       },
       {
         title: "KI-Hautpflegeberater (KI + Mensch):",
-        body: "Silber+ Mitglieder erhalten den KI-Berater, Diamant-Mitglieder einen persönlichen Berater mit FIFO-Warteschlange; unterstützt Text- / Bildnachrichten, ein Tageslimit von 5 KI-Bildern, Produktkarten, 90-Tage-Berichts- / Profilkontext und eine Kundenservice-Konsole.",
+        body: "Silber+ Mitglieder erhalten den KI-Berater, Diamant-Mitglieder einen persönlichen Berater mit FIFO-Warteschlange; unterstützt Text- / Bildnachrichten, ein Tageslimit von 5 KI-Bildern, Produktkarten, 90-Tage-Berichts- / Profilkontext, profilePatch-Updates und versionierte KI-Einwilligung. Die Hauptseite persistiert Gespräche / Nachrichten / Anhänge, die Hautanalyse-Subsite übernimmt die KI-Generierung; Bilder werden serverseitig zu WebP komprimiert, privat gespeichert und über kurzlebige signierte URLs ausgeliefert; die Kundenservice-Konsole unterstützt Claim / Transfer / Quick Replies / CSAT / SLA.",
       },
       {
         title: "KI-Hautanalyse-Mini-Programm (Jizhipai):",
-        body: "17 Seiten in 4 Tabs, mit WeChat VisionKit 106 Keypoints für vierstufige Multi-Winkel-Pose-Führung und automatische Aufnahme; unterstützt asynchrone Analyse, 10-Dimensionen-Radardiagramm, Trend-Check-ins, Zertifikatsposter, Produktfeedback und Berater-Chat.",
+        body: "17 Seiten in 4 Tabs, mit WeChat VisionKit 106 Keypoints für vierstufige Pose-Führung (vorne / rechts / links / Kinn hoch) und automatische Aufnahme; der Fragebogen unterstützt dependsOn-Bedingungsfragen und Quota-Interception. Komprimierte Gesichtsbilder werden als Base64 übermittelt, asynchrone Analysen alle 3 s bis zu 60 Runden gepollt; Retries verwenden sessionId wieder und serverseitige Reservierung verhindert doppelte Quota-Abzüge. Canvas 2D rendert 10-Dimensionen-Radardiagramm, 6-Zonen-Insights und Hauttrend-Kurve; unterstützt Zertifikatsposter mit dynamischem Score, Verlauf, Trend-Check-ins, Produktfeedback, KI- / Menschen-Berater-Chat sowie Abo-Nachrichten zu Berichtsabschluss / Retest. Integriert den OAuth-Public-Client der Website und die Dual-Backends der Hautanalyse über eine einheitliche Request-Schicht für Token-Injection, Single-Flight-Refresh, 401-Replay und Cache-Bereinigung bei Kontolöschung.",
       },
       {
         title: "Mitgliedercenter-Mini-Programm:",
-        body: "19 Seiten in 3 Tabs: WeChat-One-Click-Login, Mitgliedsstufen, Punkteverlauf, Geschenk-Einlösung (requestId-Idempotenz + expectedPoints-Prüfung), Adressbuch, SF-Express-Tracking, Ausgaben-Erfassung, Sicherheitszentrum und Kontolöschung; direkte Anbindung an OAuth 2.0 und Business-APIs.",
+        body: "19 Seiten in 3 Tabs (Mitgliedschaft / Punkte / Ich): WeChat-One-Click-Login und Telefonnummernbindung, Mitgliedsstufen und Upgrade-Fortschritt, Punkteverlauf der letzten 12 Monate mit Seriennummern, Geschenk-Einlösung (requestId-Idempotenz + expectedPoints-Prüfung), Einlösungsverlauf, Adressbuch, SF-Express-Tracking, Offline-Ausgaben-Erfassung, Sicherheitszentrum (Geräte / Autorisierungen / Login-Verlauf) und Kontolöschung. Direkte Anbindung an OAuth 2.0 und Business-APIs; eine eigene TypeScript-Request-Schicht unterstützt Dual-Tokens, Single-Flight-Refresh, 401-Replay, Klassifizierung von Refresh-Fehlern und erzwungenes Logout. Teilt UnionID / Punkte-Vorteile mit dem Hautanalyse-Mini-Programm und unterstützt bidirektionale Sprünge; die Startseite aggregiert Punkte, Mitgliedskarte, Hautanalyse-Zähler und Hinweise auf ablaufende Punkte und abonniert Versand- / Ausgabenprüfungs-Nachrichten.",
       },
       {
         title: "Autorisierungs- und Verifizierungsplattform (BA):",
-        body: "Zweistufige Zertifikatsprüfung und Zustandsmaschine, serverseitige Canvas- + PDF-Zertifikatserzeugung (Siegel / QR-Code / SHA-256-Prüfung), öffentliche Verifizierung und QR-Scan, anonyme Meldungen mit privaten Nachweisen, Admin-SSO + TOTP + Step-up, Append-only-Audit und Benachrichtigungs- / Dead-Letter-Warteschlangen.",
+        body: "Auf Next.js 16 + nativem PostgreSQL-Treiber aufgebaut: zweistufige Zertifikatsprüfung und Zustandsmaschine, serverseitige Canvas- + PDF-Zertifikatserzeugung (E-Siegel / dynamischer QR-Code / SHA-256-Prüfung); öffentliche Verifizierung mit dreistufigem Abgleich nach Zertifikatsnummer / Shop-Name und Kamera-QR-Scan; anonyme Beschwerden wegen Rechtsverletzungen mit privater Nachweisablage, Admin-SSO + TOTP + Step-up, JWT-Blacklist, Append-only-Audit sowie Benachrichtigungs- / Dead-Letter-Warteschlangen.",
       },
     ],
   },
