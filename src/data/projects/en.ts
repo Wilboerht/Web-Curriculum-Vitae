@@ -35,7 +35,7 @@ export const projects: Project[] = [
     date: "Nov 2025 – Present",
     owner: "Independently led product, UX interaction, full-stack development, deployment, and operations (UI visuals in collaboration)",
     intro:
-      "Related sites include www.nihplod.cn, smart.nihplod.cn, and ba.nihplod.cn; the stack includes Next.js 16, TypeScript, Prisma, PostgreSQL, Redis, OAuth 2.0 / OIDC, Qwen / DeepSeek, and WeChat VisionKit.",
+      "Related sites include www.nihplod.cn, smart.nihplod.cn, and ba.nihplod.cn; the stack includes Next.js 16, TypeScript, Prisma, PostgreSQL, Redis, OAuth 2.0 / OIDC, DeepSeek-Flash / Qwen, and WeChat VisionKit.",
     links: [
       { href: "https://www.nihplod.cn", label: "www.nihplod.cn" },
       { href: "https://smart.nihplod.cn", label: "smart.nihplod.cn" },
@@ -61,7 +61,7 @@ export const projects: Project[] = [
       },
       {
         title: "Jizhipai AI Skin Analysis (smart.nihplod.cn):",
-        body: "Questionnaire + multi-angle facial scan (front / left / right / chin-up) combines Qwen3-VL-Plus vision with Qwen / DeepSeek text models for 10-dimension + 6-zone analysis, matching 8 skin personas and product regimens and outputting ReportV3 reports, product recommendations, skincare diary and trend archive; supports UTM / pid attribution and 29 conversion events. Tiered member quotas: Standard 10 sessions; Silver 10 + 20 per ¥1,000 spent; Gold / Diamond unlimited; paid tiers capped at 10/day. Includes an AI request queue, circuit breakers, daily / monthly token and cost budget caps, multi-key fallback, 10-minute identical-image cache and quota reservation / release; reports / profiles sync via HMAC APIs, reports are retained for 365 days with hot / cold tiering. Skin-analysis codebase: 105 API routes / 27 data models / 700+ tests.",
+        body: "Questionnaire + multi-angle facial scan (front / left / right / chin-up) uses DeepSeek-Flash as the primary vision and text model (Qwen fallback) for 10-dimension + 6-zone analysis, matching 8 skin personas and product regimens and outputting ReportV3 reports, product recommendations, skincare diary and trend archive; supports UTM / pid attribution and 29 conversion events. Tiered member quotas: Standard 10 sessions; Silver 10 + 20 per ¥1,000 spent; Gold / Diamond unlimited; paid tiers capped at 10/day. Includes an AI request queue, circuit breakers, daily / monthly token and cost budget caps, multi-key fallback, 10-minute identical-image cache and quota reservation / release; reports / profiles sync via HMAC APIs, reports are retained for 365 days with hot / cold tiering. Skin-analysis codebase: 105 API routes / 27 data models / 700+ tests.",
       },
       {
         title: "AI Skincare Consultant (AI + Human):",

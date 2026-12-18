@@ -35,7 +35,7 @@ export const projects: Project[] = [
     date: "2025.11 – 至今",
     owner: "产品、UX 交互、全栈开发与部署运维独立负责（UI 视觉协作）",
     intro:
-      "相关站点包括 www.nihplod.cn、smart.nihplod.cn 与 ba.nihplod.cn；技术栈包括 Next.js 16、TypeScript、Prisma、PostgreSQL、Redis、OAuth 2.0 / OIDC、Qwen / DeepSeek 与 WeChat VisionKit。",
+      "相关站点包括 www.nihplod.cn、smart.nihplod.cn 与 ba.nihplod.cn；技术栈包括 Next.js 16、TypeScript、Prisma、PostgreSQL、Redis、OAuth 2.0 / OIDC、DeepSeek-Flash / Qwen 与 WeChat VisionKit。",
     links: [
       { href: "https://www.nihplod.cn", label: "www.nihplod.cn" },
       { href: "https://smart.nihplod.cn", label: "smart.nihplod.cn" },
@@ -61,7 +61,7 @@ export const projects: Project[] = [
       },
       {
         title: "肌智派 AI 测肤（smart.nihplod.cn）：",
-        body: "问卷 + 多角度面部扫描（正面 / 左侧 / 右侧 / 仰拍）结合 Qwen3-VL-Plus 视觉模型与 Qwen / DeepSeek 文本模型，实现十维 + 六区分析，匹配 8 大肌肤派系与产品方案，输出 ReportV3 报告、产品推荐、护肤日记与趋势档案；支持 UTM / pid 归因与 29 类转化事件。会员配额分层：标准卡 10 次；银卡 10 + 每消费 ¥1,000 加 20 次；金 / 钻不限，付费会员每日上限 10 次。内置 AI 请求队列、熔断、日 / 月 token 与成本预算上限、多 Key 降级、同图 10 分钟缓存与配额预占 / 释放；通过 HMAC 接口同步报告 / 档案，报告保留 365 天并采用冷热分层。测肤代码仓库 105 API 路由 / 27 数据模型 / 700+ 测试。",
+        body: "问卷 + 多角度面部扫描（正面 / 左侧 / 右侧 / 仰拍）以 DeepSeek-Flash 为首选视觉与文本模型（Qwen 降级），实现十维 + 六区分析，匹配 8 大肌肤派系与产品方案，输出 ReportV3 报告、产品推荐、护肤日记与趋势档案；支持 UTM / pid 归因与 29 类转化事件。会员配额分层：标准卡 10 次；银卡 10 + 每消费 ¥1,000 加 20 次；金 / 钻不限，付费会员每日上限 10 次。内置 AI 请求队列、熔断、日 / 月 token 与成本预算上限、多 Key 降级、同图 10 分钟缓存与配额预占 / 释放；通过 HMAC 接口同步报告 / 档案，报告保留 365 天并采用冷热分层。测肤代码仓库 105 API 路由 / 27 数据模型 / 700+ 测试。",
       },
       {
         title: "AI 护肤顾问（AI + 人工）：",

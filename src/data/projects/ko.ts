@@ -35,7 +35,7 @@ export const projects: Project[] = [
     date: "2025년 11월 – 현재",
     owner: "제품, UX 인터랙션, 풀스택 개발, 배포 및 운영 독립 담당 (UI 비주얼 협업)",
     intro:
-      "관련 사이트는 www.nihplod.cn, smart.nihplod.cn, ba.nihplod.cn이며, 기술 스택은 Next.js 16, TypeScript, Prisma, PostgreSQL, Redis, OAuth 2.0 / OIDC, Qwen / DeepSeek, WeChat VisionKit입니다.",
+      "관련 사이트는 www.nihplod.cn, smart.nihplod.cn, ba.nihplod.cn이며, 기술 스택은 Next.js 16, TypeScript, Prisma, PostgreSQL, Redis, OAuth 2.0 / OIDC, DeepSeek-Flash / Qwen, WeChat VisionKit입니다.",
     links: [
       { href: "https://www.nihplod.cn", label: "www.nihplod.cn" },
       { href: "https://smart.nihplod.cn", label: "smart.nihplod.cn" },
@@ -61,7 +61,7 @@ export const projects: Project[] = [
       },
       {
         title: "Jizhipai AI 피부 측정(smart.nihplod.cn):",
-        body: "설문 + 다각도 얼굴 스캔(정면 / 좌측 / 우측 / 턱 들기)이 Qwen3-VL-Plus 비전 모델과 Qwen / DeepSeek 텍스트 모델을 결합해 10차원 + 6구역 분석을 수행하고 8가지 피부 페르소나와 제품 플랜을 매칭하며 ReportV3 리포트, 제품 추천, 스킨케어 일기와 추세 아카이브를 제공; UTM / pid 기여도 추적과 29개 전환 이벤트 지원. 회원 쿼터: 스탠다드 10회; 실버 10 + ¥1,000 소비당 20회 추가; 골드 / 다이아몬드 무제한, 유료 회원 일일 최대 10회. AI 요청 큐, 서킷 브레이커, 일 / 월 token·비용 예산 상한, 멀티 키 폴백, 동일 이미지 10분 캐시, 쿼터 예약 / 해제 포함; HMAC API로 리포트 / 프로필 동기화, 리포트는 365일 보관 및 핫 / 콜드 계층화. 피부 측정 코드베이스: 105 API 라우트 / 27 데이터 모델 / 700+ 테스트.",
+        body: "설문 + 다각도 얼굴 스캔(정면 / 좌측 / 우측 / 턱 들기)이 DeepSeek-Flash를 비전·텍스트 우선 모델로 사용하고(Qwen 폴백) 10차원 + 6구역 분석을 수행하며 8가지 피부 페르소나와 제품 플랜을 매칭하며 ReportV3 리포트, 제품 추천, 스킨케어 일기와 추세 아카이브를 제공; UTM / pid 기여도 추적과 29개 전환 이벤트 지원. 회원 쿼터: 스탠다드 10회; 실버 10 + ¥1,000 소비당 20회 추가; 골드 / 다이아몬드 무제한, 유료 회원 일일 최대 10회. AI 요청 큐, 서킷 브레이커, 일 / 월 token·비용 예산 상한, 멀티 키 폴백, 동일 이미지 10분 캐시, 쿼터 예약 / 해제 포함; HMAC API로 리포트 / 프로필 동기화, 리포트는 365일 보관 및 핫 / 콜드 계층화. 피부 측정 코드베이스: 105 API 라우트 / 27 데이터 모델 / 700+ 테스트.",
       },
       {
         title: "AI 스킨케어 어드바이저(AI + 사람):",

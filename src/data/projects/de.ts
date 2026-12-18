@@ -35,7 +35,7 @@ export const projects: Project[] = [
     date: "Nov. 2025 – heute",
     owner: "Produkt, UX-Interaktion, Full-Stack-Entwicklung, Deployment und Betrieb eigenverantwortlich geleitet (UI-Visuals in Zusammenarbeit)",
     intro:
-      "Zu den Websites gehören www.nihplod.cn, smart.nihplod.cn und ba.nihplod.cn; der Stack umfasst Next.js 16, TypeScript, Prisma, PostgreSQL, Redis, OAuth 2.0 / OIDC, Qwen / DeepSeek und WeChat VisionKit.",
+      "Zu den Websites gehören www.nihplod.cn, smart.nihplod.cn und ba.nihplod.cn; der Stack umfasst Next.js 16, TypeScript, Prisma, PostgreSQL, Redis, OAuth 2.0 / OIDC, DeepSeek-Flash / Qwen und WeChat VisionKit.",
     links: [
       { href: "https://www.nihplod.cn", label: "www.nihplod.cn" },
       { href: "https://smart.nihplod.cn", label: "smart.nihplod.cn" },
@@ -61,7 +61,7 @@ export const projects: Project[] = [
       },
       {
         title: "Jizhipai AI-Hautanalyse (smart.nihplod.cn):",
-        body: "Fragebogen + Multi-Winkel-Gesichtsscan (vorne / links / rechts / Kinn hoch) kombiniert Qwen3-VL-Plus-Vision mit Qwen- / DeepSeek-Textmodellen für 10-Dimensionen- + 6-Zonen-Analyse, Match mit 8 Haut-Personas und Produktplänen sowie ReportV3-Berichte, Produktempfehlungen, Hautpflegetagebuch und Trendarchiv; unterstützt UTM- / pid-Attribution und 29 Conversion-Events. Gestaffelte Mitgliederquoten: Standard 10 Sitzungen; Silber 10 + 20 pro ¥1.000 Umsatz; Gold / Diamant unbegrenzt; bezahlte Stufen max. 10/Tag. Enthält KI-Anfrage-Warteschlange, Circuit Breaker, tägliche / monatliche Token- und Kostenbudgetgrenzen, Multi-Key-Fallback, 10-Minuten-Cache für identische Bilder sowie Quota-Reservierung / -Freigabe; Berichte / Profile werden über HMAC-APIs synchronisiert, Berichte 365 Tage mit Hot-/Cold-Tiering aufbewahrt. Hautanalyse-Codebasis: 105 API-Routen / 27 Datenmodelle / 700+ Tests.",
+        body: "Fragebogen + Multi-Winkel-Gesichtsscan (vorne / links / rechts / Kinn hoch) nutzt DeepSeek-Flash als primäres Vision- und Textmodell (Qwen als Fallback) für die 10-Dimensionen- + 6-Zonen-Analyse, Match mit 8 Haut-Personas und Produktplänen sowie ReportV3-Berichte, Produktempfehlungen, Hautpflegetagebuch und Trendarchiv; unterstützt UTM- / pid-Attribution und 29 Conversion-Events. Gestaffelte Mitgliederquoten: Standard 10 Sitzungen; Silber 10 + 20 pro ¥1.000 Umsatz; Gold / Diamant unbegrenzt; bezahlte Stufen max. 10/Tag. Enthält KI-Anfrage-Warteschlange, Circuit Breaker, tägliche / monatliche Token- und Kostenbudgetgrenzen, Multi-Key-Fallback, 10-Minuten-Cache für identische Bilder sowie Quota-Reservierung / -Freigabe; Berichte / Profile werden über HMAC-APIs synchronisiert, Berichte 365 Tage mit Hot-/Cold-Tiering aufbewahrt. Hautanalyse-Codebasis: 105 API-Routen / 27 Datenmodelle / 700+ Tests.",
       },
       {
         title: "KI-Hautpflegeberater (KI + Mensch):",

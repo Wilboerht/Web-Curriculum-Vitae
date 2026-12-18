@@ -1,0 +1,412 @@
+---
+import fluentColor from "@iconify-json/fluent-color/icons.json";
+
+interface Props {
+  locale: string;
+}
+
+interface Step {
+  tone: "sky" | "primary" | "violet" | "teal";
+  icon: string;
+  title: string;
+  desc: string;
+  chips: string[];
+}
+
+interface Copy {
+  ariaLabel: string;
+  title: string;
+  subtitle: string;
+  metrics: string;
+  steps: Step[];
+  governanceTitle: string;
+  governance: string[];
+}
+
+const { locale } = Astro.props;
+
+const colorIcons = fluentColor.icons as Record<
+  string,
+  { body: string; width?: number; height?: number }
+>;
+
+const icon = (name: string) => {
+  const item = colorIcons[name];
+  if (!item) return "";
+  const width = item.width ?? 24;
+  const height = item.height ?? 24;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" aria-hidden="true">${item.body}</svg>`;
+};
+
+const arrowIcon = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+const copy: Record<string, Copy> = {
+  "zh-CN": {
+    ariaLabel: "肌智派 AI 测肤处理链路与运行时治理",
+    title: "测肤处理链路",
+    subtitle: "多模型分析、分层配额与跨站联动",
+    metrics: "105 API 路由 · 27 数据模型 · 700+ 测试",
+    steps: [
+      {
+        tone: "sky",
+        icon: "scan-person-24",
+        title: "采集",
+        desc: "问卷 + 多角度面部扫描",
+        chips: ["正面", "左侧", "右侧", "仰拍"],
+      },
+      {
+        tone: "primary",
+        icon: "bot-sparkle-24",
+        title: "分析",
+        desc: "DeepSeek-Flash 视觉 / 文本（Qwen 降级）",
+        chips: ["十维", "六区", "8 大派系"],
+      },
+      {
+        tone: "violet",
+        icon: "document-24",
+        title: "输出",
+        desc: "ReportV3 报告 · 产品推荐 · 护肤日记 · 趋势档案",
+        chips: ["UTM / pid", "29 类转化"],
+      },
+      {
+        tone: "teal",
+        icon: "arrow-sync-24",
+        title: "联动",
+        desc: "HMAC 同步报告与档案，衔接 AI 顾问上下文",
+        chips: ["跨站链路", "365 天分层"],
+      },
+    ],
+    governanceTitle: "运行时与成本治理",
+    governance: [
+      "AI 请求队列",
+      "熔断",
+      "日 / 月 Token 与成本预算",
+      "多 Key 降级",
+      "同图 10 分钟缓存",
+      "配额预占 / 释放",
+    ],
+  },
+  "zh-TW": {
+    ariaLabel: "肌智派 AI 測膚處理鏈路與執行期治理",
+    title: "測膚處理鏈路",
+    subtitle: "多模型分析、分層配額與跨站聯動",
+    metrics: "105 API 路由 · 27 資料模型 · 700+ 測試",
+    steps: [
+      {
+        tone: "sky",
+        icon: "scan-person-24",
+        title: "採集",
+        desc: "問卷 + 多角度面部掃描",
+        chips: ["正面", "左側", "右側", "仰拍"],
+      },
+      {
+        tone: "primary",
+        icon: "bot-sparkle-24",
+        title: "分析",
+        desc: "DeepSeek-Flash 視覺 / 文字（Qwen 降級）",
+        chips: ["十維", "六區", "8 大派系"],
+      },
+      {
+        tone: "violet",
+        icon: "document-24",
+        title: "輸出",
+        desc: "ReportV3 報告 · 產品推薦 · 護膚日記 · 趨勢檔案",
+        chips: ["UTM / pid", "29 類轉化"],
+      },
+      {
+        tone: "teal",
+        icon: "arrow-sync-24",
+        title: "聯動",
+        desc: "HMAC 同步報告與檔案，銜接 AI 顧問上下文",
+        chips: ["跨站資料鏈路", "365 天冷熱分層"],
+      },
+    ],
+    governanceTitle: "執行期與成本治理",
+    governance: [
+      "AI 請求佇列",
+      "熔斷",
+      "日 / 月 Token 與成本預算",
+      "多 Key 降級",
+      "同圖 10 分鐘快取",
+      "配額預占 / 釋放",
+    ],
+  },
+  "zh-HK": {
+    ariaLabel: "肌智派 AI 測膚處理鏈路與運行時治理",
+    title: "測膚處理鏈路",
+    subtitle: "多模型分析、分層配額與跨站聯動",
+    metrics: "105 API 路由 · 27 數據模型 · 700+ 測試",
+    steps: [
+      {
+        tone: "sky",
+        icon: "scan-person-24",
+        title: "採集",
+        desc: "問卷 + 多角度面部掃描",
+        chips: ["正面", "左側", "右側", "仰拍"],
+      },
+      {
+        tone: "primary",
+        icon: "bot-sparkle-24",
+        title: "分析",
+        desc: "DeepSeek-Flash 視覺 / 文字（Qwen 降級）",
+        chips: ["十維", "六區", "8 大派系"],
+      },
+      {
+        tone: "violet",
+        icon: "document-24",
+        title: "輸出",
+        desc: "ReportV3 報告 · 產品推薦 · 護膚日記 · 趨勢檔案",
+        chips: ["UTM / pid", "29 類轉化"],
+      },
+      {
+        tone: "teal",
+        icon: "arrow-sync-24",
+        title: "聯動",
+        desc: "HMAC 同步報告與檔案，銜接 AI 顧問上下文",
+        chips: ["跨站鏈路", "365 天分層"],
+      },
+    ],
+    governanceTitle: "運行時與成本治理",
+    governance: [
+      "AI 請求隊列",
+      "熔斷",
+      "日 / 月 Token 與成本預算",
+      "多 Key 降級",
+      "同圖 10 分鐘緩存",
+      "配額預佔 / 釋放",
+    ],
+  },
+  en: {
+    ariaLabel: "Jizhipai AI Skin Analysis pipeline and runtime governance",
+    title: "Skin analysis pipeline",
+    subtitle: "Multi-model analysis, tiered quotas, and cross-site linkage",
+    metrics: "105 API routes · 27 data models · 700+ tests",
+    steps: [
+      {
+        tone: "sky",
+        icon: "scan-person-24",
+        title: "Collect",
+        desc: "Questionnaire + multi-angle facial scans",
+        chips: ["Front", "Left", "Right", "Chin-up"],
+      },
+      {
+        tone: "primary",
+        icon: "bot-sparkle-24",
+        title: "Analyze",
+        desc: "DeepSeek-Flash vision / text (Qwen fallback)",
+        chips: ["10 dims", "6 zones", "8 types"],
+      },
+      {
+        tone: "violet",
+        icon: "document-24",
+        title: "Output",
+        desc: "ReportV3 · product recommendations · skin diary · trend archive",
+        chips: ["UTM / pid", "29 events"],
+      },
+      {
+        tone: "teal",
+        icon: "arrow-sync-24",
+        title: "Connect",
+        desc: "HMAC report & profile sync into AI advisor context",
+        chips: ["Cross-site", "365-day tiers"],
+      },
+    ],
+    governanceTitle: "Runtime & cost governance",
+    governance: [
+      "AI request queue",
+      "Circuit breaker",
+      "Daily / monthly token & cost budgets",
+      "Multi-key fallback",
+      "10-min same-image cache",
+      "Quota reservation / release",
+    ],
+  },
+  de: {
+    ariaLabel: "Jizhipai AI-Hautanalyse – Pipeline und Laufzeit-Governance",
+    title: "Hautanalyse-Pipeline",
+    subtitle: "Mehrmodell-Analyse, gestufte Kontingente und Cross-Site-Verknüpfung",
+    metrics: "105 API-Routen · 27 Datenmodelle · 700+ Tests",
+    steps: [
+      {
+        tone: "sky",
+        icon: "scan-person-24",
+        title: "Erfassen",
+        desc: "Fragebogen + Gesichtsscans aus mehreren Winkeln",
+        chips: ["Frontal", "Links", "Rechts", "Kinn"],
+      },
+      {
+        tone: "primary",
+        icon: "bot-sparkle-24",
+        title: "Analysieren",
+        desc: "DeepSeek-Flash Vision / Text (Qwen-Fallback)",
+        chips: ["10 Dimensionen", "6 Zonen", "8 Typen"],
+      },
+      {
+        tone: "violet",
+        icon: "document-24",
+        title: "Ausgeben",
+        desc: "ReportV3 · Produktempfehlungen · Hauttagebuch · Trendarchiv",
+        chips: ["UTM / pid", "29 Events"],
+      },
+      {
+        tone: "teal",
+        icon: "arrow-sync-24",
+        title: "Verknüpfen",
+        desc: "HMAC-Sync von Bericht & Profil in den KI-Beraterkontext",
+        chips: ["Site-übergreifend", "365 Tage"],
+      },
+    ],
+    governanceTitle: "Laufzeit- & Kosten-Governance",
+    governance: [
+      "KI-Anfragewarteschlange",
+      "Circuit Breaker",
+      "Tägliche / monatliche Token- & Kostenbudgets",
+      "Multi-Key-Fallback",
+      "10-Min-Cache pro Bild",
+      "Kontingent-Reservierung / -Freigabe",
+    ],
+  },
+  ko: {
+    ariaLabel: "Jizhipai AI 피부 측정 파이프라인 및 런타임 거버넌스",
+    title: "피부 측정 파이프라인",
+    subtitle: "멀티 모델 분석, 계층형 쿼터, 교차 사이트 연동",
+    metrics: "105 API 라우트 · 27 데이터 모델 · 700+ 테스트",
+    steps: [
+      {
+        tone: "sky",
+        icon: "scan-person-24",
+        title: "수집",
+        desc: "설문 + 다각도 얼굴 스캔",
+        chips: ["정면", "좌측", "우측", "상방"],
+      },
+      {
+        tone: "primary",
+        icon: "bot-sparkle-24",
+        title: "분석",
+        desc: "DeepSeek-Flash 비전·텍스트 (Qwen 폴백)",
+        chips: ["10차원", "6구역", "8대 유형"],
+      },
+      {
+        tone: "violet",
+        icon: "document-24",
+        title: "출력",
+        desc: "ReportV3 리포트 · 제품 추천 · 피부 일지 · 추세 아카이브",
+        chips: ["UTM / pid", "29개 전환"],
+      },
+      {
+        tone: "teal",
+        icon: "arrow-sync-24",
+        title: "연동",
+        desc: "HMAC 리포트·프로필 동기화로 AI 어드바이저 컨텍스트 연결",
+        chips: ["교차 사이트", "365일 계층"],
+      },
+    ],
+    governanceTitle: "런타임 및 비용 거버넌스",
+    governance: [
+      "AI 요청 큐",
+      "서킷 브레이커",
+      "일 / 월 Token·비용 예산",
+      "멀티 키 폴백",
+      "동일 이미지 10분 캐시",
+      "쿼터 예약 / 해제",
+    ],
+  },
+  ja: {
+    ariaLabel: "Jizhipai AI 肌診断のパイプラインと実行時ガバナンス",
+    title: "肌診断パイプライン",
+    subtitle: "マルチモデル分析・階層型割当・クロスサイト連携",
+    metrics: "105 API ルート · 27 データモデル · 700+ テスト",
+    steps: [
+      {
+        tone: "sky",
+        icon: "scan-person-24",
+        title: "取得",
+        desc: "問診 + 多角度の顔スキャン",
+        chips: ["正面", "左", "右", "顎上げ"],
+      },
+      {
+        tone: "primary",
+        icon: "bot-sparkle-24",
+        title: "分析",
+        desc: "DeepSeek-Flash 視覚・テキスト（Qwen フォールバック）",
+        chips: ["10次元", "6ゾーン", "8タイプ"],
+      },
+      {
+        tone: "violet",
+        icon: "document-24",
+        title: "出力",
+        desc: "ReportV3 レポート · 製品提案 · スキン日記 · 推移アーカイブ",
+        chips: ["UTM / pid", "29件の転換"],
+      },
+      {
+        tone: "teal",
+        icon: "arrow-sync-24",
+        title: "連携",
+        desc: "HMAC でレポート・プロフィールを同期し AI アドバイザーへ",
+        chips: ["クロスサイト", "365日層"],
+      },
+    ],
+    governanceTitle: "実行時・コストガバナンス",
+    governance: [
+      "AI リクエストキュー",
+      "サーキットブレーカー",
+      "日次 / 月次トークン・コスト予算",
+      "マルチキーフォールバック",
+      "同一画像 10分キャッシュ",
+      "割当予約 / 解放",
+    ],
+  },
+};
+
+const t = copy[locale] ?? copy.en;
+---
+
+<figure class="skin-pipeline" role="group" aria-label={t.ariaLabel}>
+  <header class="skin-pipeline__head">
+    <div>
+      <div class="skin-pipeline__title-main">{t.title}</div>
+      <div class="skin-pipeline__subtitle">{t.subtitle}</div>
+    </div>
+    <span class="skin-pipeline__metrics">{t.metrics}</span>
+  </header>
+
+  <div class="skin-pipeline__flow">
+    {
+      t.steps.map((step, index) => (
+        <Fragment>
+          <div class={`skin-pipeline__step skin-pipeline__step--${step.tone}`}>
+            <span class="skin-pipeline__step-head">
+              <span
+                class="skin-pipeline__icon"
+                set:html={icon(step.icon)}
+                aria-hidden="true"
+              />
+              <span class="skin-pipeline__title">{step.title}</span>
+            </span>
+            <span class="skin-pipeline__desc">{step.desc}</span>
+            <span class="skin-pipeline__chips">
+              {step.chips.map((chip) => (
+                <span class="skin-pipeline__chip">{chip}</span>
+              ))}
+            </span>
+          </div>
+          {index < t.steps.length - 1 && (
+            <span class="skin-pipeline__arrow" set:html={arrowIcon} aria-hidden="true" />
+          )}
+        </Fragment>
+      ))
+    }
+  </div>
+
+  <div class="skin-pipeline__governance">
+    <span class="skin-pipeline__gov-head">
+      <span class="skin-pipeline__gov-icon" set:html={icon("lock-shield-24")} aria-hidden="true" />
+      <span>{t.governanceTitle}</span>
+    </span>
+    <span class="skin-pipeline__gov-chips">
+      {t.governance.map((item) => (
+        <span class="skin-pipeline__gov-chip">{item}</span>
+      ))}
+    </span>
+  </div>
+</figure>

@@ -7,6 +7,7 @@ import type { Project, ProjectUi } from "../../../data/projects";
 import { CONTENT_LAST_UPDATED } from "../../../data/site";
 import ArchitectureCard from "../../../components/ArchitectureCard.astro";
 import PlatformStack from "../../../components/PlatformStack.astro";
+import SkinPipeline from "../../../components/SkinPipeline.astro";
 import "../../../styles/global.css";
 import "../../../styles/project.css";
 
@@ -284,6 +285,7 @@ const ld = {
               )}
               <p class="project-section__body">{detail.body}</p>
               {index === 2 && <PlatformStack locale={locale} />}
+              {index === 3 && <SkinPipeline locale={locale} />}
             </section>
           );
         })

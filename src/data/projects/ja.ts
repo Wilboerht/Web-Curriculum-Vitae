@@ -35,7 +35,7 @@ export const projects: Project[] = [
     date: "2025年11月 – 現在",
     owner: "プロダクト・UXインタラクション・フルスタック開発・デプロイ・運用を一貫して担当（UIビジュアルは協業）",
     intro:
-      "関連サイトは www.nihplod.cn、smart.nihplod.cn、ba.nihplod.cn、技術スタックは Next.js 16、TypeScript、Prisma、PostgreSQL、Redis、OAuth 2.0 / OIDC、Qwen / DeepSeek、WeChat VisionKit です。",
+      "関連サイトは www.nihplod.cn、smart.nihplod.cn、ba.nihplod.cn、技術スタックは Next.js 16、TypeScript、Prisma、PostgreSQL、Redis、OAuth 2.0 / OIDC、DeepSeek-Flash / Qwen、WeChat VisionKit です。",
     links: [
       { href: "https://www.nihplod.cn", label: "www.nihplod.cn" },
       { href: "https://smart.nihplod.cn", label: "smart.nihplod.cn" },
@@ -61,7 +61,7 @@ export const projects: Project[] = [
       },
       {
         title: "Jizhipai AI 肌診断（smart.nihplod.cn）：",
-        body: "アンケート + 多角度顔スキャン（正面 / 左 / 右 / 顎上げ）がQwen3-VL-Plusの視覚モデルとQwen / DeepSeekのテキストモデルを組み合わせ、10次元 + 6ゾーン分析を実施。8種類の肌ペルソナと商品プランをマッチングし、ReportV3レポート、商品提案、スキンケア日記、トレンドアーカイブを出力。UTM / pid帰属と29種類のコンバージョンイベントに対応。会員クォータ：Standard 10回、Silver 10 + ¥1,000利用ごとに20回加算、Gold / Diamond無制限、有料会員は1日最大10回。AIリクエストキュー、サーキットブレーカー、日次 / 月次トークン・コスト予算上限、マルチキーフォールバック、同一画像10分キャッシュ、クォータ予約 / 解放を搭載。HMAC APIでレポート / プロフィールを同期し、レポートは365日保存・ホット / コールド階層管理。肌診断のコードベース：105 APIルート / 27データモデル / 700件以上のテスト。",
+        body: "アンケート + 多角度顔スキャン（正面 / 左 / 右 / 顎上げ）がDeepSeek-Flashを視覚・テキストの第一候補として採用し（Qwenへフォールバック）、10次元 + 6ゾーン分析を実施。8種類の肌ペルソナと商品プランをマッチングし、ReportV3レポート、商品提案、スキンケア日記、トレンドアーカイブを出力。UTM / pid帰属と29種類のコンバージョンイベントに対応。会員クォータ：Standard 10回、Silver 10 + ¥1,000利用ごとに20回加算、Gold / Diamond無制限、有料会員は1日最大10回。AIリクエストキュー、サーキットブレーカー、日次 / 月次トークン・コスト予算上限、マルチキーフォールバック、同一画像10分キャッシュ、クォータ予約 / 解放を搭載。HMAC APIでレポート / プロフィールを同期し、レポートは365日保存・ホット / コールド階層管理。肌診断のコードベース：105 APIルート / 27データモデル / 700件以上のテスト。",
       },
       {
         title: "AI スキンケアアドバイザー（AI + 有人）：",
