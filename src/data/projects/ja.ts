@@ -2,28 +2,9 @@ import type { Project, ProjectUi } from "./types";
 
 export const ui: ProjectUi = {
   sectionTitle: "プロジェクト経歴",
-  githubLabel: "GitHubでさらに見る",
-  githubAria: "GitHubでさらに見る",
-  detailsLabel: "詳細を見る",
-  detailsAriaPrefix: "詳細を見る：",
-  moreLabel: "プロジェクトをさらに表示",
-  lessLabel: "折りたたむ",
   backLabel: "履歴書に戻る",
   personName: "王泓坤",
-  reportLabel: "プロジェクト報告",
   languageLabel: "言語",
-  headingsLabel: "見出し",
-  tocLabel: "目次",
-  abstractLabel: "要旨",
-  diagramCaption: "システム構成",
-  overviewLabel: "概要",
-  detailsSectionLabel: "プロジェクト詳細",
-  infoLabel: "プロジェクト情報",
-  roleLabel: "役割",
-  timelineLabel: "期間",
-  websiteLabel: "サイト",
-  stackLabel: "技術スタック",
-  printWarning: "本履歴書には個人情報が含まれており、採用選考の評価のみを目的としています。無断での保存、転送、その他の利用を禁じます。",
 };
 
 export const projects: Project[] = [
@@ -31,7 +12,6 @@ export const projects: Project[] = [
     slug: "nihplod-cluster",
     id: "project-nihplod-cluster",
     name: "NIHPLOD プロジェクトクラスター",
-    displayName: "NIHPLOD プロジェクトクラスター",
     date: "2025年11月 – 現在",
     owner: "プロダクト・UXインタラクション・フルスタック開発・デプロイ・運用を一貫して担当（UIビジュアルは協業）",
     intro:
@@ -42,8 +22,6 @@ export const projects: Project[] = [
       { href: "https://ba.nihplod.cn", label: "ba.nihplod.cn" },
     ],
     logo: "/images/NIHPLOD-logo.svg",
-    diagram: true,
-    diagramAlt: "Moidas · NIHPLOD デジタルシステムの構成図：ブランド公式サイト、会員センターミニプログラム、Jizhipai AI 肌診断ミニプログラムがデジタルプラットフォームとJizhipai AI 肌診断に接続。デジタルプラットフォームは統合認証・会員・ポイントモール・運営管理を担当し、AIスキンケアアドバイザーが公式サイトの会話とJizhipai AI 肌診断機能を連携。BA認証検証プラットフォームは管理者SSOと通知に独立して接続",
     summary:
       "ブランドの大中華圏事業のためにゼロから構築した7システムのクラスター：デジタルプラットフォームを基盤に、公式サイトとミニプログラム2種がユーザー接点、Jizhipai AI 肌診断とAIスキンケアアドバイザーが知能エンジン、BAプラットフォームがチャネルガバナンスを担う。統一アカウントとプロフィールデータが「肌診断 → スキンケア提案 → AI / 有人アドバイザー → リピート購入」の全工程を接続。メインサイトと肌診断のコードベース合計：458 APIルート / 124データモデル / 4,000件以上の自動テスト。",
     details: [

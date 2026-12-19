@@ -2,28 +2,9 @@ import type { Project, ProjectUi } from "./types";
 
 export const ui: ProjectUi = {
   sectionTitle: "프로젝트",
-  githubLabel: "GitHub에서 더 보기",
-  githubAria: "GitHub에서 더 보기",
-  detailsLabel: "상세 보기",
-  detailsAriaPrefix: "상세 보기: ",
-  moreLabel: "프로젝트 더 보기",
-  lessLabel: "접기",
   backLabel: "이력서로 돌아가기",
   personName: "Hongkun Wang",
-  reportLabel: "프로젝트 보고서",
   languageLabel: "언어",
-  headingsLabel: "제목",
-  tocLabel: "목차",
-  abstractLabel: "초록",
-  diagramCaption: "시스템 아키텍처",
-  overviewLabel: "개요",
-  detailsSectionLabel: "프로젝트 상세",
-  infoLabel: "프로젝트 정보",
-  roleLabel: "역할",
-  timelineLabel: "기간",
-  websiteLabel: "웹사이트",
-  stackLabel: "기술 스택",
-  printWarning: "본 이력서에는 개인정보가 포함되어 있으며 채용 평가 목적으로만 사용 가능합니다. 무단 저장, 재배포 또는 기타 용도로의 사용을 금합니다.",
 };
 
 export const projects: Project[] = [
@@ -31,7 +12,6 @@ export const projects: Project[] = [
     slug: "nihplod-cluster",
     id: "project-nihplod-cluster",
     name: "NIHPLOD 프로젝트 클러스터",
-    displayName: "NIHPLOD 프로젝트 클러스터",
     date: "2025년 11월 – 현재",
     owner: "제품, UX 인터랙션, 풀스택 개발, 배포 및 운영 독립 담당 (UI 비주얼 협업)",
     intro:
@@ -42,8 +22,6 @@ export const projects: Project[] = [
       { href: "https://ba.nihplod.cn", label: "ba.nihplod.cn" },
     ],
     logo: "/images/NIHPLOD-logo.svg",
-    diagram: true,
-    diagramAlt: "Moidas · NIHPLOD 디지털 시스템 아키텍처: 브랜드 공식 사이트, 멤버십 센터 미니프로그램, Jizhipai AI 피부 측정 미니프로그램이 디지털 플랫폼과 Jizhipai AI 피부 측정에 연결; 디지털 플랫폼은 통합 인증, 멤버십, 포인트 샵, 운영 백오피스를 담당; AI 스킨케어 어드바이저는 공식 사이트 대화와 피부 측정 AI 기능을 연결; BA 인증 검증 플랫폼은 관리자 SSO와 알림에 독립적으로 연결",
     summary:
       "브랜드 중화권 사업을 위해 처음부터 구축한 7개 시스템 클러스터: 디지털 플랫폼을 기반으로 공식 사이트와 미니프로그램 2종이 사용자 접점, Jizhipai AI 피부 측정과 AI 스킨케어 어드바이저가 지능형 엔진, BA 플랫폼이 채널 거버넌스를 담당; 통합 계정과 프로필 데이터가 「피부 측정 → 솔루션 → AI / 사람 어드바이저 → 재구매」 전 과정을 연결. 메인 사이트와 피부 측정 코드베이스 합계 458 API 라우트 / 124 데이터 모델 / 4,000+ 자동화 테스트 케이스.",
     details: [

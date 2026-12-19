@@ -13,7 +13,3 @@ export type LocaleCode = (typeof LOCALES)[number]["code"];
 export function getLocaleByCode(code: string) {
   return LOCALES.find((locale) => locale.code === code) ?? LOCALES.find((locale) => locale.code === "en")!;
 }
-
-export function getLocaleByDir(dir: string) {
-  return LOCALES.find((locale) => locale.dir === dir) ?? LOCALES.find((locale) => locale.code === "en")!;
-}

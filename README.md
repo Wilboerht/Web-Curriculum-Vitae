@@ -20,14 +20,13 @@ Japanese.
   switching.
 - **Print / PDF first**: A4 `@page` rules, print-only footer, deliberate
   typography, and a downloadable PDF entry point.
-- **Responsive and accessible**: safe-area insets, 44px modal close targets on
-  mobile, keyboard-friendly modals, visible focus styles, reduced-motion
-  support, and scalable `rem`-based type.
-- **Project detail modals** with scroll locking, backdrop click-to-close, and
-  content generated from each project entry.
-- **Architecture diagram** rendered with
-  [`beautiful-mermaid`](https://www.npmjs.com/package/beautiful-mermaid) and a
-  larger dialog view with horizontal scrolling.
+- **Responsive and accessible**: safe-area insets, keyboard-friendly controls,
+  visible focus styles, reduced-motion support, and scalable `rem`-based type.
+- **Static project detail pages** for featured projects, with localized
+  sections, dates, roles, and links.
+- **Project visuals**: a Bento-style 7-system relationship diagram and an
+  interactive digital-platform capability stack, built as lightweight Astro
+  components using self-hosted Fluent Color icons.
 - **Self-hosted fonts**: Source Serif 4 plus Noto Serif SC / TC / KR / JP. No
   third-party font requests.
 - **SEO**: canonical URLs, `hreflang` alternates, JSON-LD, sitemap with
@@ -44,7 +43,7 @@ Japanese.
 | Framework | [Astro 5](https://astro.build) (static output) |
 | Language | TypeScript |
 | Styling | Vanilla CSS with custom properties |
-| Diagram | `beautiful-mermaid` |
+| Icons | `@iconify-json/fluent-color` (inline SVG) |
 | Sitemap | `@astrojs/sitemap` |
 | Hosting | Vercel (included) or any static host / Apache |
 
@@ -73,12 +72,14 @@ Open <http://localhost:4321>.
 
 ```text
 src/
-  components/     MermaidDiagram, SiteFooter, PrintFooter
-  data/           site.ts (content last-updated timestamp)
-  diagrams/       Mermaid diagram sources per locale
-  layouts/        Layout.astro (head, metadata, toolbar, dialog behavior)
-  pages/          CV-cn, CV-tw, CV-hk, CV-en, CV-de, CV-kr, CV-jp, index
-  styles/         global.css (design tokens) and cv.css (layout + print)
+  components/     ArchitectureCard, PlatformStack, ProjectSection, SiteFooter, PrintFooter
+  data/           site.ts, locales.ts, projects/ (7 locale datasets + shared types)
+  layouts/        Layout.astro (head, metadata, toolbar)
+  pages/          CV-*.astro (7 languages), 404.astro, index.astro,
+                  [lang]/projects/[slug].astro (featured project detail pages)
+  styles/         global.css (tokens), cv.css (CV layout + print), project.css
+                  (project detail pages + visuals)
+scripts/          check-site.mjs (post-build validation)
 public/
   fonts/          Self-hosted font files and OFL licenses
   images/         Project/brand images
@@ -90,16 +91,18 @@ vercel.json       Vercel headers, caching, trailing slashes
 .htaccess         Apache security, caching, and rewrite rules
 ```
 
-Each CV page is written directly in `src/pages/CV-*.astro`. There is no CMS or
-Markdown content layer, which keeps the build simple and the markup fully
-controllable.
+Each CV page is written directly in `src/pages/CV-*.astro`; localized project
+content lives in `src/data/projects/` and is rendered through
+`src/pages/[lang]/projects/[slug].astro`. There is no CMS or Markdown content
+layer, which keeps the build simple and the markup fully controllable.
 
 ## Make it yours
 
 If you want to use this as a template, replace the following:
 
 1. **CV content** — edit `src/pages/CV-*.astro` (name, contact details,
-   experience, projects, skills, education, awards).
+   experience, skills, education, awards) and `src/data/projects/*.ts`
+   (projects, dates, roles, and detail sections).
 2. **Site identity** — update `SITE` in `astro.config.mjs` and the fallback
    `SITE_URL` in `src/layouts/Layout.astro` to your domain.
 3. **Metadata** — update titles, descriptions, canonical URLs, Open Graph
@@ -184,8 +187,8 @@ the `LICENSE.txt` files under `public/fonts/`.
 ## Acknowledgements
 
 - [Astro](https://astro.build) — static site framework
-- [beautiful-mermaid](https://www.npmjs.com/package/beautiful-mermaid) — SVG
-  diagram rendering
 - [Source Serif 4](https://github.com/adobe-fonts/source-serif) and
   [Noto Serif](https://fonts.google.com/noto) — typefaces
-- Icons are inline SVG symbols defined in `src/layouts/Layout.astro`.
+- [Fluent Color](https://icon-sets.iconify.design/fluent-color/) via
+  `@iconify-json/fluent-color` — project visual icons
+- Interface icons are inline SVG symbols defined in `src/layouts/Layout.astro`.

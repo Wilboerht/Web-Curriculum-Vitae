@@ -2,28 +2,9 @@ import type { Project, ProjectUi } from "./types";
 
 export const ui: ProjectUi = {
   sectionTitle: "Projects",
-  githubLabel: "GitHub profile",
-  githubAria: "View GitHub profile",
-  detailsLabel: "View details",
-  detailsAriaPrefix: "View details: ",
-  moreLabel: "Show more projects",
-  lessLabel: "Show less",
   backLabel: "Back to CV",
   personName: "Hongkun Wang",
-  reportLabel: "Project Report",
   languageLabel: "Language",
-  headingsLabel: "Headings",
-  tocLabel: "Contents",
-  abstractLabel: "Abstract",
-  diagramCaption: "System Architecture",
-  overviewLabel: "Overview",
-  detailsSectionLabel: "Project Details",
-  infoLabel: "Project Info",
-  roleLabel: "Role",
-  timelineLabel: "Timeline",
-  websiteLabel: "Website",
-  stackLabel: "Stack",
-  printWarning: "This resume contains personal information and is intended solely for recruitment evaluation. Unauthorized storage, distribution, or other use is prohibited.",
 };
 
 export const projects: Project[] = [
@@ -31,7 +12,6 @@ export const projects: Project[] = [
     slug: "nihplod-cluster",
     id: "project-nihplod-cluster",
     name: "NIHPLOD Project Cluster",
-    displayName: "NIHPLOD Project Cluster",
     date: "Nov 2025 – Present",
     owner: "Independently led product, UX interaction, full-stack development, deployment, and operations (UI visuals in collaboration)",
     intro:
@@ -42,8 +22,6 @@ export const projects: Project[] = [
       { href: "https://ba.nihplod.cn", label: "ba.nihplod.cn" },
     ],
     logo: "/images/NIHPLOD-logo.svg",
-    diagram: true,
-    diagramAlt: "Architecture overview of Moidas · NIHPLOD digital systems: the brand website, member center mini-program and Jizhipai AI Skin Analysis mini-program connect to the digital platform and Jizhipai AI Skin Analysis; the digital platform hosts unified auth, membership, points mall and operations; the AI skincare consultant connects website conversations with skin-analysis AI capabilities; the BA authorization verification platform independently connects to admin SSO and notifications",
     summary:
       "A 7-system cluster built from scratch for the brand's Greater China business: the digital platform as foundation, the official website and two mini-programs as user touchpoints, Jizhipai AI Skin Analysis and AI skincare consultant as intelligent engines, and the BA platform for channel governance; unified accounts and profile data connect the full loop of skin analysis → regimen → AI / human advisor → repurchase. Main-site and skin-analysis codebases combined: 458 API routes / 124 data models / 4,000+ automated test cases.",
     details: [

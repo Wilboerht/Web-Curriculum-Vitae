@@ -29,7 +29,3 @@ export const PROJECT_DATA: Record<LocaleCode, LocaleProjects> = {
 export const PROJECT_PAGE_SLUGS = enProjects
   .filter((project) => project.details?.length)
   .map((project) => project.slug);
-
-export function isProjectPageSlug(slug: string) {
-  return PROJECT_PAGE_SLUGS.includes(slug);
-}

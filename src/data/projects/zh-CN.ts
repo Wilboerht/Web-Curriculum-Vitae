@@ -2,28 +2,9 @@ import type { Project, ProjectUi } from "./types";
 
 export const ui: ProjectUi = {
   sectionTitle: "项目经历",
-  githubLabel: "GitHub 主页",
-  githubAria: "前往 GitHub 主页",
-  detailsLabel: "查看详情",
-  detailsAriaPrefix: "查看详情：",
-  moreLabel: "展开更多项目",
-  lessLabel: "收起项目",
   backLabel: "返回简历",
   personName: "王泓坤",
-  reportLabel: "项目报告",
   languageLabel: "语言",
-  headingsLabel: "标题",
-  tocLabel: "目录",
-  abstractLabel: "摘要",
-  diagramCaption: "系统架构",
-  overviewLabel: "项目概述",
-  detailsSectionLabel: "项目详情",
-  infoLabel: "项目信息",
-  roleLabel: "角色",
-  timelineLabel: "时间",
-  websiteLabel: "网站",
-  stackLabel: "技术栈",
-  printWarning: "本简历含个人隐私信息，仅限招聘评估使用，未经授权禁止存储、转发或用于其他用途。",
 };
 
 export const projects: Project[] = [
@@ -31,7 +12,6 @@ export const projects: Project[] = [
     slug: "nihplod-cluster",
     id: "project-nihplod-cluster",
     name: "NIHPLOD 项目集群",
-    displayName: "NIHPLOD 项目集群",
     date: "2025.11 – 至今",
     owner: "产品、UX 交互、全栈开发与部署运维独立负责（UI 视觉协作）",
     intro:
@@ -42,8 +22,6 @@ export const projects: Project[] = [
       { href: "https://ba.nihplod.cn", label: "ba.nihplod.cn" },
     ],
     logo: "/images/NIHPLOD-logo.svg",
-    diagram: true,
-    diagramAlt: "Moidas 穆埃达思（旎柏事业部）数字化系统架构图：品牌官网、会员中心小程序与 肌智派 AI 测肤小程序连接数字中台和 肌智派 AI 测肤；数字中台承载统一认证、会员、积分商城与运营后台；AI 护肤顾问连接官网会话与测肤 AI 能力；BA 授权验真平台独立接入管理员 SSO 与通知",
     summary:
       "围绕品牌大中华区业务从零构建的 7 系统集群：以数字中台为底座、官网与双小程序为触点、肌智派 AI 测肤与 AI 护肤顾问为智能引擎、BA 平台独立承载渠道治理；统一账号与档案数据贯穿「测肤 → 方案 → AI / 人工顾问 → 复购」全链路。主站与测肤代码仓库合计 458 API 路由 / 124 数据模型 / 4,000+ 自动化测试用例。",
     details: [

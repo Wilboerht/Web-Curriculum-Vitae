@@ -2,28 +2,9 @@ import type { Project, ProjectUi } from "./types";
 
 export const ui: ProjectUi = {
   sectionTitle: "Projekte",
-  githubLabel: "Mehr auf GitHub ansehen",
-  githubAria: "Mehr auf GitHub ansehen",
-  detailsLabel: "Details ansehen",
-  detailsAriaPrefix: "Details ansehen: ",
-  moreLabel: "Weitere Projekte anzeigen",
-  lessLabel: "Weniger anzeigen",
   backLabel: "Zurück zum Lebenslauf",
   personName: "Hongkun Wang",
-  reportLabel: "Projektbericht",
   languageLabel: "Sprache",
-  headingsLabel: "Überschriften",
-  tocLabel: "Inhalt",
-  abstractLabel: "Zusammenfassung",
-  diagramCaption: "Systemarchitektur",
-  overviewLabel: "Überblick",
-  detailsSectionLabel: "Projektdetails",
-  infoLabel: "Projektinformationen",
-  roleLabel: "Rolle",
-  timelineLabel: "Zeitraum",
-  websiteLabel: "Website",
-  stackLabel: "Tech-Stack",
-  printWarning: "Dieser Lebenslauf enthält persönliche Daten und ist ausschließlich für die Bewertung im Rahmen von Einstellungsverfahren bestimmt. Unbefugte Speicherung, Weitergabe oder sonstige Nutzung ist untersagt.",
 };
 
 export const projects: Project[] = [
@@ -31,7 +12,6 @@ export const projects: Project[] = [
     slug: "nihplod-cluster",
     id: "project-nihplod-cluster",
     name: "NIHPLOD Projekt-Cluster",
-    displayName: "NIHPLOD Projekt-Cluster",
     date: "Nov. 2025 – heute",
     owner: "Produkt, UX-Interaktion, Full-Stack-Entwicklung, Deployment und Betrieb eigenverantwortlich geleitet (UI-Visuals in Zusammenarbeit)",
     intro:
@@ -42,8 +22,6 @@ export const projects: Project[] = [
       { href: "https://ba.nihplod.cn", label: "ba.nihplod.cn" },
     ],
     logo: "/images/NIHPLOD-logo.svg",
-    diagram: true,
-    diagramAlt: "Architekturübersicht der digitalen Systeme von Moidas · NIHPLOD: Markenwebsite, Mitgliedercenter-Mini-Programm und Jizhipai AI-Hautanalyse-Mini-Programm sind mit digitaler Plattform und Jizhipai AI-Hautanalyse verbunden; die digitale Plattform umfasst einheitliche Authentifizierung, Mitgliedschaft, Punkte-Shop und Betrieb; der KI-Hautpflegeberater verbindet Website-Gespräche mit den KI-Funktionen der Hautanalyse; die BA-Autorisierungs- und Verifizierungsplattform ist eigenständig an Admin-SSO und Benachrichtigungen angebunden",
     summary:
       "Ein aus 7 Systemen von Grund auf aufgebauter Cluster für das Greater-China-Geschäft der Marke: die digitale Plattform als Fundament, Markenwebsite und zwei Mini-Programme als Touchpoints, Jizhipai AI-Hautanalyse und KI-Hautpflegeberater als intelligente Engines sowie die BA-Plattform für Kanal-Governance; einheitliche Konten und Profildaten verbinden den Kreislauf „Hautanalyse → Pflegeplan → KI- / menschliche Beratung → Wiederkauf“. Hauptseite und Hautanalyse-Codebasen zusammen: 458 API-Routen / 124 Datenmodelle / 4.000+ automatisierte Testfälle.",
     details: [
