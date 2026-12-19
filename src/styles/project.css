@@ -386,8 +386,19 @@ body.diagram-open {
   font-family: var(--cv-font-body);
 }
 
-:lang(zh) .arch-card__subtitle {
+:lang(zh) .arch-card__subtitle,
+:lang(ko) .arch-card__subtitle {
   word-break: keep-all;
+}
+
+:lang(ko) .cluster-bento__node-title,
+:lang(ko) .cluster-bento__relation,
+:lang(ko) .cluster-bento__hub .cluster-bento__node-sub,
+:lang(ja) .cluster-bento__node-title,
+:lang(ja) .cluster-bento__relation,
+:lang(ja) .cluster-bento__hub .cluster-bento__node-sub {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 :lang(zh) .arch-card__title,

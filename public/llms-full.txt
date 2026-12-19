@@ -159,7 +159,7 @@ School of Communication & Electronic Engineering, Information Security Technolog
 
 - GPA: 3.41/4.00
 - School Awards: 2nd-Class Scholarship for two consecutive academic years (2023–2025), Outstanding Student (2023–2024), Outstanding Graduate
-- Languages: Chinese (native), English (College English Test Band 4, CET-4), Korean (beginner)
+- Languages: Chinese (native), English (College English Test Band 4, CET-4), Korean (beginner), German (beginner)
 - Major Courses: Network Security, Programming, Algorithms & Data Structures, Computer Architecture, Operating Systems, Database Systems, Computer Networks
 
 ## Others
