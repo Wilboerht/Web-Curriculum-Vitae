@@ -85,7 +85,7 @@ export const projects: Project[] = [
     slug: "thats-skin-website",
     id: "project-thats-skin",
     name: "That's Skin 官网",
-    date: "2026.01 – 2026.02；2026.12 起",
+    date: "2026.01 – 2026.02；2026.12 – 至今",
     owner: "产品、设计、全栈开发、AIGC 视觉与部署运维独立负责",
     link: { href: "https://www.thats.skin/", label: "www.thats.skin" },
     summary:

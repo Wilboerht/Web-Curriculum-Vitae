@@ -19,19 +19,7 @@ const linksFor = (project: Project) =>
 ---
 
 <section>
-  <div class="project-section-head">
-    <h2>{ui.sectionTitle}</h2>
-    <a
-      class="project-github-link"
-      href="https://github.com/Wilboerht"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={ui.githubAria}
-    >
-      <svg class="project-github-link__icon" aria-hidden="true"><use href="#icon-github"></use></svg>
-      {ui.githubLabel}
-    </a>
-  </div>
+  <h2>{ui.sectionTitle}</h2>
 
   {
     featured.map((project) => (

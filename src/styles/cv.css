@@ -398,46 +398,6 @@ html[lang="ko"] .skills-label::after {
   line-height: var(--cv-lh-meta);
   white-space: nowrap;
 }
-.project-section-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px 16px;
-  margin: 0 0 12px;
-  padding: 0 0 8px;
-  border-bottom: 1px solid rgba(26, 84, 144, 0.25);
-}
-.project-section-head h2 {
-  flex: 1;
-  margin: 0;
-  padding: 0;
-  border-bottom: 0;
-}
-.project-github-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-left: auto;
-  color: var(--link-color);
-  font-size: var(--cv-fs-meta);
-  line-height: var(--cv-lh-meta);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.project-github-link__icon {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-}
-.project-github-link:hover {
-  text-decoration: underline;
-}
-.project-github-link:focus-visible {
-  outline: 2px solid var(--link-color);
-  outline-offset: 2px;
-  border-radius: 2px;
-}
 .project-index-title {
   margin: 24px 0 10px;
   font-size: var(--cv-fs-meta);
